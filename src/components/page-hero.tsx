@@ -30,7 +30,6 @@ export default function PageHero({
         {path && service && <ServiceSchema path={path} name={service} description={lead} />}
         <div className="hero-in" style={{ "--d": "80ms" } as React.CSSProperties}>
           <span className="eyebrow eyebrow-dark">
-            <span className="dot" aria-hidden />
             {eyebrow}
           </span>
         </div>

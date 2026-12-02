@@ -468,7 +468,7 @@ export default async function ProteccionDelNegocioPage() {
       <PageHero
         path="/servicios/proteccion-del-negocio"
         service={t("Ciberseguridad gestionada", "Ciberseguretat gestionada", "Managed cybersecurity")}
-        eyebrow={t("Ciberseguridad · Partner oficial ESET", "Ciberseguretat · Partner oficial d'ESET", "Cybersecurity · Official ESET Partner")}
+        eyebrow={t("Ciberseguridad", "Ciberseguretat", "Cybersecurity")}
         title={t("Protección del Negocio", "Protecció del Negoci", "Business Protection")}
         lead={t(
           "La seguridad no es una instalación puntual: los ataques, las vulnerabilidades y las normativas cambian cada mes. Por eso la mantenemos, la revisamos y te la reportamos de forma continua.",

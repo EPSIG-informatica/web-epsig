@@ -40,6 +40,7 @@ const enSegments: Record<string, string> = {
   "fiscal-contable": "tax-accounting-advisory",
   "control-electrico-camping": "campsite-electricity-management",
   "viviendas-tuteladas": "supported-housing",
+  "control-de-fichajes": "time-tracking",
   conectores: "connectors",
   nosotros: "about-us",
   contacto: "contact",

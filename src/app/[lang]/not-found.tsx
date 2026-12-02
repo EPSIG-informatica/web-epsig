@@ -72,7 +72,6 @@ export default async function NotFound() {
         <div className="relative mx-auto max-w-2xl px-4 text-center sm:px-6">
           <div className="hero-in" style={delay(0)}>
             <div className="eyebrow eyebrow-dark">
-              <span className="dot" aria-hidden />
               Error 404
             </div>
           </div>

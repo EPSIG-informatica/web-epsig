@@ -12,9 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software", {
     title: t("Software de gestión a medida para empresas", "Programari de gestió a mida per a empreses", "Custom Business Management Software"),
     description: t(
-      "Software propio de EPSIG: gestión y control eléctrico para campings, gestión de viviendas tuteladas y conectores que integran Forvenues, Ágora, Sage y FACe.",
-      "Programari propi d'EPSIG: gestió i control elèctric per a càmpings, gestió d'habitatges tutelats i connectors que integren Forvenues, Ágora, Sage i FACe.",
-      "Our own software: electricity management for campsites, supported housing management and connectors for Forvenues, Ágora, Sage and FACe.",
+      "Software propio de EPSIG: gestión y control eléctrico para campings, gestión de viviendas tuteladas, control de fichajes con EpTime y conectores que integran Forvenues, Ágora, Sage y FACe.",
+      "Programari propi d'EPSIG: gestió i control elèctric per a càmpings, gestió d'habitatges tutelats, control de fitxatges amb EpTime i connectors que integren Forvenues, Ágora, Sage i FACe.",
+      "Our own software: electricity management for campsites, supported housing management, EpTime time tracking and connectors for Forvenues, Ágora, Sage and FACe.",
     ),
   });
 }
@@ -64,6 +64,25 @@ export default async function SoftwarePage() {
       ),
     },
     {
+      href: software.eptime.href,
+      icon: "clock",
+      label: t("Control de fichajes", "Control de fitxatges", "Time tracking"),
+      title: t(software.eptime.title),
+      body: t(
+        "Tu equipo ficha desde el móvil en un toque. Tú ves quién trabaja, apruebas vacaciones, corriges fichajes con historial y exportas las horas a Odoo.",
+        "El teu equip fitxa des del mòbil en un toc. Tu veus qui treballa, aproves vacances, corregeixes fitxatges amb historial i exportes les hores a Odoo.",
+        "Your team clocks in from their phones with one tap. You see who's working, approve holidays, correct records with full history and export hours to Odoo.",
+      ),
+      cta: t("Ver EpTime →", "Veure EpTime →", "See EpTime →"),
+      art: (
+        <TimeArt
+          working={t("Trabajando", "Treballant", "Working")}
+          paused={t("En pausa", "En pausa", "On a break")}
+          caption={t("Entrada registrada · 08:02", "Entrada registrada · 08:02", "Clocked in · 08:02")}
+        />
+      ),
+    },
+    {
       href: software.conectores.href,
       icon: "link",
       label: t("Integraciones", "Integracions", "Integrations"),
@@ -82,12 +101,12 @@ export default async function SoftwarePage() {
     <>
       <PageHero
         path="/software"
-        eyebrow={t("Software propio", "Programari propi", "Our own software")}
+        eyebrow="Software"
         title={t("Software que resuelve problemas reales", "Programari que resol problemes reals", "Software that solves real problems")}
         lead={t(
-          "Desarrollamos herramientas para los problemas que vemos cada día en nuestros clientes: la luz que no se cobra en un camping, los certificados de una vivienda tutelada hechos a mano o las ventas que se teclean tres veces.",
-          "Desenvolupem eines per als problemes que veiem cada dia en els nostres clients: la llum que no es cobra en un càmping, els certificats d'un habitatge tutelat fets a mà o les vendes que es teclegen tres vegades.",
-          "We build tools for the problems we see every day at our clients: unbilled electricity at a campsite, supported-home certificates filled in by hand, or sales keyed in three times over.",
+          "Desarrollamos herramientas para los problemas que vemos cada día en nuestros clientes: la luz que no se cobra en un camping, los certificados de una vivienda tutelada hechos a mano, las horas del equipo apuntadas en una hoja o las ventas que se teclean tres veces.",
+          "Desenvolupem eines per als problemes que veiem cada dia en els nostres clients: la llum que no es cobra en un càmping, els certificats d'un habitatge tutelat fets a mà, les hores de l'equip apuntades en un full o les vendes que es teclegen tres vegades.",
+          "We build tools for the problems we see every day at our clients: unbilled electricity at a campsite, supported-home certificates filled in by hand, staff hours jotted down on paper, or sales keyed in three times over.",
         )}
       />
 
@@ -219,6 +238,47 @@ function HousingArt({ folders, caption }: { folders: string[]; caption: string }
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_#5aa9e6]" />
         {caption}
       </span>
+    </div>
+  );
+}
+
+// Reloj de la jornada en marcha y el equipo fichando (EpTime).
+function TimeArt({ working, paused, caption }: { working: string; paused: string; caption: string }) {
+  const team = [
+    { initials: "ER", state: "on" },
+    { initials: "RG", state: "on" },
+    { initials: "LM", state: "pause" },
+  ];
+  return (
+    <div className="absolute inset-0 flex items-center justify-center gap-4 px-6 sm:gap-6">
+      <div className="glass flex w-[46%] max-w-[210px] flex-col items-center rounded-[26px] px-4 py-6 backdrop-blur">
+        <span className="flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 font-mono text-[10.5px] text-ice">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_#5aa9e6]" />
+          {working}
+        </span>
+        <span className="mt-3 font-mono text-[30px] leading-none font-semibold tracking-tight text-white tabular-nums sm:text-[34px]">
+          5:12
+          <span className="text-mist-faint">:22</span>
+        </span>
+        <span className="mt-4 block h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <span className="block h-full w-[64%] rounded-full bg-accent shadow-[0_0_10px_#5aa9e6]" />
+        </span>
+      </div>
+      <div className="flex flex-col gap-2.5">
+        {team.map((person, i) => (
+          <div
+            key={person.initials}
+            data-reveal="left"
+            style={{ "--d": `${200 + i * 160}ms` } as React.CSSProperties}
+            className="glass flex items-center gap-2.5 rounded-xl py-2 pr-3.5 pl-2 font-mono text-[11px] text-mist backdrop-blur"
+          >
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-[10.5px] font-semibold text-white">{person.initials}</span>
+            <span className={`h-2 w-2 rounded-full ${person.state === "on" ? "bg-accent shadow-[0_0_8px_#5aa9e6]" : "bg-[#f5b14c]"}`} />
+            <span className="hidden sm:inline">{person.state === "on" ? working : paused}</span>
+          </div>
+        ))}
+        <span className="mt-1 hidden font-mono text-[10.5px] text-mist-soft sm:block">{caption}</span>
+      </div>
     </div>
   );
 }

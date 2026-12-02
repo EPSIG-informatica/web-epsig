@@ -44,7 +44,7 @@ export default async function KitDigitalPage() {
     <>
       <PageHero
         path="/kit-digital"
-        eyebrow={t("Agente Digitalizador Adherido", "Agent Digitalitzador Adherit", "Accredited Digitalisation Agent")}
+        eyebrow="Kit Digital"
         title={t("Kit Digital: soluciones digitales para tu pyme", "Kit Digital: solucions digitals per a la teua pime", "Kit Digital: digital solutions for your SME")}
         lead={t(
           "Un programa del Gobierno de España, financiado por la Unión Europea – NextGenerationEU, para impulsar la digitalización de pymes y autónomos. Como Agente Digitalizador Adherido, implantamos todas sus soluciones.",

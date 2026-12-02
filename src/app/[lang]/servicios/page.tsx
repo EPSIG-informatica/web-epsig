@@ -89,7 +89,6 @@ export default async function ServiciosPage() {
               <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
                 <div>
                   <span className="eyebrow eyebrow-dark">
-                    <span className="dot" aria-hidden />
                     {t("Servicio estrella", "Servei estrella", "Flagship service")}
                   </span>
                   <SplitText
@@ -157,7 +156,6 @@ export default async function ServiciosPage() {
           <div className="mx-auto mb-14 max-w-3xl text-center">
             <Reveal direction="none">
               <div className="eyebrow eyebrow-light">
-                <span className="dot" aria-hidden />
                 {t("Programas públicos", "Programes públics", "Public programmes")}
               </div>
             </Reveal>

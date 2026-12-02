@@ -57,7 +57,6 @@ export default async function ContactoEnviadoPage() {
 
         <div className="hero-in mt-8" style={delay(120)}>
           <span className="eyebrow eyebrow-dark">
-            <span className="dot" aria-hidden />
             {t("Contacto", "Contacte", "Contact")}
           </span>
         </div>

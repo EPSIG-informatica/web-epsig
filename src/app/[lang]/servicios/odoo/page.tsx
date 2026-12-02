@@ -80,7 +80,7 @@ export default async function OdooPage() {
       <PageHero
         path="/servicios/odoo"
         service={t("Implantación de Odoo ERP", "Implantació d'Odoo ERP", "Odoo ERP implementation")}
-        eyebrow={t("Servicio · Partner oficial Odoo", "Servei · Partner oficial d'Odoo", "Service · Official Odoo Partner")}
+        eyebrow="Odoo ERP"
         title={t(
           "Odoo ERP, implantado por quien entiende de empresa",
           "Odoo ERP, implantat per qui entén d'empresa",

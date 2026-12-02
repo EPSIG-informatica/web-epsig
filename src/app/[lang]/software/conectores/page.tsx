@@ -110,8 +110,7 @@ export default async function ConectoresPage() {
             </div>
             <div className="hero-in" style={{ "--d": "80ms" } as React.CSSProperties}>
               <div className="eyebrow eyebrow-dark">
-                <span className="dot" aria-hidden />
-                {t("Software propio · Conectores", "Programari propi · Connectors", "Our own software · Connectors")}
+                {t("Conectores", "Connectors", "Connectors")}
               </div>
             </div>
             <SplitText
@@ -261,7 +260,6 @@ export default async function ConectoresPage() {
           <div>
             <Reveal direction="none">
               <div className="eyebrow eyebrow-dark">
-                <span className="dot" aria-hidden />
                 {t("Conexión completa", "Connexió completa", "End-to-end connection")}
               </div>
             </Reveal>

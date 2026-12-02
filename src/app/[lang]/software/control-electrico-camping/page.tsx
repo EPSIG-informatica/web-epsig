@@ -182,8 +182,7 @@ export default async function CampingSoftwarePage() {
             </div>
             <div className="hero-in" style={{ "--d": "80ms" } as React.CSSProperties}>
               <div className="eyebrow eyebrow-dark">
-                <span className="dot" aria-hidden />
-                {t("Software propio · Campings", "Programari propi · Càmpings", "Our own software · Campsites")}
+                {t("Control eléctrico para campings", "Control elèctric per a càmpings", "Campsite electricity control")}
               </div>
             </div>
             <SplitText

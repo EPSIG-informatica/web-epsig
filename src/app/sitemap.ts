@@ -15,6 +15,7 @@ const routes = [
   "/software",
   "/software/control-electrico-camping",
   "/software/viviendas-tuteladas",
+  "/software/control-de-fichajes",
   "/software/conectores",
   "/kit-digital",
   ...kitDigitalCategories.map((cat) => `/kit-digital/${cat.slug}`),

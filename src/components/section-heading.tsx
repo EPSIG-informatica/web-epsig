@@ -20,7 +20,6 @@ export default function SectionHeading({
     <div className={`${align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl text-left"} ${className}`}>
       <Reveal direction="none">
         <span className={`eyebrow ${dark ? "eyebrow-dark" : "eyebrow-light"}`}>
-          <span className="dot" aria-hidden />
           {eyebrow}
         </span>
       </Reveal>

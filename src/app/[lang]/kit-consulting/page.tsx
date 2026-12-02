@@ -40,7 +40,7 @@ export default async function KitConsultingPage() {
     <>
       <PageHero
         path="/kit-consulting"
-        eyebrow={t("Asesor Digital", "Assessor Digital", "Accredited Digital Advisor")}
+        eyebrow="Kit Consulting"
         title={t(
           "Kit Consulting: asesoramiento experto para digitalizar tu empresa",
           "Kit Consulting: assessorament expert per a digitalitzar la teua empresa",
@@ -80,7 +80,6 @@ export default async function KitConsultingPage() {
 
           <Reveal direction="none" className="mb-8 text-center">
             <p className="eyebrow eyebrow-dark">
-              <span className="dot" aria-hidden />
               {t("Importe del bono según el tamaño de la empresa", "Import del bo segons la grandària de l'empresa", "Voucher amount by company size")}
             </p>
           </Reveal>

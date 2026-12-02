@@ -168,8 +168,7 @@ export default async function ViviendasTuteladasPage() {
             </div>
             <div className="hero-in" style={{ "--d": "80ms" } as React.CSSProperties}>
               <div className="eyebrow eyebrow-dark">
-                <span className="dot" aria-hidden />
-                {t("Software propio · Viviendas tuteladas", "Programari propi · Habitatges tutelats", "Our own software · Supported housing")}
+                {t("Viviendas tuteladas", "Habitatges tutelats", "Supported housing")}
               </div>
             </div>
             <SplitText

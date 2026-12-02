@@ -11,6 +11,7 @@ export default async function SoftwareSpotlight() {
   const cards = [
     { item: software.camping, cta: t("Descubrir", "Descobrir", "Discover"), art: <CampingArt /> },
     { item: software.viviendas, cta: t("Ver el software", "Veure el software", "See the software"), art: <HousingArt /> },
+    { item: software.eptime, cta: t("Ver EpTime", "Veure EpTime", "See EpTime"), art: <TimeArt /> },
     { item: software.conectores, cta: t("Ver conectores", "Veure connectors", "See connectors"), art: <ConnectorArt /> },
   ];
 
@@ -30,7 +31,7 @@ export default async function SoftwareSpotlight() {
             "As well as implementing software, we build our own when no existing program solves the problem properly.",
           )}
         />
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           {cards.map(({ item, cta, art }, index) => (
             <Reveal key={item.href} className="h-full" delay={index * 0.1}>
               <Link
@@ -117,6 +118,28 @@ function HousingArt() {
           </span>
         </div>
       ))}
+    </div>
+  );
+}
+
+// Reloj de la jornada en marcha (EpTime).
+function TimeArt() {
+  return (
+    <div className="absolute inset-0 grid place-items-center">
+      <div className="flex w-[64%] flex-col items-center rounded-2xl border border-line bg-white px-4 py-5 shadow-[0_14px_30px_-18px_rgba(11,18,32,.5)]">
+        <span className="flex items-center gap-1.5 rounded-full bg-primary-pale px-2.5 py-1 font-mono text-[10.5px] text-primary">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+          08:02
+        </span>
+        <span className="mt-2.5 font-mono text-[28px] leading-none font-semibold tracking-tight text-ink tabular-nums">5:12:22</span>
+        <span className="mt-3.5 block h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
+          <span className="block h-full w-[64%] rounded-full bg-primary" />
+        </span>
+      </div>
+      <span className="glass-light float absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-ink">
+        <Icon name="pin" className="h-3.5 w-3.5 text-primary" />
+        ±12 m
+      </span>
     </div>
   );
 }

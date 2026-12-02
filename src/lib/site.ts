@@ -656,6 +656,7 @@ export const contactInterestGroups = [
     items: [
       { id: "app-camping", label: { es: "App de control eléctrico para campings", ca: "App de control elèctric per a càmpings", en: "Electrical control app for campsites" } },
       { id: "app-viviendas", label: { es: "App de gestión de viviendas tuteladas", ca: "App de gestió d'habitatges tutelats", en: "Supported housing management app" } },
+      { id: "app-eptime", label: { es: "EpTime · control de fichajes", ca: "EpTime · control de fitxatges", en: "EpTime · time tracking" } },
       { id: "software", label: { es: "Software a medida", ca: "Programari a mida", en: "Custom software" } },
     ],
   },
@@ -712,6 +713,15 @@ export const software = {
       es: "Entidades, viviendas, residentes, tareas y documentación en un solo sitio, con certificados listos en PDF.",
       ca: "Entitats, habitatges, residents, tasques i documentació en un sol lloc, amb certificats preparats en PDF.",
       en: "Organisations, homes, residents, tasks and documents in one place, with certificates ready as PDFs.",
+    },
+  },
+  eptime: {
+    href: "/software/control-de-fichajes",
+    title: { es: "EpTime · Control de fichajes", ca: "EpTime · Control de fitxatges", en: "EpTime · Time tracking" },
+    summary: {
+      es: "App móvil para fichar en un toque y panel para ver quién trabaja, aprobar ausencias y exportar las horas a Odoo.",
+      ca: "App mòbil per a fitxar en un toc i panell per a veure qui treballa, aprovar absències i exportar les hores a Odoo.",
+      en: "A mobile app to clock in with one tap and a dashboard to see who's working, approve time off and export hours to Odoo.",
     },
   },
   conectores: {
@@ -855,6 +865,11 @@ export const primaryNav: NavLink[] = [
         },
       },
       {
+        label: software.eptime.title,
+        href: software.eptime.href,
+        description: { es: "Fichajes, ausencias e informes", ca: "Fitxatges, absències i informes", en: "Time records, time off and reports" },
+      },
+      {
         label: software.conectores.title,
         href: software.conectores.href,
         description: { es: "Forvenues · Ágora · Sage · FACe", ca: "Forvenues · Ágora · Sage · FACe", en: "Forvenues · Ágora · Sage · FACe" },
@@ -919,6 +934,7 @@ export const footerNav: Record<"servicios" | "software" | "asesoria" | "financia
   software: [
     { label: software.camping.title, href: software.camping.href },
     { label: software.viviendas.title, href: software.viviendas.href },
+    { label: software.eptime.title, href: software.eptime.href },
     {
       label: { es: "Conectores Forvenues · Ágora · Sage · FACe", ca: "Connectors Forvenues · Ágora · Sage · FACe", en: "Forvenues · Ágora · Sage · FACe connectors" },
       href: software.conectores.href,

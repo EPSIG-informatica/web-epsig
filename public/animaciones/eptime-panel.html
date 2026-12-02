@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EpTime · panel</title>
+<!--
+  Recreación fiel del panel de administración de EpTime (apps/web/src/app/panel del repositorio
+  EpTime): mismas pantallas, textos, botones y colores del tema «admin». Datos de demostración del
+  propio EpTime (lib/demo-data.ts): Pinturas Demo S.L., Elena Ruiz y su equipo.
+-->
+<style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("manrope-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("manrope-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Tokens de apps/web/src/app/globals.css con el tema [data-theme="admin"] */
+:root{
+  --ink:#0a2230;--ink-2:#2c4a59;--ink-3:#557483;
+  --glass:rgba(255,255,255,.58);--glass-strong:rgba(255,255,255,.74);--glass-soft:rgba(255,255,255,.36);
+  --shadow-glass:0 1px 0 0 rgba(255,255,255,.7) inset,0 12px 32px -12px rgba(8,48,66,.22);
+  --work:#0b8f7a;--work-soft:rgba(11,143,122,.14);--pause:#c27a0e;--pause-soft:rgba(194,122,14,.15);
+  --off:#5b7280;--off-soft:rgba(91,114,128,.14);--danger:#c2413a;--danger-soft:rgba(194,65,58,.12);
+  --side-1:rgba(16,58,102,.88);--side-2:rgba(26,80,134,.84);--side-3:rgba(43,108,166,.8);--side-ring:#17497c;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#05070b;overflow:hidden}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-weight:460;-webkit-font-smoothing:antialiased}
+p,h1,h2{margin:0}
+.tnum{font-variant-numeric:tabular-nums}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%);overflow:hidden;border-radius:12px;isolation:isolate;background:#e8eef6}
+.field{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 55% at 12% 8%,#123f6b 0%,transparent 70%),
+  radial-gradient(55% 60% at 92% 18%,#2b6ea8 0%,transparent 72%),
+  radial-gradient(70% 60% at 70% 100%,#a9c8e6 0%,transparent 70%),
+  radial-gradient(50% 50% at 0% 100%,#3f78a8 0%,transparent 70%),
+  linear-gradient(160deg,#1c4f7e 0%,#6f9cc8 45%,#dce8f3 100%)}
+.field::after{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 30% at 40% 35%,rgba(255,255,255,.35),transparent 70%),radial-gradient(30% 25% at 75% 70%,rgba(255,255,255,.25),transparent 70%);filter:blur(40px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:var(--shadow-glass);border-radius:16px}
+.glass-strong{background:var(--glass-strong);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:var(--shadow-glass);border-radius:16px}
+
+/* Marco único de cristal (panel/layout.tsx) */
+#frame{position:absolute;inset:20px;display:flex;gap:12px;padding:12px}
+/* Barra lateral (panel-nav.tsx) */
+#side{position:relative;width:84px;flex:none;transition:width .42s var(--ease-drawer)}
+#side.open{width:264px}
+#side aside{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;padding:12px;color:#fff;
+  background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(170deg,var(--side-1) 0%,var(--side-2) 45%,var(--side-3) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.08),0 14px 32px -16px rgba(8,48,66,.5)}
+.sl{white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .2s var(--ease-drawer),transform .2s var(--ease-drawer)}
+#side.open .sl{opacity:1;transform:none;transition-delay:.18s}
+.brand{display:flex;align-items:center;height:56px}
+.col60{width:60px;display:grid;place-items:center;flex:none;position:relative}
+.tile{width:42px;height:42px;border-radius:13.4px;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.12)}
+.tile img{width:30px;height:30px}
+.brand .sl{font-size:20px;font-weight:780;letter-spacing:-.02em}
+.comp{margin-top:12px;height:20px;padding:0 16px;font-size:12.8px;font-weight:560;color:rgba(255,255,255,.65);overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.nv{position:relative;display:flex;align-items:center;height:52px;border-radius:16px;color:rgba(255,255,255,.85);transition:background-color .15s,color .15s}
+.nv .i{font-size:23px;stroke-width:1.9}
+.nv .sl{flex:1;font-size:16.3px;font-weight:560}
+.nv.act{background:rgba(255,255,255,.92);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 8px 18px -10px rgba(4,30,50,.55)}
+.nv.hov{background:rgba(255,255,255,.14);color:#fff}
+.nv .dotb{position:absolute;right:12px;top:0;width:10px;height:10px;border-radius:50%;background:#ffb547;box-shadow:0 0 0 2px var(--side-ring);transition:opacity .2s}
+#side.open .dotb{opacity:0}
+.nv .cnt{margin-right:12px;min-width:24px;height:20px;padding:0 6px;border-radius:999px;background:#ffb547;color:#3d2600;font-size:12px;font-weight:680;display:grid;place-items:center;flex:none}
+.me{margin-top:auto;display:flex;align-items:center;gap:12px;border-radius:16px;background:rgba(255,255,255,.12);padding:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.me .sl{flex:1;min-width:0}.me .sl b{display:block;font-size:15.2px;font-weight:680}.me .sl span{display:block;font-size:12.8px;color:rgba(255,255,255,.7)}
+.me .lo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:rgba(255,255,255,.8)}
+
+/* Contenido */
+#content{position:relative;flex:1;min-width:0;overflow:hidden;padding:20px 20px 0}
+.scroll{transition:transform .9s var(--ease-drawer)}
+.view{position:absolute;left:20px;right:20px;top:20px;display:flex;flex-direction:column;gap:16px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s}
+.view.on{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
+.view.on .rise{animation:rise .55s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+/* PageHeader */
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:8px}
+.chip-adm{display:inline-flex;align-items:center;border-radius:999px;background:rgba(23,73,124,.1);color:#17497c;padding:4px 10px;font-size:10.9px;font-weight:680;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.ph .subt{font-size:15.2px;color:var(--ink-2)}
+.ph h1{margin-top:4px;font-size:37.6px;font-weight:680;line-height:1.1;letter-spacing:-.03em}
+.acts{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font-weight:560;white-space:nowrap;border:0;font-family:inherit;transition:transform .16s var(--ease-out),background-color .2s}
+.pill .i{font-size:16px}
+.pill.dark{background:var(--ink);color:#fff;box-shadow:0 6px 16px -8px rgba(10,34,48,.6)}
+.pill.light{background:var(--glass-strong);color:var(--ink);box-shadow:0 1px 0 0 rgba(255,255,255,.8) inset,0 4px 12px -6px rgba(8,48,66,.25)}
+.pill.ghost{color:var(--ink-2)}
+.pill.h40{height:40px;padding:0 16px;font-size:14px}
+.pill.s40{width:40px;height:40px}
+.pill.s32{height:32px;padding:0 14px;font-size:14px}
+.pill.press{transform:scale(.97)}
+.stt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:15.2px;font-weight:680;letter-spacing:-.01em}
+.stt small{font-size:12px;font-weight:460;color:var(--ink-3)}
+.av{display:inline-grid;place-items:center;border-radius:50%;font-weight:680;color:var(--ink);flex:none}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:560;white-space:nowrap}
+.badge i{width:6px;height:6px;border-radius:50%;background:currentColor;position:relative}
+.badge.work i::after{content:"";position:absolute;inset:-4px;border-radius:999px;background:currentColor;opacity:.35;animation:ping 1.6s ease-out infinite}
+@keyframes ping{to{transform:scale(2.2);opacity:0}}
+.rb{display:inline-flex;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:560}
+
+/* Resumen */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);padding:20px}
+.fig{padding:0 20px}.fig:first-child{padding-left:4px}.fig+.fig{border-left:1px solid rgba(10,34,48,.08)}
+.fig p{font-size:14px;color:var(--ink-2)}
+.fig b{display:block;margin-top:4px;font-size:33.6px;font-weight:680;line-height:1;letter-spacing:-.03em}
+.fig b.bump{animation:bump .5s var(--ease-out)}
+@keyframes bump{40%{transform:scale(1.12)}}
+.fig span{display:block;margin-top:6px;font-size:12px;color:var(--ink-3)}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.cardp{padding:8px}.cardp .stt{padding:12px 12px 0}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 12px;transition:background-color .4s;border-radius:12px}
+.lrow+.lrow{box-shadow:0 -1px 0 rgba(10,34,48,.06)}
+.lrow.flash{background:rgba(11,143,122,.12)}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:14px;font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden}
+.who span .i{font-size:12px}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.rt small{font-size:11.2px;color:var(--ink-3)}
+.pager{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(10,34,48,.08);margin:8px -8px -8px;padding:10px 20px;font-size:12px;color:var(--ink-3)}
+.pager b{color:var(--ink-2);font-weight:680}
+.pager .pb{display:flex;gap:4px}.pager .pb span{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;font-size:14px}
+.pager .pb .on{background:var(--ink);color:#fff}.pager .pb .l{background:var(--glass-strong);opacity:.35}.pager .pb .lt{background:var(--glass-strong)}
+.req{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px}
+.req+.req{box-shadow:0 -1px 0 rgba(10,34,48,.06)}
+.req .who span{display:block}
+.req .note{font-size:12px;color:var(--ink-3);margin-top:2px}
+.rbtns{display:flex;gap:6px}
+
+/* Fichajes */
+.tool{display:flex;align-items:center;gap:12px;padding:14px}
+.tool .rng{font-size:16.8px;font-weight:680;letter-spacing:-.01em;padding:0 4px}
+.grp{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(10,34,48,.06)}
+.help{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:14px;font-weight:680}
+.help .i{font-size:16px}.help .ch{margin-left:auto;color:var(--ink-2)}
+.gantt{overflow:hidden;padding:0}
+.gr{display:grid;grid-template-columns:minmax(140px,1.4fr) repeat(5,minmax(0,1fr)) repeat(2,minmax(0,.62fr)) minmax(76px,.75fr)}
+.ghead{border-bottom:1px solid rgba(10,34,48,.07);font-size:12px}
+.ghead .p{padding:12px 20px;font-weight:560;color:var(--ink-3)}
+.ghead .d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 0;color:var(--ink-3);font-weight:560}
+.ghead .d b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13.6px;font-weight:680;color:var(--ink-2)}
+.ghead .d.today{color:var(--ink)}.ghead .d.today b{background:var(--ink);color:#fff}
+.ghead .t{display:flex;align-items:center;justify-content:flex-end;padding:0 20px;font-weight:560;color:var(--ink-3)}
+.we{background:rgba(10,34,48,.025)}
+.grow2{border-bottom:1px solid rgba(10,34,48,.05);transition:background-color .3s}
+.grow2.hl{background:rgba(255,255,255,.45)}
+.gname{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 20px;min-width:0}
+.gname b{display:block;font-size:14px;font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gname div span{display:block;font-size:12px;color:var(--ink-3)}
+.cell{position:relative;min-height:70px;border-left:1px solid rgba(10,34,48,.05)}
+.cell.today{background:rgba(255,255,255,.45)}
+.cell .gd{position:absolute;top:8px;bottom:24px;width:1px;background:rgba(10,34,48,.06)}
+.cell .trk{position:absolute;left:4px;right:4px;top:10px;height:28px}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;font-size:10.9px;font-weight:680;white-space:nowrap}
+/* Como en fichajes-view.tsx: la etiqueta de horas solo sale si cabe entera en la barra */
+.seg{container-type:inline-size}
+.seg>span{display:none;padding:0 4px}
+@container (min-width:48px){.seg>span{display:inline}}
+.seg.curso{box-shadow:inset 0 0 0 2px var(--work)}
+.seg.curso::after{content:"";position:absolute;top:4px;bottom:4px;right:2px;width:3px;border-radius:2px;background:var(--work);animation:fade 1.4s ease-in-out infinite}
+@keyframes fade{50%{opacity:.3}}
+.cell .cap{position:absolute;left:4px;right:4px;bottom:6px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:11.2px;font-weight:680;color:var(--ink-2);white-space:nowrap}
+.cell .cap .i{font-size:12px;color:var(--pause)}
+.cell .abs{position:absolute;left:6px;right:6px;top:50%;height:32px;margin-top:-16px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;font-weight:680;background:rgba(106,90,205,.14);color:#4e3fb0}
+.gtot{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:4px;padding:0 20px}
+.gtot b{font-size:14px;font-weight:680}
+.gtot span{position:relative;height:4px;width:100%;max-width:56px;border-radius:999px;background:rgba(10,34,48,.08);overflow:hidden}
+.gtot span i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--work)}
+
+/* Cajón lateral (components/sheet.tsx) */
+#dim{position:absolute;inset:0;z-index:20;background:rgba(6,30,42,.3);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#dim.on{opacity:1;visibility:visible;transition:opacity .35s}
+#drawer{position:absolute;top:0;right:0;bottom:0;width:480px;z-index:21;background:rgba(246,251,251,.98);border-radius:28px 0 0 28px;box-shadow:-16px 0 48px -16px rgba(6,30,42,.45);transform:translateX(105%);transition:transform .5s var(--ease-drawer);overflow:hidden}
+#drawer.on{transform:none}
+.dscroll{padding:24px 24px 40px;transition:transform .6s var(--ease-drawer)}
+.dh{display:flex;align-items:center;gap:12px}
+.dh .t{flex:1;min-width:0}.dh b{display:block;font-size:20px;font-weight:680;letter-spacing:-.02em}.dh .t span{font-size:14px;color:var(--ink-2)}
+.dh .x{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;font-size:20px;background:var(--glass-strong)}
+.st{display:inline-flex;margin-top:16px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:680;transition:background-color .3s,color .3s}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.dl div{background:#fff;border-radius:16px;padding:12px 14px}
+.dl dt{font-size:12px;color:var(--ink-3)}.dl dd{margin:2px 0 0;font-size:24px;font-weight:680;letter-spacing:-.02em;white-space:nowrap}
+.tline{margin-top:16px;position:relative;height:16px;border-radius:999px;background:rgba(10,34,48,.07)}
+.tline i{position:absolute;top:0;bottom:0;border-radius:999px;transition:width .6s var(--ease-out),background-color .3s}
+.tticks{position:relative;height:16px;margin-top:4px;font-size:10.9px;color:var(--ink-3)}
+.tticks span{position:absolute;transform:translateX(-50%)}.tticks span:first-child{transform:none}.tticks span:last-child{transform:translateX(-100%)}
+.tramo{margin-top:12px;background:#fff;border-radius:16px;padding:14px}
+.tramo .h{display:flex;justify-content:space-between;font-size:14px;font-weight:680}
+.tramo .h em{font-style:normal;font-weight:560;color:var(--ink-3)}
+.tramo .ps{margin-top:4px;font-size:12px;color:var(--ink-2)}
+.loc{display:flex;gap:10px;margin-top:8px;font-size:12px}
+.loc .i{font-size:14px;color:var(--work);margin-top:1px}
+.loc p{color:var(--ink-3)}.loc div p+p{color:var(--ink)}
+.tbtns{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(10,34,48,.06)}
+.tbtns .pill{flex:1;height:36px;font-size:14px}
+.form{margin-top:8px;display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px rgba(10,34,48,.08);animation:rise .4s var(--ease-out) both}
+.form>b{font-size:14px;font-weight:680}
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fld label{display:block;font-size:14px;font-weight:560;margin-bottom:6px}
+.inp{height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(10,34,48,.14);display:flex;align-items:center;padding:0 10px;font-size:15px;transition:box-shadow .15s}
+.inp.focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.inp .ph2{color:rgba(85,116,131,.7)}
+.inp.focus .v::after{content:"";display:inline-block;width:1.5px;height:17px;background:var(--ink);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{font-size:12px;color:var(--ink-3);margin-top:6px}
+.fb{display:flex;flex-direction:row-reverse;gap:8px}
+.fb .pill{height:40px;padding:0 18px;font-size:14px}
+
+/* Ausencias */
+.acal{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.calsec{padding:16px}
+.calnav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.calnav b{padding:0 4px;font-size:16.8px;font-weight:680}
+.wkd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.2px;font-weight:560;color:var(--ink-3);padding-bottom:6px}
+.weeks{display:flex;flex-direction:column;gap:4px}
+.wrow{position:relative}
+.days7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dc{height:100px;border-radius:8px;padding:6px;background:rgba(255,255,255,.5);display:flex;align-items:flex-start;gap:4px;min-width:0}
+.dc.we{background:rgba(255,255,255,.2)}
+.dc.fest{background:#f6c4be}
+.dc.out{opacity:.45}
+.dc b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:680;color:var(--ink-2);flex:none}
+.dc.today b{background:var(--ink);color:#fff}
+.dc.fest b,.dc .fn{color:#a1251f}
+.dc .fn{font-size:9.9px;font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:24px}
+.bars{position:absolute;left:0;right:0;top:34px;pointer-events:none}
+.abar{position:absolute;height:19px;display:flex;align-items:center;padding:0 6px;font-size:10.9px;font-weight:680;white-space:nowrap;overflow:hidden;transition:opacity .2s}
+.abar.dim{opacity:.35}
+.abar.pend{border:1px dashed;background:rgba(255,255,255,.65)!important}
+.legend3{display:flex;align-items:center;gap:8px;margin-top:12px;border-radius:12px;background:rgba(255,255,255,.4);padding:10px 12px;font-size:14px;font-weight:680}
+.legend3 .ch{margin-left:auto;color:var(--ink-2)}
+.alist{padding:8px}
+.alist .h2{padding:12px 12px 4px;font-size:15.2px;font-weight:680}
+.alist .cnt{padding:0 12px 8px;font-size:12px;color:var(--ink-3)}
+.arow{display:flex;align-items:center;gap:4px;padding-right:4px}
+.arow+.arow{box-shadow:0 -1px 0 rgba(10,34,48,.06)}
+.arow .bt{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border-radius:12px;padding:10px 12px;transition:background-color .2s}
+.arow .bt.hl{background:rgba(255,255,255,.7)}
+.arow .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px;font-size:12px;color:var(--ink-2)}
+.arow .tp{border-radius:999px;padding:1px 6px;font-size:10.9px;font-weight:680}
+.arow .ed{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;font-size:16px;color:var(--ink-2)}
+
+/* Informes */
+.filt{padding:20px;display:flex;flex-direction:column;gap:16px}
+.frow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.frow .grp .pill{height:40px;padding:0 16px;font-size:14px}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:26rem}
+.dr label{display:block;font-size:14px;font-weight:560;margin-bottom:6px}
+.dr .fb2{height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(10,34,48,.12);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14.7px;white-space:nowrap}
+.dr .fb2 .i{font-size:16px;color:var(--ink-3)}
+.tot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(10,34,48,.08);padding-top:14px}
+.tot p{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.tot .n{text-align:right}.tot .n b{display:block;font-size:25.6px;font-weight:680;line-height:1;letter-spacing:-.03em}.tot .n span{display:block;margin-top:4px;font-size:12px;font-weight:560;color:#16557c}
+.rgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+th{text-align:right;font-size:12px;font-weight:560;color:var(--ink-3);padding:14px 12px}
+th:first-child{text-align:left;width:30%;padding-left:20px}th:last-child{padding-right:20px}
+td{text-align:right;padding:10px 12px;border-top:1px solid rgba(10,34,48,.06);white-space:nowrap}
+td:first-child{text-align:left;padding-left:20px}td:last-child{padding-right:20px;font-weight:560}
+td .nm{display:flex;align-items:center;gap:10px;font-weight:560}
+.side2{display:flex;flex-direction:column;gap:16px}
+.box{padding:20px}
+.box .ds{margin:-4px 0 12px;font-size:12px;color:var(--ink-2);line-height:1.5}
+.ot{margin-bottom:10px}
+.ot .l{display:flex;justify-content:space-between;font-size:14px}
+.ot .l b{font-weight:680}.ot .l small{font-weight:460;color:var(--ink-3);font-size:14px}
+.ot .br{margin-top:4px;height:8px;border-radius:999px;background:rgba(10,34,48,.07)}
+.ot .br i{display:block;height:100%;border-radius:999px;background:#2b7fae}
+.exp{display:flex;align-items:flex-start;gap:12px;border-radius:12px;background:rgba(255,255,255,.5);padding:14px;margin-bottom:8px}
+.exp>.i{font-size:20px;color:var(--work);margin-top:2px}
+.exp .tx{flex:1;min-width:0}.exp .tx b{display:block;font-size:14px;font-weight:680}.exp .tx p{margin-top:2px;font-size:12px;line-height:1.5;color:var(--ink-2)}
+.exp .pill{height:36px;padding:0 14px;font-size:14px;flex:none}
+#dl{position:absolute;right:28px;top:28px;z-index:30;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 16px 40px -12px rgba(0,0,0,.35);font-size:13px;transform:translateY(-140%);transition:transform .5s var(--ease-drawer)}
+#dl.on{transform:none}
+#dl .xl{width:34px;height:34px;border-radius:8px;background:#1d6f42;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:780}
+#dl b{display:block;font-weight:680}#dl span{color:var(--ink-3);font-size:12px}
+
+/* Aviso (sonner, arriba al centro) */
+#toast{position:absolute;left:50%;top:28px;z-index:30;display:flex;align-items:center;gap:10px;min-width:356px;background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:13px;font-weight:560;transform:translate(-50%,-160%);transition:transform .45s var(--ease-drawer)}
+#toast.on{transform:translate(-50%,0)}
+#toast .ok{font-size:18px;color:var(--work)}
+#toast .tx{flex:1}
+#toast u{text-decoration:none;margin-left:auto;background:var(--ink);color:#fff;border-radius:4px;padding:5px 8px;font-size:12px;font-weight:560}
+
+/* Cursor */
+#cur{position:absolute;left:0;top:0;z-index:50;pointer-events:none;will-change:transform}
+#cur svg{display:block;margin:-3px 0 0 -4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));transition:transform .12s}
+#cur.down svg{transform:scale(.82)}
+#cur.hide{opacity:0;transition:opacity .4s}
+.rip{position:absolute;z-index:49;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(10,34,48,.5);pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(1.8);opacity:0}}
+
+#end{position:absolute;inset:0;z-index:60;display:grid;place-items:center;text-align:center;color:#fff;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#end.on{opacity:1;visibility:visible;transition:opacity .6s}
+#end .field::after{display:none}
+#end img{width:300px;height:auto;margin:0 auto 26px;display:block}
+#end p{font-size:38px;font-weight:780;letter-spacing:-.03em;line-height:1.15}
+#end.on img{animation:pop .9s cubic-bezier(.2,.9,.25,1.2) both .1s}
+#end.on p{animation:rise .7s var(--ease-out) both .35s}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div class="field"></div>
+ <div id="frame" class="glass">
+  <div id="side"><aside>
+   <div class="brand"><span class="col60"><span class="tile"><img src="eptime-icono-blanco.png" alt=""></span></span><span class="sl">EpTime</span></div>
+   <p class="comp sl">Pinturas Demo S.L.</p>
+   <div class="nav">
+    <div class="nv act" data-n="resumen"><span class="col60"><svg class="i" data-ic="grid"></svg></span><span class="sl">Resumen</span></div>
+    <div class="nv" data-n="fichajes"><span class="col60"><svg class="i" data-ic="list"></svg></span><span class="sl">Fichajes</span></div>
+    <div class="nv" data-n="ausencias"><span class="col60"><svg class="i" data-ic="caldays"></svg><span class="dotb"></span></span><span class="sl">Ausencias</span><span class="cnt sl tnum" id="cnt">2</span></div>
+    <div class="nv" data-n="equipo"><span class="col60"><svg class="i" data-ic="users"></svg></span><span class="sl">Equipo</span></div>
+    <div class="nv" data-n="informes"><span class="col60"><svg class="i" data-ic="sheet"></svg></span><span class="sl">Informes</span></div>
+    <div class="nv" data-n="ajustes"><span class="col60"><svg class="i" data-ic="gear"></svg></span><span class="sl">Ajustes</span></div>
+   </div>
+   <div class="me"><span class="av" style="width:42px;height:42px;font-size:15px;background:#e6dcf2">ER</span><span class="sl"><b>Elena Ruiz</b><span>Mi cuenta</span></span><span class="lo sl"><svg class="i" data-ic="logout"></svg></span></div>
+  </aside></div>
+
+  <div id="content">
+   <!-- Resumen -->
+   <section class="view on" id="v-resumen">
+    <header class="ph rise"><div><p class="chip-adm">Administración</p><p class="subt">Martes, 1 de diciembre</p><h1>Buenos días, Elena</h1></div>
+     <div class="acts"><span class="pill light h40"><svg class="i" data-ic="dl"></svg><span>Exportar</span></span><span class="pill dark h40"><svg class="i" data-ic="calplus"></svg><span>Registrar ausencia</span></span></div></header>
+    <section class="glass-strong figs rise" style="animation-delay:50ms">
+     <div class="fig"><p>Trabajando ahora</p><b class="tnum" id="fWork" style="color:var(--work)">8</b><span id="fWorkSub">de 14 · 2 en pausa</span></div>
+     <div class="fig"><p>Horas esta semana</p><b class="tnum">139h 10m</b><span>14 personas</span></div>
+     <div class="fig"><p>Por aprobar</p><b class="tnum" id="fPend" style="color:var(--pause)">2</b><span>solicitudes</span></div>
+     <div class="fig"><p>Ausentes hoy</p><b class="tnum">1</b><span>vacaciones o bajas</span></div>
+    </section>
+    <div class="cols">
+     <section class="glass cardp rise" style="animation-delay:100ms"><div class="stt"><span>Ahora mismo</span><small class="tnum" id="upd">Actualizado 08:01</small></div><div id="live"></div>
+      <div class="pager"><span class="tnum"><b>1–8</b> <span id="pgOf">de 14 personas</span></span><span class="pb"><span class="l"><svg class="i" data-ic="chl"></svg></span><span class="on tnum">1</span><span class="tnum">2</span><span class="lt"><svg class="i" data-ic="chr"></svg></span></span></div></section>
+     <section class="glass cardp rise" style="animation-delay:140ms"><div class="stt"><span>Pendiente de aprobar</span><small style="font-weight:560;color:var(--ink-2);text-decoration:underline">Ver todas</small></div><div id="pend"></div></section>
+    </div>
+   </section>
+
+   <!-- Fichajes -->
+   <section class="view" id="v-fichajes">
+    <header class="ph rise"><div><p class="chip-adm">Administración</p><p class="subt">Asistencias del equipo · toca una jornada para ver horas y ubicación</p><h1>Fichajes</h1></div>
+     <div class="acts"><span class="pill light h40"><svg class="i" data-ic="dl"></svg><span>Exportar para Odoo</span></span></div></header>
+    <section class="glass-strong tool rise" style="animation-delay:50ms">
+     <span class="pill light s40"><svg class="i" data-ic="chl" style="font-size:20px"></svg></span><span class="pill light s40"><svg class="i" data-ic="chr" style="font-size:20px"></svg></span><span class="rng tnum">30 nov – 6 dic</span>
+     <span style="margin-left:auto" class="grp"><span class="pill dark s32">Semana</span><span class="pill ghost s32">Mes</span></span>
+     <span class="grp"><span class="pill dark s32"><svg class="i" data-ic="caldays"></svg><span>Calendario</span></span><span class="pill ghost s32"><svg class="i" data-ic="listic"></svg><span>Lista</span></span></span>
+     <span class="pill dark h40"><svg class="i" data-ic="plus"></svg><span>Añadir fichaje</span></span>
+    </section>
+    <div class="glass help rise" style="animation-delay:80ms"><svg class="i" data-ic="info"></svg><span>Ayuda con el calendario</span><svg class="i ch" data-ic="chd"></svg></div>
+    <section class="glass gantt rise" style="animation-delay:110ms" id="gantt"></section>
+   </section>
+
+   <!-- Ausencias -->
+   <section class="view" id="v-ausencias"><div class="scroll" id="ausScroll" style="display:flex;flex-direction:column;gap:16px">
+    <header class="ph rise"><div><p class="chip-adm">Administración</p><p class="subt">Vacaciones, médico, bajas y permisos del equipo</p><h1>Ausencias</h1></div>
+     <div class="acts"><span class="pill dark h40"><svg class="i" data-ic="calplus"></svg><span>Registrar ausencia</span></span></div></header>
+    <section class="glass cardp rise" style="animation-delay:50ms"><div class="stt"><span id="pendTitle">Pendiente de aprobar · 2</span></div><div id="pend2"></div></section>
+    <div class="acal">
+     <section class="glass calsec rise" style="animation-delay:100ms">
+      <div class="calnav"><span class="pill light" style="width:36px;height:36px"><svg class="i" data-ic="chl" style="font-size:20px"></svg></span><span class="pill light" style="width:36px;height:36px"><svg class="i" data-ic="chr" style="font-size:20px"></svg></span><b>Diciembre de 2026</b></div>
+      <div class="wkd"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+      <div class="weeks" id="weeks"></div>
+      <div class="legend3"><svg class="i" data-ic="info"></svg><span>Qué significa cada color</span><svg class="i ch" data-ic="chd"></svg></div>
+     </section>
+     <section class="glass alist rise" style="animation-delay:140ms"><p class="h2">Ausencias de diciembre</p><p class="cnt tnum" id="acnt"></p><div id="alist"></div></section>
+    </div>
+   </div></section>
+
+   <!-- Informes -->
+   <section class="view" id="v-informes">
+    <header class="ph rise"><div><p class="chip-adm">Administración</p><p class="subt">Horas y ausencias por periodo, listas para Excel y Odoo</p><h1>Informes</h1></div></header>
+    <section class="glass-strong filt rise" style="animation-delay:50ms">
+     <div class="frow">
+      <span class="grp" id="presets"><span class="pill ghost" data-p="semana">Esta semana</span><span class="pill dark" data-p="mes">Este mes</span><span class="pill ghost" data-p="anterior">Mes anterior</span><span class="pill ghost" data-p="custom">Personalizado</span></span>
+      <div class="dr"><div><label>Desde</label><div class="fb2"><svg class="i" data-ic="caldays"></svg><span class="tnum" id="dFrom"></span></div></div><div><label>Hasta</label><div class="fb2"><svg class="i" data-ic="caldays"></svg><span class="tnum" id="dTo"></span></div></div></div>
+     </div>
+     <div class="tot"><p><svg class="i" data-ic="calrange"></svg><span>Total del equipo</span></p><div class="n tnum"><b id="totH"></b><span id="totX"></span></div></div>
+    </section>
+    <div class="rgrid">
+     <section class="glass rise" style="animation-delay:100ms;overflow:hidden"><table><thead><tr><th>Persona</th><th>Días</th><th>Horas</th><th>Ausencias</th><th>Extra</th><th>Sobre horario</th></tr></thead><tbody id="rep"></tbody></table></section>
+     <div class="side2">
+      <section class="glass box rise" style="animation-delay:130ms"><p class="stt">Horas extra en 2026</p><p class="ds">Lo trabajado por encima de su horario cada día. Tope anual: 80 h por persona (se cambia en Ajustes).</p><div id="ot"></div></section>
+      <section class="glass box rise" style="animation-delay:150ms"><p class="stt">Exportar a Excel</p>
+       <div class="exp"><svg class="i" data-ic="sheet"></svg><div class="tx"><b>Asistencias para Odoo</b><p>Columnas employee_id, check_in y check_out para importar en Odoo › Asistencias. Incluye una segunda hoja con pausas y ubicación.</p></div><span class="pill dark" id="bXls"><svg class="i" data-ic="dl"></svg><span>Descargar .xlsx</span></span></div>
+       <div class="exp"><svg class="i" data-ic="sheet"></svg><div class="tx"><b>Ausencias para Odoo</b><p>Vacaciones y bajas aprobadas con employee_id, holiday_status_id y fechas, para importar en Odoo › Ausencias.</p></div><span class="pill dark"><svg class="i" data-ic="dl"></svg><span>Descargar .xlsx</span></span></div>
+       <div class="exp"><svg class="i" data-ic="sheet"></svg><div class="tx"><b>Resumen por persona</b><p>Días y horas trabajadas, pausas y días de ausencia del periodo. Para revisar o enviar a la gestoría.</p></div><span class="pill dark"><svg class="i" data-ic="dl"></svg><span>Descargar .xlsx</span></span></div>
+      </section>
+     </div>
+    </div>
+   </section>
+  </div>
+ </div>
+
+ <div id="dim"></div>
+ <div id="drawer"><div class="dscroll" id="dscroll"></div></div>
+ <div id="toast"><svg class="i ok" data-ic="okc"></svg><span class="tx" id="toastTx"></span><u id="toastU">Deshacer</u></div>
+ <div id="dl"><span class="xl">XLSX</span><span><b class="tnum">eptime-asistencias-2026-11-01_2026-11-30.xlsx</b><span>Descarga completada</span></span></div>
+
+ <div id="end"><div class="field"></div><div><img src="eptime-logo-blanco.png" alt=""><p>Quién trabaja, cuántas horas y qué falta por aprobar.</p></div></div>
+ <div id="cur"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2l19 13-8.5 1.6L18 27l-4 1.8-4.6-10.4L3 24z" fill="#fff" stroke="#0a2230" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+</div>
+
+<script>
+const LANG=(q=>q==='ca'||q==='en'?q:'es')(new URLSearchParams(location.search).get('lang'));
+const CA={
+'Resumen':'Resum','Fichajes':'Fitxatges','Ausencias':'Absències','Equipo':'Equip','Informes':'Informes','Ajustes':'Ajustos','Mi cuenta':'El meu compte','Administración':'Administració',
+'Martes, 1 de diciembre':'Dimarts, 1 de desembre','Buenos días, Elena':'Bon dia, Elena','Exportar':'Exportar','Registrar ausencia':'Registrar absència',
+'Trabajando ahora':'Treballant ara','Horas esta semana':'Hores esta setmana','14 personas':'14 persones','Por aprobar':'Per aprovar','solicitudes':'sol·licituds','Ausentes hoy':'Absents hui','vacaciones o bajas':'vacances o baixes',
+'Ahora mismo':'Ara mateix','Actualizado':'Actualitzat','Pendiente de aprobar':"Pendent d'aprovar",'Ver todas':'Veure-les totes','de 14 personas':'de 14 persones','de 14 · 2 en pausa':'de 14 · 2 en pausa',
+'Trabajando':'Treballant','En pausa':'En pausa','Sin fichar':'Sense fitxar','Ausente':'Absent','desde':'des de','Aprobar':'Aprovar','Aprobada':'Aprovada','Pendiente':'Pendent',
+'Vacaciones':'Vacances','Médico':'Metge','Asuntos propios':'Assumptes propis','Baja por enfermedad':'Baixa per malaltia','Viaje familiar':'Viatge familiar','Revisión, solo por la mañana':'Revisió, només pel matí',
+'Asistencias del equipo · toca una jornada para ver horas y ubicación':"Assistències de l'equip · toca una jornada per a veure hores i ubicació",'Exportar para Odoo':'Exportar per a Odoo',
+'30 nov – 6 dic':'30 nov. – 6 des.','Semana':'Setmana','Mes':'Mes','Calendario':'Calendari','Lista':'Llista','Añadir fichaje':'Afegir fitxatge','Ayuda con el calendario':'Ajuda amb el calendari',
+'Persona':'Persona','Total':'Total','Lun':'Dl','Mar':'Dt','Mié':'Dc','Jue':'Dj','Vie':'Dv','Sáb':'Ds','Dom':'Dg','ahora':'ara',
+'Oficial de 1ª':'Oficial de 1a','Oficial de 2ª':'Oficial de 2a','Encargado':'Encarregat','Peón':'Peó',
+'Lunes, 30 de noviembre':'Dilluns, 30 de novembre','Horas extra':'Hores extra','Jornada completa':'Jornada completa','Jornada corta':'Jornada curta','Entrada':'Entrada','Salida':'Eixida','Trabajado':'Treballat','Pausas':'Pauses',
+'Jornada':'Jornada','Corregir':'Corregir','Borrar':'Esborrar','Corregir tramo':'Corregir tram','Pausa (min)':'Pausa (min)','Motivo':'Motiu','Olvidó fichar la salida, error de hora…':"Va oblidar fitxar l'eixida, error d'hora…",
+'Se guarda en el historial junto a quién hizo el cambio.':"Es guarda en l'historial junt amb qui va fer el canvi.",'Guardar':'Guardar','Cancelar':'Cancel·lar','Olvidó fichar la salida':"Va oblidar fitxar l'eixida",'Fichaje corregido':'Fitxatge corregit',
+'Vacaciones, médico, bajas y permisos del equipo':"Vacances, metge, baixes i permisos de l'equip",'Diciembre de 2026':'Desembre de 2026','Qué significa cada color':'Què significa cada color','Ausencias de diciembre':'Absències de desembre',
+'Horas y ausencias por periodo, listas para Excel y Odoo':'Hores i absències per període, preparades per a Excel i Odoo','Esta semana':'Esta setmana','Este mes':'Este mes','Mes anterior':'Mes anterior','Personalizado':'Personalitzat',
+'Desde':'Des de','Hasta':'Fins a','Total del equipo':"Total de l'equip",'Días':'Dies','Horas':'Hores','Extra':'Extra','Sobre horario':'Sobre horari','Horas extra en 2026':'Hores extra en 2026',
+'Lo trabajado por encima de su horario cada día. Tope anual: 80 h por persona (se cambia en Ajustes).':"El treballat per damunt del seu horari cada dia. Límit anual: 80 h per persona (es canvia en Ajustos).",
+'Exportar a Excel':'Exportar a Excel','Asistencias para Odoo':'Assistències per a Odoo','Ausencias para Odoo':'Absències per a Odoo','Resumen por persona':'Resum per persona','Descargar .xlsx':'Descarregar .xlsx',
+'Columnas employee_id, check_in y check_out para importar en Odoo › Asistencias. Incluye una segunda hoja con pausas y ubicación.':'Columnes employee_id, check_in i check_out per a importar en Odoo › Assistències. Inclou un segon full amb pauses i ubicació.',
+'Vacaciones y bajas aprobadas con employee_id, holiday_status_id y fechas, para importar en Odoo › Ausencias.':'Vacances i baixes aprovades amb employee_id, holiday_status_id i dates, per a importar en Odoo › Absències.',
+'Días y horas trabajadas, pausas y días de ausencia del periodo. Para revisar o enviar a la gestoría.':"Dies i hores treballades, pauses i dies d'absència del període. Per a revisar o enviar a la gestoria.",
+'Descarga completada':'Descàrrega completada','Deshacer':'Desfer','Quién trabaja, cuántas horas y qué falta por aprobar.':'Qui treballa, quantes hores i què falta per aprovar.',
+'Inmaculada Concepción':'Immaculada Concepció','Navidad':'Nadal','Día de la Constitución':'Dia de la Constitució'
+};
+const EN={
+'Resumen':'Overview','Fichajes':'Time records','Ausencias':'Time off','Equipo':'Team','Informes':'Reports','Ajustes':'Settings','Mi cuenta':'My account','Administración':'Admin',
+'Martes, 1 de diciembre':'Tuesday, 1 December','Buenos días, Elena':'Good morning, Elena','Exportar':'Export','Registrar ausencia':'Record time off',
+'Trabajando ahora':'Working now','Horas esta semana':'Hours this week','14 personas':'14 people','Por aprobar':'To approve','solicitudes':'requests','Ausentes hoy':'Off today','vacaciones o bajas':'holidays or sick leave',
+'Ahora mismo':'Right now','Actualizado':'Updated','Pendiente de aprobar':'Awaiting approval','Ver todas':'See all','de 14 personas':'of 14 people','de 14 · 2 en pausa':'of 14 · 2 on a break',
+'Trabajando':'Working','En pausa':'On a break','Sin fichar':'Not clocked in','Ausente':'Away','desde':'since','Aprobar':'Approve','Aprobada':'Approved','Pendiente':'Pending',
+'Vacaciones':'Holidays','Médico':'Doctor','Asuntos propios':'Personal matters','Baja por enfermedad':'Sick leave','Viaje familiar':'Family trip','Revisión, solo por la mañana':'Check-up, morning only',
+'Asistencias del equipo · toca una jornada para ver horas y ubicación':'Team attendance · click a day to see hours and location','Exportar para Odoo':'Export for Odoo',
+'30 nov – 6 dic':'30 Nov – 6 Dec','Semana':'Week','Mes':'Month','Calendario':'Calendar','Lista':'List','Añadir fichaje':'Add record','Ayuda con el calendario':'Calendar help',
+'Persona':'Person','Total':'Total','Lun':'Mon','Mar':'Tue','Mié':'Wed','Jue':'Thu','Vie':'Fri','Sáb':'Sat','Dom':'Sun','ahora':'now',
+'Oficial de 1ª':'Skilled painter','Oficial de 2ª':'Painter','Encargado':'Foreman','Peón':'Labourer',
+'Lunes, 30 de noviembre':'Monday, 30 November','Horas extra':'Overtime','Jornada completa':'Full day','Jornada corta':'Short day','Entrada':'Clock in','Salida':'Clock out','Trabajado':'Worked','Pausas':'Breaks',
+'Jornada':'Day','Corregir':'Correct','Borrar':'Delete','Corregir tramo':'Correct record','Pausa (min)':'Break (min)','Motivo':'Reason','Olvidó fichar la salida, error de hora…':'Forgot to clock out, wrong time…',
+'Se guarda en el historial junto a quién hizo el cambio.':'Saved in the history along with who made the change.','Guardar':'Save','Cancelar':'Cancel','Olvidó fichar la salida':'Forgot to clock out','Fichaje corregido':'Record corrected',
+'Vacaciones, médico, bajas y permisos del equipo':"The team's holidays, doctor's visits, sick leave and permits",'Diciembre de 2026':'December 2026','Qué significa cada color':'What each colour means','Ausencias de diciembre':'Time off in December',
+'Horas y ausencias por periodo, listas para Excel y Odoo':'Hours and time off by period, ready for Excel and Odoo','Esta semana':'This week','Este mes':'This month','Mes anterior':'Last month','Personalizado':'Custom',
+'Desde':'From','Hasta':'To','Total del equipo':'Team total','Días':'Days','Horas':'Hours','Extra':'Overtime','Sobre horario':'vs schedule','Horas extra en 2026':'Overtime in 2026',
+'Lo trabajado por encima de su horario cada día. Tope anual: 80 h por persona (se cambia en Ajustes).':'Time worked above their schedule each day. Yearly cap: 80 h per person (change it in Settings).',
+'Exportar a Excel':'Export to Excel','Asistencias para Odoo':'Attendance for Odoo','Ausencias para Odoo':'Time off for Odoo','Resumen por persona':'Summary per person','Descargar .xlsx':'Download .xlsx',
+'Columnas employee_id, check_in y check_out para importar en Odoo › Asistencias. Incluye una segunda hoja con pausas y ubicación.':'employee_id, check_in and check_out columns to import into Odoo › Attendances. Includes a second sheet with breaks and location.',
+'Vacaciones y bajas aprobadas con employee_id, holiday_status_id y fechas, para importar en Odoo › Ausencias.':'Approved holidays and leave with employee_id, holiday_status_id and dates, to import into Odoo › Time Off.',
+'Días y horas trabajadas, pausas y días de ausencia del periodo. Para revisar o enviar a la gestoría.':'Days and hours worked, breaks and days off in the period. To review or send to your accountant.',
+'Descarga completada':'Download complete','Deshacer':'Undo','Quién trabaja, cuántas horas y qué falta por aprobar.':"Who's working, how many hours, and what needs approving.",
+'Inmaculada Concepción':'Immaculate Conception','Navidad':'Christmas','Día de la Constitución':'Constitution Day'
+};
+const L=t=>LANG==='ca'?(CA[t]??t):LANG==='en'?(EN[t]??t):t;
+</script>
+<script>
+// Iconos de lucide (los mismos que usa el panel)
+const IC={
+grid:'<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+list:'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+caldays:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+sheet:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/>',
+gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+calplus:'<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/>',
+pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+clip:'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
+chl:'<path d="m15 18-6-6 6-6"/>',chr:'<path d="m9 18 6-6-6-6"/>',chd:'<path d="m6 9 6 6 6-6"/>',
+listic:'<line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/>',
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+pen:'<path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+calrange:'<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M17 14h-6"/><path d="M13 18H7"/><path d="M7 14h.01"/><path d="M17 18h.01"/>',
+okc:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m8 12 3 3 5-6" stroke="#fff"/>'
+};
+const svg=(k,s='')=>`<svg class="i" viewBox="0 0 24 24"${s?` style="${s}"`:''}>${IC[k]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=IC[el.dataset.ic]||'';el.setAttribute('viewBox','0 0 24 24');});
+
+// ── Equipo de demostración (apps/web/src/lib/demo-data.ts) ──
+const P=[
+ {n:'Marcos Ferrer',r:'Oficial de 1ª',h:40},{n:'Lucía Navarro',r:'Oficial de 1ª',h:40},{n:'Javier Soler',r:'Encargado',h:40},{n:'Andrea Molina',r:'Oficial de 2ª',h:40},
+ {n:'Raúl Pastor',r:'Peón',h:40},{n:'Carmen Vidal',r:'Oficial de 1ª',h:30},{n:'Iván Gómez',r:'Oficial de 2ª',h:40},{n:'Sergio Martí',r:'Peón',h:40},
+ {n:'Paula Ortega',r:'Oficial de 1ª',h:40},{n:'Diego Llorens',r:'Oficial de 2ª',h:40},{n:'Nuria Esteve',r:'Peón',h:30},{n:'Óscar Peris',r:'Encargado',h:40},
+ {n:'Laura Sanchis',r:'Oficial de 1ª',h:40},{n:'Hugo Cervera',r:'Peón',h:40}
+];
+const SITES=['C/ Colón 14, Valencia','Av. Blasco Ibáñez 92, Valencia','C/ Arquitecto Tolsà 3, Valencia','Pol. Ind. Fuente del Jarro, Paterna'];
+const TINTS=['#cfe9e4','#d6e6f5','#f3e3c9','#e6dcf2','#d9ecd2','#f2d8d5'];
+const ini=n=>n.split(' ').filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
+const av=(i,s=36)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${s*.36}px;background:${TINTS[P[i].n.charCodeAt(0)%6]}">${ini(P[i].n)}</span>`;
+const short=n=>{const[a,b]=n.split(' ');return b?`${a} ${b[0]}.`:a;};
+const hm=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h===0?`${r}m`:r===0?`${h}h`:`${h}h ${String(r).padStart(2,'0')}m`;};
+const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h===0?`${r} min`:r===0?`${h} h`:`${h} h ${String(r).padStart(2,'0')} min`;};
+const tm=s=>{const[a,b]=s.split(':');return +a*60+ +b;};
+const TYPE={vacaciones:{bg:'rgb(43 127 174 / .2)',fg:'#16557c',solid:'#2b7fae',l:'Vacaciones'},medico:{bg:'rgb(11 143 122 / .2)',fg:'#06685a',solid:'#0b8f7a',l:'Médico'},asuntos_propios:{bg:'rgb(122 92 194 / .2)',fg:'#4e3fb0',solid:'#7a5cc2',l:'Asuntos propios'},baja_enfermedad:{bg:'rgb(176 64 136 / .18)',fg:'#8a2a6c',solid:'#b04088',l:'Baja por enfermedad'}};
+const STATE={trabajando:['Trabajando','var(--work)','var(--work-soft)'],pausa:['En pausa','var(--pause)','var(--pause-soft)'],fuera:['Sin fichar','var(--off)','var(--off-soft)'],ausente:['Ausente','#6a5acd','rgb(106 90 205 / .13)']};
+const badge=s=>{const[l,c,b]=STATE[s];return `<span class="badge${s==='trabajando'?' work':''}" style="color:${c};background:${b}"><i></i>${L(l)}</span>`;};
+const REQ={pendiente:['Pendiente','var(--pause)','var(--pause-soft)'],aprobada:['Aprobada','var(--work)','var(--work-soft)']};
+const rbadge=s=>`<span class="rb" style="color:${REQ[s][1]};background:${REQ[s][2]}">${L(REQ[s][0])}</span>`;
+// Fechas cortas como en el panel («14 dic – 18 dic · 5 días»), traducidas para la web
+const MES={es:{nov:'nov',dic:'dic'},ca:{nov:'nov.',dic:'des.'},en:{nov:'Nov',dic:'Dec'}};
+const whenTx=w=>w.replace(/\b(nov|dic)\b/g,m=>MES[LANG][m]).replace(/(\d+) días?/,(_,n)=>LANG==='en'?`${n} ${n==='1'?'day':'days'}`:LANG==='ca'?`${n} ${n==='1'?'dia':'dies'}`:`${n} ${n==='1'?'día':'días'}`);
+
+if(LANG!=='es'){
+  document.documentElement.lang=LANG;
+  const w=document.createTreeWalker(document.getElementById('stage'),NodeFilter.SHOW_TEXT);
+  for(let n=w.nextNode();n;n=w.nextNode()){
+    const m=n.data.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])continue;
+    const v=L(m[2].replace(/\s+/g,' '));if(v!==m[2])n.data=m[1]+v+m[3];
+  }
+}
+
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const stage=$('#stage'),cur=$('#cur');
+let S=1;
+function fit(){S=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${S})`;}
+addEventListener('resize',fit);fit();
+
+const ABORT=Symbol('abort');
+let gen=0,paused=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function wait(ms){const g=gen;let left=ms;while(left>0){const st=Math.min(40,left);await sleep(st);if(g!==gen)throw ABORT;if(!paused)left-=st;}}
+let cx=1300,cy=760;
+function place(x,y,d){cx=x;cy=y;cur.style.transition=d?`transform ${d}ms cubic-bezier(.65,0,.35,1)`:'none';cur.style.transform=`translate(${x}px,${y}px)`;}
+async function moveTo(el,dx=.5,dy=.5,d=800){
+  const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();
+  place((r.left-s.left)/S+(r.width/S)*dx,(r.top-s.top)/S+(r.height/S)*dy,d);await wait(d+60);
+}
+async function click(el){
+  cur.classList.add('down');el?.classList.add('press');
+  const r=document.createElement('div');r.className='rip';r.style.left=cx+'px';r.style.top=cy+'px';stage.appendChild(r);setTimeout(()=>r.remove(),600);
+  await wait(140);cur.classList.remove('down');el?.classList.remove('press');await wait(80);
+}
+async function type(el,text,speed=60){
+  el.classList.add('focus');const v=el.querySelector('.v');const ph=el.querySelector('.ph2');if(ph)ph.style.display='none';v.textContent='';
+  for(const ch of L(text)){v.textContent+=ch;await wait(speed);}
+  await wait(200);el.classList.remove('focus');
+}
+function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
+let toastTimer;
+function toast(t,undo){$('#toastTx').textContent=t;$('#toastU').style.display=undo?'':'none';const e=$('#toast');e.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('on'),2600);}
+
+// ── Resumen: estado de «ahora mismo» de demo-data.ts (Marcos entra a las 08:02) ──
+const LIVE=[[0,'fuera'],[1,'trabajando','07:12',0],[2,'pausa','10:50',1],[3,'ausente'],[4,'trabajando','07:31',2],[5,'fuera'],[6,'trabajando','08:02',3],[7,'trabajando','07:58',2],[8,'trabajando','07:15',1],[9,'trabajando','07:40',3],[10,'fuera'],[11,'trabajando','07:02',0],[12,'pausa','10:35',2],[13,'trabajando','07:49',1]];
+function buildLive(marcosIn,flash){
+  const rows=LIVE.map(r=>r[0]===0&&marcosIn?[0,'trabajando','08:02',0]:r);
+  const ord={trabajando:0,pausa:1,fuera:2,ausente:3};
+  rows.sort((a,b)=>ord[a[1]]-ord[b[1]]);
+  $('#live').innerHTML=rows.slice(0,8).map(([i,s,t,site])=>{
+    const sub=site!=null?`${svg('pin')}<span style="overflow:hidden;text-overflow:ellipsis">${SITES[site]}</span>`:(s==='ausente'?L('Vacaciones'):L(P[i].r));
+    return `<div class="lrow${flash&&i===0?' flash':''}">${av(i)}<div class="who"><b>${P[i].n}</b><span>${sub}</span></div><div class="rt">${badge(s)}${t?`<small class="tnum">${L('desde')} ${t}</small>`:''}</div></div>`;
+  }).join('');
+}
+const PEND=[
+ {id:'m',i:0,t:'vacaciones',w:'14 dic – 18 dic · 5 días'},
+ {id:'l',i:1,t:'vacaciones',w:'19 dic – 30 dic · 7 días',note:'Viaje familiar'},
+ {id:'r',i:4,t:'medico',w:'4 dic · 1 día',clip:'cita-medico.pdf',note:'Revisión, solo por la mañana'},
+];
+function pendRow(r,state,compact){
+  const right=state==='aprobada'?rbadge('aprobada'):`<span class="rbtns"><span class="pill light s40">${svg('x')}</span><span class="pill dark h40" data-ok="${r.id}">${svg('check')}<span>${L('Aprobar')}</span></span></span>`;
+  return `<div class="req">${av(r.i)}<div class="who" style="flex-basis:10rem"><b>${P[r.i].n}</b><span class="tnum" style="color:var(--ink-2)">${L(TYPE[r.t].l)} · ${whenTx(r.w)}${r.clip?` · ${svg('clip','font-size:12px;vertical-align:-2px')} <u style="text-underline-offset:3px;color:var(--ink);font-weight:560">${r.clip}</u>`:''}</span>${!compact&&r.note?`<p class="note">“${L(r.note)}”</p>`:''}</div>${right}</div>`;
+}
+function buildPend(withMarcos,approved){
+  $('#pend').innerHTML=PEND.filter(r=>r.id!=='m'||withMarcos).map(r=>pendRow(r,r.id==='m'&&approved?'aprobada':'pendiente',true)).join('');
+}
+function setFigs(working,pend,upd){
+  $('#fWork').textContent=working;$('#fPend').textContent=pend;$('#cnt').textContent=pend;
+  if(upd)$('#upd').textContent=`${L('Actualizado')} ${upd}`;
+}
+
+// ── Fichajes: semana del 30 nov al 6 dic (lunes completo, martes en curso a las 11:08) ──
+// [entrada, salida, pausa] del lunes 30; null = ausencia
+const MON=[['07:58','16:11',20],['07:12','15:44',30],['07:05','15:40',45],null,['07:31','19:58',30],['08:10','14:25',15],['08:02','16:40',30],['07:58','16:20',45],['07:15','15:30',30],['07:40','14:50',30],['08:00','14:15',15],['07:02','16:05',45],['07:20','15:55',30],['07:49','16:10',30]];
+const TUE=['08:02','07:12','07:05',null,'07:31',null,'08:02','07:58','07:15','07:40',null,'07:02','07:20','07:49'];
+const NOW=tm('11:08');
+const pct=m=>((m/60-6)/(21-6))*100;
+const BAR={ok:['rgb(11 143 122 / .18)','#06685a','Jornada completa'],extra:['rgb(43 127 174 / .2)','#16557c','Horas extra'],corta:['rgb(194 122 14 / .2)','#8a5405','Jornada corta'],curso:['rgb(11 143 122 / .1)','#06685a','Trabajando ahora']};
+let fixed=false;
+const monRec=i=>{const r=MON[i];if(!r)return null;if(i===4&&fixed)return ['07:31','16:05',30];return r;};
+const worked=(a,b,p)=>tm(b)-tm(a)-p;
+const status=(m,i)=>{const t=P[i].h/5*60;return m>t+30?'extra':m<t-60?'corta':'ok';};
+function cellHtml(i,day){
+  const guides=[9,13,17].map(h=>`<span class="gd" style="left:${pct(h*60)}%"></span>`).join('');
+  if(day===0){
+    const r=monRec(i);if(!r)return `<div class="cell"><div class="abs">${L('Vacaciones')}</div></div>`;
+    const m=worked(...r),st=status(m,i),[bg,fg]=BAR[st];
+    return `<div class="cell" data-c="${i}">${guides}<span class="trk"><span class="seg" style="left:calc(${pct(tm(r[0]))}% + 1px);width:calc(${pct(tm(r[1]))-pct(tm(r[0]))}% - 2px);background:${bg};color:${fg}"><span>${hm(m)}</span></span></span><span class="cap tnum"><span>${r[0]} → ${r[1]}</span>${i===4&&fixed?svg('pen'):''}</span></div>`;
+  }
+  if(day===1){
+    if(i===3)return `<div class="cell today"><div class="abs">${L('Vacaciones')}</div></div>`;
+    const a=TUE[i];if(!a)return '<div class="cell today"></div>';
+    const m=NOW-tm(a)-(i===2||i===12?18:0);const[bg,fg]=BAR.curso;
+    return `<div class="cell today">${guides}<span class="trk"><span class="seg curso" style="left:calc(${pct(tm(a))}% + 1px);width:calc(${pct(NOW)-pct(tm(a))}% - 2px);background:${bg};color:${fg}"><span>${hm(m)}</span></span></span><span class="cap tnum"><span>${a} → ${L('ahora')}</span></span></div>`;
+  }
+  return `<div class="cell${day>=5?' we':''}"></div>`;
+}
+function buildGantt(){
+  const D=[['Lun',30],['Mar',1],['Mié',2],['Jue',3],['Vie',4],['Sáb',5],['Dom',6]];
+  let h=`<div class="gr ghead"><div class="p">${L('Persona')}</div>${D.map(([d,n],k)=>`<div class="d${k===1?' today':''}${k>=5?' we':''}"><span>${L(d)}</span><b class="tnum">${n}</b></div>`).join('')}<div class="t">${L('Total')}</div></div>`;
+  P.forEach((p,i)=>{
+    const r=monRec(i);const mon=r?worked(...r):0;const tue=TUE[i]?NOW-tm(TUE[i]):0;const tot=mon+tue;
+    h+=`<div class="gr grow2" data-r="${i}"><div class="gname">${av(i,32)}<div style="min-width:0"><b>${p.n}</b><span>${L(p.r)}</span></div></div>${[0,1,2,3,4,5,6].map(d=>cellHtml(i,d)).join('')}<div class="gtot"><b class="tnum">${hm(tot)}</b><span><i style="width:${Math.min(100,tot/(p.h*60)*100)}%"></i></span></div></div>`;
+  });
+  $('#gantt').innerHTML=h;
+}
+// Cajón de la jornada (Detail de fichajes-view.tsx)
+function detailHtml(r){
+  const [a,b,p]=r,m=worked(a,b,p),st=status(m,4),[bg,fg,lb]=BAR[st];
+  return `<div class="dh">${av(4,44)}<div class="t"><b>${P[4].n}</b><span>${L('Lunes, 30 de noviembre')}</span></div><span class="x">${svg('x')}</span></div>
+  <span class="st" id="dSt" style="background:${bg};color:${fg}">${L(lb)}</span>
+  <dl class="dl tnum"><div><dt>${L('Entrada')}</dt><dd>${a}</dd></div><div><dt>${L('Salida')}</dt><dd id="dOut">${b}</dd></div><div><dt>${L('Trabajado')}</dt><dd id="dWork">${dur(m)}</dd></div><div><dt>${L('Pausas')}</dt><dd>${dur(p)}</dd></div></dl>
+  <div class="tline"><i id="dBar" style="left:${pct(tm(a))}%;width:${pct(tm(b))-pct(tm(a))}%;background:${fg}"></i></div>
+  <div class="tticks tnum">${[6,9,12,15,18,21].map(t=>`<span style="left:${pct(t*60)}%">${t}:00</span>`).join('')}</div>
+  <div class="tramo"><div class="h"><span>${L('Jornada')}</span><span class="tnum" id="dTr">${a} – ${b} <em>· ${hm(m)}</em></span></div><p class="ps tnum">${L('Pausas')}: ${dur(p)}</p>
+   ${['Entrada','Salida'].map(k=>`<div class="loc">${svg('pin')}<div style="flex:1;min-width:0"><p>${L(k)}</p><p>C/ Arquitecto Tolsà 3, Valencia <span style="color:var(--ink-3)">· ±9 m</span></p></div></div>`).join('')}
+   <div class="tbtns" id="dBtns"><span class="pill light" id="bCorr">${svg('pen')}<span>${L('Corregir')}</span></span><span class="pill light">${svg('trash')}<span>${L('Borrar')}</span></span></div>
+   <div id="dForm"></div>
+  </div>`;
+}
+const formHtml=()=>`<div class="form"><b>${L('Corregir tramo')}</b>
+  <div class="f3"><div class="fld"><label>${L('Entrada')}</label><div class="inp tnum"><span class="v">07:31</span></div></div><div class="fld"><label>${L('Salida')}</label><div class="inp tnum" id="iOut"><span class="v">19:58</span></div></div><div class="fld"><label>${L('Pausa (min)')}</label><div class="inp tnum"><span class="v">30</span></div></div></div>
+  <div class="fld"><label>${L('Motivo')}</label><div class="inp" id="iWhy"><span class="v"></span><span class="ph2">${L('Olvidó fichar la salida, error de hora…')}</span></div><p class="hint">${L('Se guarda en el historial junto a quién hizo el cambio.')}</p></div>
+  <div class="fb"><span class="pill dark" id="bSave">${L('Guardar')}</span><span class="pill light">${L('Cancelar')}</span></div></div>`;
+
+// ── Ausencias: calendario de diciembre de 2026 (semanas de lunes a domingo) ──
+const ABS=[
+ {i:3,t:'vacaciones',a:'2026-11-29',b:'2026-12-07',s:'aprobada',w:'29 nov – 7 dic · 6 días'},
+ {i:5,t:'medico',a:'2026-12-03',b:'2026-12-04',s:'aprobada',w:'3 dic – 4 dic · 2 días'},
+ {i:4,t:'medico',a:'2026-12-04',b:'2026-12-04',s:'pendiente',w:'4 dic · 1 día'},
+ {i:6,t:'asuntos_propios',a:'2026-12-10',b:'2026-12-10',s:'aprobada',w:'10 dic · 1 día'},
+ {i:0,t:'vacaciones',a:'2026-12-14',b:'2026-12-18',s:'aprobada',w:'14 dic – 18 dic · 5 días',id:'m'},
+ {i:1,t:'vacaciones',a:'2026-12-19',b:'2026-12-30',s:'pendiente',w:'19 dic – 30 dic · 7 días'},
+];
+const FEST={'2026-12-06':'Día de la Constitución','2026-12-08':'Inmaculada Concepción','2026-12-25':'Navidad'};
+function addD(s,n){const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function buildCal(){
+  let h='';const start='2026-11-30';
+  for(let w=0;w<5;w++){
+    const days=Array.from({length:7},(_,k)=>addD(start,w*7+k));
+    h+=`<div class="wrow"><div class="days7">${days.map((d,k)=>{const f=FEST[d];return `<div class="dc${f?' fest':k>=5?' we':''}${d.slice(5,7)!=='12'?' out':''}${d==='2026-12-01'?' today':''}"><b class="tnum">${+d.slice(8)}</b>${f?`<span class="fn">${L(f)}</span>`:''}</div>`;}).join('')}</div><div class="bars" data-w="${w}"></div></div>`;
+  }
+  $('#weeks').innerHTML=h;
+}
+function calBars(focus){
+  const start='2026-11-30',pendTx=LANG==='en'?'pending':LANG==='ca'?'pendent':'pendiente';
+  $$('.bars').forEach(box=>{
+    const w=+box.dataset.w,ws=addD(start,w*7),we=addD(start,w*7+6);
+    const segs=ABS.filter(r=>r.a<=we&&r.b>=ws).map(r=>{const s=r.a<ws?ws:r.a,e=r.b>we?we:r.b;const si=(Date.parse(s)-Date.parse(ws))/864e5,span=(Date.parse(e)-Date.parse(s))/864e5+1;return {r,si,span,cl:r.a<ws,cr:r.b>we};});
+    const lanes=[];segs.forEach(sg=>{let l=0;while(lanes[l]&&lanes[l].some(o=>!(sg.si+sg.span<=o.si||o.si+o.span<=sg.si)))l++;(lanes[l]=lanes[l]||[]).push(sg);sg.lane=l;});
+    box.innerHTML=segs.map(sg=>{const T=TYPE[sg.r.t],pend=sg.r.s==='pendiente',dim=focus&&focus!==sg.r.id;
+      return `<span class="abar${pend?' pend':''}${dim?' dim':''}" style="top:${sg.lane*22}px;left:calc(${sg.si/7*100}% + ${sg.cl?0:3}px);width:calc(${sg.span/7*100}% - ${(sg.cl?0:3)+(sg.cr?0:3)}px);background:${T.bg};color:${T.fg};border-color:${T.solid};border-radius:${sg.cl?0:6}px ${sg.cr?0:6}px ${sg.cr?0:6}px ${sg.cl?0:6}px;${sg.cl||pend?'':`box-shadow:inset 3px 0 0 ${T.solid}`}">${short(P[sg.r.i].n)}${sg.span>=2?` · ${L(T.l)}`:''}${pend&&sg.span>=3?` · ${pendTx}`:''}</span>`;}).join('');
+  });
+}
+function buildAList(focus){
+  $('#acnt').textContent=LANG==='en'?`${ABS.length} absences · click a day on the calendar to filter`:LANG==='ca'?`${ABS.length} absències · toca un dia del calendari per a filtrar`:`${ABS.length} ausencias · toca un día del calendario para filtrar`;
+  $('#alist').innerHTML=ABS.map(r=>{const T=TYPE[r.t];return `<div class="arow"><div class="bt${focus&&focus===r.id?' hl':''}" data-a="${r.id||''}">${av(r.i,34)}<div style="flex:1;min-width:0"><b style="display:block;font-size:14px;font-weight:680">${P[r.i].n}</b><div class="meta"><span class="tp" style="background:${T.bg};color:${T.fg}">${L(T.l)}</span><span class="tnum">${whenTx(r.w)}</span></div></div>${rbadge(r.s)}</div><span class="ed">${svg('pen')}</span></div>`;}).join('');
+}
+function buildPend2(){
+  const rows=PEND.filter(r=>r.id!=='m');
+  $('#pendTitle').textContent=`${L('Pendiente de aprobar')} · ${rows.length}`;
+  $('#pend2').innerHTML=rows.map(r=>pendRow(r,'pendiente',false)).join('');
+}
+
+// ── Informes: [días, minutos trabajados, días de ausencia, minutos extra] ──
+const NOVR=[[20,9472,0,95],[20,9655,0,190],[19,9013,0,64],[15,7176,5,32],[20,9894,0,452],[20,7184,0,41],[18,8642,2,118],[20,9560,0,76],[20,9611,0,88],[20,9420,0,40],[20,7210,0,28],[20,9775,0,260],[20,9542,0,61],[19,9126,1,57]];
+const DECR=[[1,184,0,0],[1,236,0,0],[1,225,0,0],[0,0,1,0],[1,217,0,0],[0,0,0,0],[1,186,0,0],[1,190,0,0],[1,233,0,0],[1,208,0,0],[0,0,0,0],[1,246,0,0],[1,210,0,0],[1,199,0,0]];
+const NOVEXP=[9600,9600,9600,7200,9600,7200,8640,9600,9600,9600,7200,9600,9600,9120];
+const DECEXP=[480,480,480,0,480,360,480,480,480,480,360,480,480,480];
+const OT=[[4,'38h 20m',47.9],[11,'31h 05m',38.9],[1,'24h 40m',30.8],[6,'19h 50m',24.8],[0,'16h 15m',20.3]];
+const DATES={es:['Mar, 1 dic 2026','Jue, 31 dic 2026','Dom, 1 nov 2026','Lun, 30 nov 2026'],ca:['Dt., 1 des. 2026','Dj., 31 des. 2026','Dg., 1 nov. 2026','Dl., 30 nov. 2026'],en:['Tue, 1 Dec 2026','Thu, 31 Dec 2026','Sun, 1 Nov 2026','Mon, 30 Nov 2026']};
+function buildRep(prev){
+  const R=prev?NOVR:DECR,E=prev?NOVEXP:DECEXP;
+  $('#rep').innerHTML=R.slice(0,10).map(([d,m,a,x],i)=>{const diff=prev||m?m-E[i]:0;const col=Math.abs(diff)<60?'var(--ink-2)':diff>0?'var(--work)':'var(--danger)';
+    return `<tr><td><span class="nm">${av(i,28)}<span style="overflow:hidden;text-overflow:ellipsis">${P[i].n}</span></span></td><td class="tnum">${d}</td><td class="tnum" style="font-weight:680">${hm(m)}</td><td class="tnum" style="color:var(--ink-2)">${a?`${a} d`:'—'}</td><td class="tnum" style="color:#16557c;font-weight:560">${x?hm(x):'—'}</td><td class="tnum" style="color:${col}">${diff>0?'+':diff<0?'−':''}${hm(Math.abs(diff))}</td></tr>`;}).join('');
+  const tot=R.reduce((s,r)=>s+r[1],0),ext=R.reduce((s,r)=>s+r[3],0);
+  $('#totH').textContent=hm(tot);$('#totX').textContent=ext?`${hm(ext)} extra`:'';
+  const D=DATES[LANG];$('#dFrom').textContent=prev?D[2]:D[0];$('#dTo').textContent=prev?D[3]:D[1];
+  $$('#presets .pill').forEach(p=>p.className='pill '+(p.dataset.p===(prev?'anterior':'mes')?'dark':'ghost'));
+}
+$('#ot').innerHTML=OT.map(([i,h,p])=>`<div class="ot"><div class="l"><span>${P[i].n}</span><b class="tnum" style="color:#2b7fae">${h} <small>/ 80h</small></b></div><div class="br"><i style="width:${p}%"></i></div></div>`).join('');
+
+// ── Navegación ──
+function show(v){
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  $$('.nv').forEach(x=>x.classList.toggle('act',x.dataset.n===v));
+}
+// La barra lateral se abre al pasar el ratón (420 ms) y empuja la página, como en el panel real
+async function navTo(n){
+  const side=$('#side');
+  await moveTo($(`.nv[data-n="${n}"] .col60`),.5,.5,900);
+  side.classList.add('open');await wait(560);
+  const nav=$(`.nv[data-n="${n}"]`);await moveTo(nav,.5,.5,320);nav.classList.add('hov');await wait(140);await click();nav.classList.remove('hov');
+  show(n);await wait(100);
+  place(cx+460,cy+60,700);side.classList.remove('open');await wait(720);
+}
+
+function base(o){
+  $$('.rip').forEach(r=>r.remove());
+  $('#end').classList.remove('on');$('#toast').classList.remove('on');$('#dl').classList.remove('on');
+  $('#dim').classList.remove('on');$('#drawer').classList.remove('on');$('#side').classList.remove('open');
+  const sc=$('#ausScroll');sc.style.transition='none';sc.style.transform='';void sc.offsetWidth;sc.style.transition='';
+  fixed=!!o.fixed;
+  buildLive(!!o.marcos);buildPend(!!o.req,!!o.approved);setFigs(o.marcos?9:8,o.req&&!o.approved?3:2,o.upd||'08:01');
+  buildGantt();buildCal();calBars(null);buildAList(null);buildPend2();buildRep(false);
+  show(o.view||'resumen');
+  cur.classList.remove('hide');place(o.cx??1300,o.cy??760,0);
+}
+
+const STAGES=[
+  // Quién trabaja ahora: Marcos ficha desde la obra y aparece en el panel
+  async()=>{
+    base({});
+    await wait(1600);
+    await moveTo($('#live .lrow'),.4,.5,1000);
+    await wait(500);
+    buildLive(true,true);setFigs(9,2,'08:02');bump($('#fWork'));
+    await wait(1900);$('#live .lrow')?.classList.remove('flash');await wait(800);
+  },
+  // Aprobar las vacaciones que pidió Marcos desde el móvil
+  async()=>{
+    base({marcos:true,req:true,upd:'11:07'});
+    await wait(800);
+    const ok=$('[data-ok="m"]');await moveTo(ok,.5,.5,1000);await wait(250);await click(ok);
+    buildPend(true,true);setFigs(9,2);bump($('#fPend'));
+    toast(LANG==='en'?"Marcos's request approved":LANG==='ca'?'Aprovada la sol·licitud de Marcos':'Aprobada la solicitud de Marcos',true);
+    await wait(2600);
+  },
+  // Corregir un fichaje (con motivo; queda en el historial)
+  async()=>{
+    base({marcos:true,req:true,approved:true,upd:'11:08'});
+    await wait(500);
+    await navTo('fichajes');
+    await wait(700);
+    const row=$('.grow2[data-r="4"]'),cell=row.querySelector('[data-c="4"]');row.classList.add('hl');
+    await moveTo(cell,.5,.4,900);await click(cell);row.classList.remove('hl');
+    const ds=$('#dscroll');ds.style.transform='';ds.innerHTML=detailHtml(MON[4]);$('#dim').classList.add('on');$('#drawer').classList.add('on');await wait(900);
+    const bc=$('#bCorr');await moveTo(bc,.5,.5,800);await click(bc);
+    $('#dBtns').style.display='none';$('#dForm').innerHTML=formHtml();await wait(300);
+    ds.style.transform='translateY(-240px)';await wait(700);
+    const io=$('#iOut');await moveTo(io,.5,.5,700);await click();await type(io,'16:05',140);
+    const iw=$('#iWhy');await moveTo(iw,.3,.5,500);await click();await type(iw,'Olvidó fichar la salida',45);
+    const sv=$('#bSave');await moveTo(sv,.5,.5,700);await click(sv);
+    fixed=true;const m=worked('07:31','16:05',30);
+    $('#dForm').innerHTML='';$('#dBtns').style.display='';ds.style.transform='';
+    $('#dOut').textContent='16:05';$('#dWork').textContent=dur(m);$('#dTr').innerHTML=`07:31 – 16:05 <em>· ${hm(m)}</em>`;
+    const st=$('#dSt');st.style.background=BAR.ok[0];st.style.color=BAR.ok[1];st.textContent=L(BAR.ok[2]);
+    const bar=$('#dBar');bar.style.width=(pct(tm('16:05'))-pct(tm('07:31')))+'%';bar.style.background=BAR.ok[1];
+    toast(L('Fichaje corregido'));
+    await wait(1600);
+    $('#drawer').classList.remove('on');$('#dim').classList.remove('on');buildGantt();
+    const r2=$('.grow2[data-r="4"]');r2.classList.add('hl');await wait(1500);r2.classList.remove('hl');
+  },
+  // Calendario de ausencias del mes
+  async()=>{
+    base({marcos:true,req:true,approved:true,fixed:true,view:'fichajes',cx:900,cy:600});
+    await wait(500);
+    await navTo('ausencias');
+    await wait(1100);
+    $('#ausScroll').style.transform='translateY(-262px)';await wait(1000);
+    const b=$('#alist .bt[data-a="m"]');await moveTo(b,.4,.5,900);await click(b);
+    buildAList('m');calBars('m');
+    await wait(2000);
+  },
+  // Informes y Excel para Odoo
+  async()=>{
+    base({marcos:true,req:true,approved:true,fixed:true,view:'ausencias',cx:900,cy:600});
+    await wait(500);
+    await navTo('informes');
+    await wait(900);
+    const p=$('#presets [data-p="anterior"]');await moveTo(p,.5,.5,900);await click(p);buildRep(true);
+    await wait(1500);
+    const x=$('#bXls');await moveTo(x,.5,.5,900);await click(x);
+    await wait(300);$('#dl').classList.add('on');
+    await wait(2000);cur.classList.add('hide');await wait(600);
+    $('#end').classList.add('on');await wait(3400);
+  },
+];
+const NAMES=['Ahora mismo','Aprobar','Corregir','Calendario','Informes'];
+const DUR=[6000,4900,17400,8600,12400];
+
+let etapa=0,stageElapsed=0,next=0,seeking=false;
+const send=m=>{if(parent!==window)parent.postMessage({source:'et-panel',...m},location.origin);};
+const sendState=()=>send({type:'state',stage:etapa,progress:Math.min(1,stageElapsed/DUR[etapa]),paused});
+setInterval(()=>{if(!paused)stageElapsed+=100;sendState();},100);
+function setPaused(p){
+  paused=p;
+  document.getAnimations().forEach(a=>{if(p)a.pause();else if(a.playState==='paused')a.play();});
+  sendState();
+}
+function goTo(i){if(!(i>=0&&i<STAGES.length))return;next=i;seeking=true;gen++;if(paused)setPaused(false);}
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==parent||e.data?.target!=='et-panel')return;
+  if(e.data.cmd==='pause')setPaused(true);
+  else if(e.data.cmd==='play')setPaused(false);
+  else if(e.data.cmd==='goto')goTo(Number(e.data.stage));
+});
+async function run(){
+  send({type:'ready',stages:NAMES,durations:DUR});
+  while(true){
+    try{
+      for(let i=next;i<STAGES.length;i++){etapa=i;stageElapsed=0;seeking=false;await STAGES[i]();}
+      next=0;
+    }catch(err){if(err!==ABORT)throw err;$$('.rip').forEach(r=>r.remove());}
+  }
+}
+run();
+</script>
+</body>
+</html>

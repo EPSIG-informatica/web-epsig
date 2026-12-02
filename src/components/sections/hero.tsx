@@ -15,8 +15,7 @@ export default async function Hero() {
       <div className="relative mx-auto max-w-5xl shrink-0 px-6 text-center">
         <div className="hero-in" style={{ "--d": "0ms" } as React.CSSProperties}>
           <span className="eyebrow eyebrow-dark">
-            <span className="dot" aria-hidden />
-            {t("Partner oficial de Odoo · Agente Digitalizador", "Partner oficial d'Odoo · Agent Digitalitzador", "Official Odoo Partner · Digitalisation Agent")}
+            EPSIG Consultores
           </span>
         </div>
 

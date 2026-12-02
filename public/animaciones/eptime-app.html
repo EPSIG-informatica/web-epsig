@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EpTime · app</title>
+<!--
+  Recreación fiel de la app EpTime del trabajador (apps/mobile del repositorio EpTime): mismos textos,
+  botones, avisos, colores y medidas. Datos de demostración del propio EpTime (lib/demo-data.ts):
+  Marcos Ferrer, Pinturas Demo S.L., C/ Colón 14, Valencia.
+-->
+<style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("manrope-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("manrope-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Colores de apps/mobile/src/ui/theme.ts. Pesos: regular 500, medium 600, semibold 700, bold 800. */
+:root{
+  --ink:#0a2230;--ink-2:#2c4a59;--ink-3:#557483;
+  --work:#0b8f7a;--work-soft:rgba(11,143,122,.12);--pause:#c27a0e;--pause-soft:rgba(194,122,14,.14);
+  --off:#5b7280;--off-soft:rgba(91,114,128,.12);--danger:#c2413a;--danger-soft:rgba(194,65,58,.1);
+  --glass:rgba(255,255,255,.8);--glass-strong:rgba(255,255,255,.9);--glass-border:rgba(255,255,255,.45);--line:rgba(10,34,48,.08);
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0;background:transparent;overflow:hidden}
+body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);font-weight:500;-webkit-font-smoothing:antialiased}
+p{margin:0}
+.tnum{font-variant-numeric:tabular-nums}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Teléfono */
+#stage{position:absolute;left:50%;top:50%;width:420px;height:880px;transform:translate(-50%,-50%)}
+#device{position:absolute;inset:0;border-radius:62px;background:#0b1218;padding:12px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 0 0 5px #05090c,0 40px 80px -30px rgba(0,0,0,.75)}
+#screen{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;isolation:isolate}
+/* WaterBackground de ui/kit.tsx */
+.field{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(62% 40% at 8% 4%,rgba(13,95,110,.85) 0%,transparent 100%),
+  radial-gradient(58% 40% at 95% 20%,rgba(43,127,174,.7) 0%,transparent 100%),
+  radial-gradient(70% 45% at 70% 100%,rgba(159,216,208,.85) 0%,transparent 100%),
+  radial-gradient(50% 35% at 0% 95%,rgba(74,163,166,.6) 0%,transparent 100%),
+  linear-gradient(165deg,#1d6f82 0%,#6fb6c4 48%,#d8eeec 100%)}
+
+#sb{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 36px;color:#fff;font-size:15px;font-weight:700;z-index:5}
+#island{position:absolute;top:11px;left:50%;width:112px;height:32px;margin-left:-56px;border-radius:20px;background:#05090c;z-index:6}
+#sb .r{display:flex;gap:6px;align-items:center}
+.bat{width:25px;height:12px;border:1.6px solid rgba(255,255,255,.9);border-radius:4px;padding:1.5px;position:relative}
+.bat::after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:4px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.9)}
+.bat i{display:block;height:100%;width:78%;background:#fff;border-radius:1.5px}
+
+/* Pantalla con scroll (ui/screen.tsx): padding 16, separación 16 */
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s;overflow:hidden}
+.view.on{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
+.scr{padding:58px 16px 120px;display:flex;flex-direction:column;gap:16px;transition:transform .9s var(--ease-drawer)}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:104px;height:34px;object-fit:contain;object-position:left center;display:block}
+.av{margin-left:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:15px;font-weight:700}
+.date{color:rgba(255,255,255,.82);font-size:15px}
+.h1{color:#fff;font-size:32px;font-weight:700;letter-spacing:-.96px;line-height:1.15;margin-top:2px}
+.sub{color:rgba(255,255,255,.82);font-size:15px;margin-top:4px}
+.glass{background:var(--glass);border:1px solid var(--glass-border);border-radius:22px;padding:18px;box-shadow:0 8px 18px rgba(6,42,54,.1)}
+.glass.strong{background:var(--glass-strong)}
+.stt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:15px;font-weight:700}
+.stt small{font-size:13px;font-weight:500;color:var(--ink-2)}
+
+/* Fichar */
+.clk{display:flex;flex-direction:column;gap:18px}
+.row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:600;background:var(--off-soft);color:var(--off);transition:background-color .25s,color .25s}
+.badge i{width:7px;height:7px;border-radius:4px;background:currentColor}
+.badge.work{background:var(--work-soft);color:var(--work)}
+.badge.work i{animation:blinkdot 1.8s ease-in-out infinite}
+.badge.pause{background:var(--pause-soft);color:var(--pause)}
+@keyframes blinkdot{50%{opacity:.35}}
+.geo{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden}
+.geo .i{font-size:13px}
+.lbl{font-size:14px;color:var(--ink-2)}
+#clock{font-size:58px;font-weight:700;letter-spacing:-1.74px;line-height:64px;transition:color .25s}
+#clock.pause{color:var(--pause)}
+.prog{margin-top:12px;height:6px;border-radius:3px;background:rgba(10,34,48,.08);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--work);border-radius:3px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--ink-3)}
+.plan{margin-top:6px;font-size:12px;color:var(--ink-3)}
+.plan b{color:var(--ink-2);font-weight:700}
+.btns{display:flex;gap:10px}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 18px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-size:16px;font-weight:700;transition:transform .16s var(--ease-out),background-color .2s,color .2s}
+.pill .i{font-size:20px}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.light{background:rgba(255,255,255,.92);color:var(--ink);border-color:rgba(10,34,48,.1)}
+.pill.work{background:var(--work);color:#fff}
+.pill.danger{background:var(--danger);color:#fff}
+.pill.h64{min-height:64px}
+.pill.press{transform:scale(.97)}
+.hide{display:none!important}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ents{display:flex;flex-direction:column;gap:14px}
+.ent{display:flex;align-items:center;gap:12px;animation:rise .45s var(--ease-out) both}
+.ent .ic{width:34px;height:34px;border-radius:17px;background:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.ent .tx{flex:1;min-width:0}
+.ent b{display:block;font-size:14px;font-weight:600}
+.ent span{display:block;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ent .t{font-size:14px;font-weight:700}
+.empty{font-size:14px;color:var(--ink-2);line-height:1.45}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.week{display:flex;align-items:flex-end;gap:8px;height:120px}
+.wd{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.wd small{font-size:10px;color:var(--ink-3);min-height:13px}
+.wd .bar{width:100%;flex:1;border-radius:8px;background:rgba(10,34,48,.06);overflow:hidden;display:flex;align-items:flex-end}
+.wd .bar i{display:block;width:100%;border-radius:8px;background:rgba(10,34,48,.8)}
+.wd.today .bar i{background:var(--work)}
+.wd span{font-size:12px;color:var(--ink-2)}
+.wd.today span{color:var(--ink);font-weight:700}
+
+/* Historial */
+.nav2{display:flex;align-items:center;gap:8px}
+.nb{width:46px;height:46px;border-radius:23px;background:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.nb.dis{opacity:.4}
+.nav2 b{flex:1;text-align:center;font-size:15px;font-weight:700}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stat{flex:1;background:#fff;border-radius:14px;padding:10px 0;text-align:center}
+.stat b{display:block;font-size:18px;font-weight:700}
+.stat span{font-size:12px;color:var(--ink-3)}
+.hrow{display:flex;align-items:center;gap:12px;padding:12px 10px;animation:rise .4s var(--ease-out) both}
+.hrow+.hrow{border-top:1px solid var(--line)}
+.hrow .d{width:86px;font-size:14px;font-weight:600;flex:none}
+.hrow .m{flex:1;font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrow .m.off{color:var(--ink-3)}
+.hrow .h{font-size:14px;font-weight:700}
+.hrow .h.off{color:var(--ink-3)}
+
+/* Ausencias */
+.vac{display:flex;flex-direction:column;gap:10px}
+.big{display:flex;align-items:baseline;gap:6px}
+.big b{font-size:48px;font-weight:700;letter-spacing:-1.44px;line-height:54px}
+.big span{font-size:15px;font-weight:600;color:var(--ink-3)}
+.vbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(10,34,48,.08)}
+.vbar i{display:block;height:100%;transition:width .6s var(--ease-out)}
+.vfacts{display:flex;gap:16px;font-size:13px;color:var(--ink-2)}
+.vfacts b{font-weight:700;color:var(--ink)}
+.req{display:flex;gap:12px;align-items:center;padding:12px 0}
+.req+.req{border-top:1px solid var(--line)}
+.req.new{animation:rise .5s var(--ease-out) both}
+.req .dot{width:10px;height:10px;border-radius:5px;flex:none}
+.req .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.req .tx b{font-size:14px;font-weight:600}
+.req .tx span{font-size:12px;color:var(--ink-3)}
+.links{display:flex;flex-wrap:wrap;column-gap:18px;margin-top:4px}
+.links u{font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.links u.g{color:var(--ink-2)}
+.rb{align-self:flex-start;display:inline-flex;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600}
+.rb.ok{background:var(--work-soft);color:var(--work)}
+.rb.pend{background:var(--pause-soft);color:var(--pause)}
+
+/* Hoja inferior (ui/sheet.tsx) */
+#dim{position:absolute;inset:0;background:rgba(6,30,42,.35);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;z-index:20}
+#dim.on{opacity:1;visibility:visible;transition:opacity .35s}
+#sheet{position:absolute;left:0;right:0;bottom:0;height:90%;background:rgba(246,251,251,.99);border-radius:28px 28px 0 0;z-index:21;transform:translateY(102%);transition:transform .5s var(--ease-drawer);display:flex;flex-direction:column}
+#sheet.on{transform:none}
+.grab{align-self:center;width:40px;height:4px;border-radius:2px;background:rgba(10,34,48,.18);margin-top:10px;flex:none}
+.shd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 0 20px;flex:none}
+.shd b{font-size:20px;font-weight:700}
+.shd span{width:44px;height:44px;display:grid;place-items:center;font-size:22px;color:var(--ink-2)}
+.sbody{flex:1;overflow:hidden;position:relative}
+.sin{padding:8px 20px 20px;display:flex;flex-direction:column;gap:16px;transition:transform .6s var(--ease-drawer)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(10,34,48,.07)}
+.seg span{flex:1;min-height:46px;border-radius:999px;display:grid;place-items:center;font-size:15px;font-weight:700}
+.seg span.on{background:var(--ink);color:#fff}
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl>b{font-size:14px;font-weight:600}
+.fl>b em{font-style:normal;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid rgba(10,34,48,.12);font-size:14px;font-weight:600;transition:background-color .2s,color .2s}
+.chip i{width:8px;height:8px;border-radius:4px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cal{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.calh{display:flex;align-items:center}
+.calh span{width:44px;height:44px;display:grid;place-items:center;font-size:20px}
+.calh b{flex:1;text-align:center;font-size:15px;font-weight:700}
+.wk{display:flex}.wk span{flex:1;text-align:center;font-size:12px;color:var(--ink-3)}
+.crow{display:flex}
+.c{flex:1;height:42px;display:grid;place-items:center}
+.c.rng{background:var(--work-soft)}
+.c em{width:36px;height:36px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-size:14px}
+.c.we em{color:var(--ink-3)}
+.c.hol em{color:var(--danger)}
+.c.edge em{background:var(--ink);color:#fff;font-weight:700}
+.help{font-size:12px;color:var(--ink-3);text-align:center}
+.ph{display:flex;gap:10px}
+.ph .pill{font-size:15px;min-height:52px}
+.ph .pill .i{font-size:18px}
+.note{min-height:76px;border-radius:14px;background:#fff;border:1px solid rgba(10,34,48,.12);padding:12px 14px;font-size:16px;color:rgba(85,116,131,.6)}
+.sfoot{padding:10px 20px 22px;border-top:1px solid var(--line);flex:none}
+.sfoot .pill{width:100%;min-height:56px}
+
+/* Barra inferior (_layout.tsx) */
+#tabs{position:absolute;left:16px;right:16px;bottom:20px;z-index:10;background:var(--glass-strong);border:1px solid var(--glass-border);border-radius:999px;padding:6px;display:flex;gap:4px;box-shadow:0 8px 18px rgba(6,42,54,.1)}
+.tab{flex:1;min-height:54px;padding:6px 0;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--ink-2);transition:background-color .25s,color .25s,transform .16s}
+.tab .i{font-size:19px}
+.tab.on{background:var(--ink);color:#fff}
+.tab.press{transform:scale(.96)}
+
+/* Aviso (ui/toast.tsx) */
+#toast{position:absolute;left:16px;right:16px;top:58px;z-index:30;display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.97);border-radius:18px;padding:12px 16px;box-shadow:0 10px 20px rgba(6,42,54,.2);opacity:0;transform:translateY(-12px);transition:opacity .22s,transform .22s}
+#toast.on{opacity:1;transform:none}
+#toast i{width:8px;height:8px;border-radius:4px;margin-top:6px;flex:none;background:var(--work)}
+#toast b{display:block;font-size:14px;font-weight:700}
+#toast span{display:block;font-size:13px;color:var(--ink-2)}
+
+/* Dedo */
+#finger{position:absolute;left:0;top:0;z-index:40;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 6px 18px rgba(4,26,38,.35);pointer-events:none;opacity:0;transition:opacity .3s,scale .12s;will-change:transform}
+#finger.on{opacity:1}
+#finger.down{scale:.78}
+.rip{position:absolute;z-index:39;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,255,255,.95);pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(1.9);opacity:0}}
+
+#end{position:absolute;inset:0;z-index:50;display:grid;place-items:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;color:#fff}
+#end.on{opacity:1;visibility:visible;transition:opacity .6s}
+#end img{width:190px;height:auto;margin:0 auto 18px;display:block}
+#end p{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.25;padding:0 40px}
+#end.on img{animation:pop .9s cubic-bezier(.2,.9,.25,1.2) both .1s}
+#end.on p{animation:rise .7s var(--ease-out) both .35s}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="device">
+  <div id="screen">
+   <div class="field"></div>
+   <div id="island"></div>
+   <div id="sb"><span class="tnum" id="sbt">08:01</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".45"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 12 5.6 9.3a3.4 3.4 0 0 1 4.8 0z"/><path d="M8 5.6a6.8 6.8 0 0 1 4.9 2.1l-1.4 1.5a4.8 4.8 0 0 0-7 0L3.1 7.7A6.8 6.8 0 0 1 8 5.6z"/><path d="M8 1.2a11 11 0 0 1 7.8 3.2l-1.4 1.5a9 9 0 0 0-12.8 0L.2 4.4A11 11 0 0 1 8 1.2z"/></svg><span class="bat"><i></i></span></span></div>
+
+   <!-- Fichar -->
+   <section class="view on" id="v-fichar"><div class="scr" id="scrF">
+    <div class="top"><img src="eptime-logo-blanco.png" alt="EpTime"><span class="av">MF</span></div>
+    <div><p class="date">Martes, 1 de diciembre</p><p class="h1">Buenos días, Marcos</p></div>
+    <div class="glass strong clk">
+     <div class="row1"><span class="badge" id="badge"><i></i><span id="badgeTx">Sin fichar</span></span><span class="geo"><svg class="i" data-ic="pin"></svg><span id="geoTx">Se registra al fichar</span></span></div>
+     <div>
+      <p class="lbl">Trabajado hoy</p>
+      <p id="clock" class="tnum">0:00:00</p>
+      <div class="prog"><i id="progF"></i></div>
+      <div class="meta"><span id="metaL" class="tnum">Aún no has fichado</span><span id="metaR" class="tnum">Jornada 8 h</span></div>
+      <p class="plan tnum"><span>Tu horario hoy:</span> <b>08:00–16:30</b></p>
+     </div>
+     <div class="btns">
+      <button class="pill dark h64" id="bIn" style="font-size:17px"><svg class="i" data-ic="in" style="font-size:22px"></svg><span id="inTx">Fichar entrada</span></button>
+      <button class="pill light h64 hide" id="bPause"><svg class="i" data-ic="cup"></svg><span>Pausa</span></button>
+      <button class="pill work h64 hide" id="bRes"><svg class="i" data-ic="play"></svg><span>Reanudar</span></button>
+      <button class="pill dark h64 hide" id="bOut"><svg class="i" data-ic="stop" style="font-size:16px"></svg><span id="outTx">Salida</span></button>
+     </div>
+    </div>
+    <div class="glass"><p class="stt">Hoy</p><div class="ents" id="today"></div></div>
+    <div class="glass"><p class="stt"><span>Esta semana</span> <small class="tnum" id="wkTot">7 h 53 min de 40 h</small></p><div class="week" id="week"></div></div>
+   </div></section>
+
+   <!-- Historial -->
+   <section class="view" id="v-historial"><div class="scr">
+    <div class="top"><img src="eptime-logo-blanco.png" alt="EpTime"><span class="av">MF</span></div>
+    <div><p class="h1">Historial</p><p class="sub">Lo que has trabajado cada día.</p></div>
+    <div class="glass strong">
+     <div class="nav2"><span class="nb"><svg class="i" data-ic="chl"></svg></span><b class="tnum">mié, 18 nov – mar, 1 dic</b><span class="nb dis"><svg class="i" data-ic="chr"></svg></span></div>
+     <div class="stats"><div class="stat"><b class="tnum">74h 58m</b><span>Trabajado</span></div><div class="stat"><b class="tnum">80h</b><span>Previsto</span></div><div class="stat"><b class="tnum" style="color:var(--pause)">−5h 02m</b><span>Diferencia</span></div></div>
+    </div>
+    <div class="glass" style="padding:8px" id="hist"></div>
+   </div></section>
+
+   <!-- Ausencias -->
+   <section class="view" id="v-ausencias"><div class="scr">
+    <div class="top"><img src="eptime-logo-blanco.png" alt="EpTime"><span class="av">MF</span></div>
+    <div><p class="h1">Ausencias</p><p class="sub">Vacaciones, médico, bajas y permisos.</p></div>
+    <div class="glass strong vac">
+     <p class="lbl">Vacaciones disponibles en 2026</p>
+     <div class="big"><b class="tnum" id="vLeft">7</b><span>de 22 días</span></div>
+     <div class="vbar"><i style="width:68.2%;background:var(--ink)"></i><i id="vPend" style="width:0;background:var(--pause)"></i></div>
+     <div class="vfacts"><span><span>Disfrutados</span> <b>15</b></span><span><span>Pendientes</span> <b id="vPendN">0</b></span></div>
+     <button class="pill dark" id="bReq" style="margin-top:6px"><svg class="i" data-ic="calplus" style="font-size:19px"></svg><span>Solicitar ausencia</span></button>
+    </div>
+    <div class="glass" style="display:flex;flex-direction:column;gap:4px">
+     <p class="stt">Mis solicitudes</p>
+     <div id="reqs">
+      <div class="req"><span class="dot" style="background:#0b8f7a"></span><span class="tx"><b>Médico</b><span class="tnum">16 nov · 09:00–11:00</span><span class="links"><u>Cambiar</u><u>Añadir justificante</u></span></span><span class="rb ok">Aprobada</span></div>
+      <div class="req"><span class="dot" style="background:#2b7fae"></span><span class="tx"><b>Vacaciones</b><span class="tnum">10 ago – 21 ago · 10 días</span><span class="links"><u>Cambiar</u><u>Añadir justificante</u></span></span><span class="rb ok">Aprobada</span></div>
+     </div>
+    </div>
+   </div></section>
+
+   <nav id="tabs">
+    <span class="tab on" data-t="fichar"><svg class="i" data-ic="clock3"></svg><span>Fichar</span></span>
+    <span class="tab" data-t="historial"><svg class="i" data-ic="hist"></svg><span>Historial</span></span>
+    <span class="tab" data-t="horario"><svg class="i" data-ic="calclock"></svg><span>Horario</span></span>
+    <span class="tab" data-t="ausencias"><svg class="i" data-ic="caldays"></svg><span>Ausencias</span></span>
+   </nav>
+
+   <div id="dim"></div>
+   <div id="sheet">
+    <div class="grab"></div>
+    <div class="shd"><b>Nueva solicitud</b><span><svg class="i" data-ic="x"></svg></span></div>
+    <div class="sbody"><div class="sin" id="sin">
+     <div class="seg"><span class="on">Días completos</span><span>Unas horas</span></div>
+     <div class="fl"><b>Motivo</b>
+      <div class="chips" id="chips">
+       <span class="chip on" id="chVac"><i style="background:#2b7fae"></i><span>Vacaciones</span></span>
+       <span class="chip"><i style="background:#0b8f7a"></i><span>Médico</span></span>
+       <span class="chip"><i style="background:#7a5cc2"></i><span>Asuntos propios</span></span>
+       <span class="chip"><i style="background:#b04088"></i><span>Baja por enfermedad</span></span>
+       <span class="chip"><i style="background:#5b7280"></i><span>Otro motivo</span></span>
+      </div>
+     </div>
+     <div class="fl"><b><span>Días</span>: <em class="tnum" id="days">1 dic</em></b>
+      <div class="cal">
+       <div class="calh"><span><svg class="i" data-ic="chl"></svg></span><b>Diciembre de 2026</b><span><svg class="i" data-ic="chr"></svg></span></div>
+       <div class="wk"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+       <div id="grid"></div>
+       <p class="help" id="help">Toca el primer día</p>
+      </div>
+     </div>
+     <div class="fl"><b>Documento (opcional)</b><div class="ph"><span class="pill light"><svg class="i" data-ic="cam"></svg><span>Hacer foto</span></span><span class="pill light"><svg class="i" data-ic="img"></svg><span>Galería</span></span></div></div>
+     <div class="fl" style="gap:6px"><b>Nota (opcional)</b><div class="note">Algo que deba saber la administración</div></div>
+    </div></div>
+    <div class="sfoot"><button class="pill dark" id="bSend"><span id="sendTx">Enviar solicitud</span></button></div>
+   </div>
+
+   <div id="toast"><i id="toastDot"></i><div><b id="toastT"></b><span id="toastD"></span></div></div>
+
+   <div id="end"><div class="field"></div><div><img src="eptime-logo-blanco.png" alt=""><p>Fichar, pedir vacaciones y ver tus horas, desde el móvil.</p></div></div>
+   <div id="finger"></div>
+  </div>
+ </div>
+</div>
+
+<script>
+// Idioma: castellano por defecto; ?lang=ca en valenciano y ?lang=en en inglés (la app real está en
+// castellano: esto solo traduce la demostración para quien visita la web en otro idioma).
+const LANG=(q=>q==='ca'||q==='en'?q:'es')(new URLSearchParams(location.search).get('lang'));
+const CA={
+'Martes, 1 de diciembre':'Dimarts, 1 de desembre','Buenos días, Marcos':'Bon dia, Marcos','Sin fichar':'Sense fitxar','Trabajando':'Treballant','En pausa':'En pausa',
+'Se registra al fichar':'Es registra en fitxar','Ubicación registrada (±12 m)':'Ubicació registrada (±12 m)','Trabajado hoy':'Treballat hui','Aún no has fichado':'Encara no has fitxat',
+'Jornada':'Jornada','Pausas':'Pauses','Tu horario hoy:':'El teu horari hui:','Fichar entrada':'Fitxar entrada','Registrando…':'Registrant…','Volver a fichar entrada':'Tornar a fitxar entrada',
+'Pausa':'Pausa','Reanudar':'Reprendre','Salida':'Eixida','¿Seguro? Toca':'Segur? Toca','Hoy':'Hui','Esta semana':'Esta setmana','Entrada':'Entrada','Vuelta al trabajo':'Tornada a la faena',
+'Cuando fiches, aquí verás cada entrada, pausa y salida con su hora y ubicación.':'Quan fitxes, ací veuràs cada entrada, pausa i eixida amb la seua hora i ubicació.',
+'Fichar':'Fitxar','Historial':'Historial','Horario':'Horari','Ausencias':'Absències','Lo que has trabajado cada día.':'El que has treballat cada dia.',
+'mié, 18 nov – mar, 1 dic':'dc., 18 nov. – dt., 1 des.','Trabajado':'Treballat','Previsto':'Previst','Diferencia':'Diferència','Libre':'Lliure','ahora':'ara','pausa':'pausa',
+'Vacaciones, médico, bajas y permisos.':'Vacances, metge, baixes i permisos.','Vacaciones disponibles en 2026':'Vacances disponibles en 2026','de 22 días':'de 22 dies',
+'Disfrutados':'Gaudits','Pendientes':'Pendents','Solicitar ausencia':'Sol·licitar absència','Mis solicitudes':'Les meues sol·licituds','Médico':'Metge','Vacaciones':'Vacances',
+'Aprobada':'Aprovada','Pendiente':'Pendent','Cambiar':'Canviar','Añadir justificante':'Afegir justificant','Retirar':'Retirar','16 nov · 09:00–11:00':'16 nov. · 09:00–11:00','10 ago – 21 ago · 10 días':'10 ag. – 21 ag. · 10 dies',
+'Nueva solicitud':'Nova sol·licitud','Días completos':'Dies complets','Unas horas':'Unes hores','Motivo':'Motiu','Asuntos propios':'Assumptes propis','Baja por enfermedad':'Baixa per malaltia','Otro motivo':'Altre motiu',
+'Días':'Dies','Diciembre de 2026':'Desembre de 2026','Toca el primer día':'Toca el primer dia','Toca el último día (o el mismo si es solo uno)':"Toca l'últim dia (o el mateix si només és un)",
+'Documento (opcional)':'Document (opcional)','Hacer foto':'Fer foto','Galería':'Galeria','Nota (opcional)':'Nota (opcional)','Algo que deba saber la administración':"Alguna cosa que haja de saber l'administració",
+'Enviar solicitud':'Enviar sol·licitud','Solicitud enviada':'Sol·licitud enviada','Te avisaremos cuando la administración la revise.':"T'avisarem quan l'administració la revise.",
+'Entrada registrada':'Entrada registrada','Pausa iniciada':'Pausa iniciada','Has vuelto al trabajo':'Has tornat a la faena','Salida registrada. ¡Buen descanso!':'Eixida registrada. Bon descans!',
+'Fichar, pedir vacaciones y ver tus horas, desde el móvil.':'Fitxar, demanar vacances i veure les teues hores, des del mòbil.','L':'Dl','M':'Dt','X':'Dc','J':'Dj','V':'Dv','S':'Ds','D':'Dg',
+'1 dic':'1 des.','14 dic':'14 des.','14 dic – 18 dic':'14 des. – 18 des.','14 dic – 18 dic · 5 días':'14 des. – 18 des. · 5 dies','de':'de',
+'Lun, 30 nov':'Dl., 30 nov.','Dom, 29 nov':'Dg., 29 nov.','Sáb, 28 nov':'Ds., 28 nov.','Vie, 27 nov':'Dv., 27 nov.','Jue, 26 nov':'Dj., 26 nov.','Mié, 25 nov':'Dc., 25 nov.','Mar, 24 nov':'Dt., 24 nov.','Lun, 23 nov':'Dl., 23 nov.','Dom, 22 nov':'Dg., 22 nov.','Sáb, 21 nov':'Ds., 21 nov.','Vie, 20 nov':'Dv., 20 nov.'
+};
+const EN={
+'Martes, 1 de diciembre':'Tuesday, 1 December','Buenos días, Marcos':'Good morning, Marcos','Sin fichar':'Not clocked in','Trabajando':'Working','En pausa':'On a break',
+'Se registra al fichar':'Recorded when you clock in','Ubicación registrada (±12 m)':'Location recorded (±12 m)','Trabajado hoy':'Worked today','Aún no has fichado':"You haven't clocked in yet",
+'Jornada':'Day','Pausas':'Breaks','Tu horario hoy:':'Your hours today:','Fichar entrada':'Clock in','Registrando…':'Recording…','Volver a fichar entrada':'Clock in again',
+'Pausa':'Break','Reanudar':'Resume','Salida':'Clock out','¿Seguro? Toca':'Sure? Tap','Hoy':'Today','Esta semana':'This week','Entrada':'Clock in','Vuelta al trabajo':'Back to work',
+'Cuando fiches, aquí verás cada entrada, pausa y salida con su hora y ubicación.':"When you clock in, you'll see every clock-in, break and clock-out here with its time and location.",
+'Fichar':'Clock','Historial':'History','Horario':'Schedule','Ausencias':'Time off','Lo que has trabajado cada día.':'What you worked each day.',
+'mié, 18 nov – mar, 1 dic':'Wed, 18 Nov – Tue, 1 Dec','Trabajado':'Worked','Previsto':'Planned','Diferencia':'Difference','Libre':'Day off','ahora':'now','pausa':'break',
+'Vacaciones, médico, bajas y permisos.':'Holidays, doctor, sick leave and permits.','Vacaciones disponibles en 2026':'Holidays left in 2026','de 22 días':'of 22 days',
+'Disfrutados':'Taken','Pendientes':'Pending','Solicitar ausencia':'Request time off','Mis solicitudes':'My requests','Médico':'Doctor','Vacaciones':'Holidays',
+'Aprobada':'Approved','Pendiente':'Pending','Cambiar':'Change','Añadir justificante':'Add proof','Retirar':'Withdraw','16 nov · 09:00–11:00':'16 Nov · 09:00–11:00','10 ago – 21 ago · 10 días':'10 Aug – 21 Aug · 10 days',
+'Nueva solicitud':'New request','Días completos':'Full days','Unas horas':'A few hours','Motivo':'Reason','Asuntos propios':'Personal matters','Baja por enfermedad':'Sick leave','Otro motivo':'Other reason',
+'Días':'Days','Diciembre de 2026':'December 2026','Toca el primer día':'Tap the first day','Toca el último día (o el mismo si es solo uno)':"Tap the last day (or the same one if it's just one)",
+'Documento (opcional)':'Document (optional)','Hacer foto':'Take photo','Galería':'Gallery','Nota (opcional)':'Note (optional)','Algo que deba saber la administración':'Anything the office should know',
+'Enviar solicitud':'Send request','Solicitud enviada':'Request sent','Te avisaremos cuando la administración la revise.':"We'll let you know when the office reviews it.",
+'Entrada registrada':'Clock-in recorded','Pausa iniciada':'Break started','Has vuelto al trabajo':"You're back at work",'Salida registrada. ¡Buen descanso!':'Clock-out recorded. Enjoy your rest!',
+'Fichar, pedir vacaciones y ver tus horas, desde el móvil.':'Clock in, request holidays and see your hours, from your phone.','L':'M','M':'T','X':'W','J':'T','V':'F','S':'S','D':'S',
+'1 dic':'1 Dec','14 dic':'14 Dec','14 dic – 18 dic':'14 Dec – 18 Dec','14 dic – 18 dic · 5 días':'14 Dec – 18 Dec · 5 days','de':'of',
+'Lun, 30 nov':'Mon, 30 Nov','Dom, 29 nov':'Sun, 29 Nov','Sáb, 28 nov':'Sat, 28 Nov','Vie, 27 nov':'Fri, 27 Nov','Jue, 26 nov':'Thu, 26 Nov','Mié, 25 nov':'Wed, 25 Nov','Mar, 24 nov':'Tue, 24 Nov','Lun, 23 nov':'Mon, 23 Nov','Dom, 22 nov':'Sun, 22 Nov','Sáb, 21 nov':'Sat, 21 Nov','Vie, 20 nov':'Fri, 20 Nov'
+};
+const L=t=>LANG==='ca'?(CA[t]??t):LANG==='en'?(EN[t]??t):t;
+</script>
+<script>
+// Iconos de lucide (los mismos que usa la app)
+const IC={
+pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+in:'<path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>',
+out:'<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
+cup:'<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+stop:'<rect width="18" height="18" x="3" y="3" rx="2"/>',
+clock3:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/>',
+hist:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+calclock:'<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/>',
+caldays:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+calplus:'<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/>',
+chl:'<path d="m15 18-6-6 6-6"/>',chr:'<path d="m9 18 6-6-6-6"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+img:'<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>'
+};
+const svg=k=>`<svg class="i" viewBox="0 0 24 24">${IC[k]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=IC[el.dataset.ic]||'';el.setAttribute('viewBox','0 0 24 24');});
+if(LANG!=='es'){
+  document.documentElement.lang=LANG;
+  const w=document.createTreeWalker(document.getElementById('stage'),NodeFilter.SHOW_TEXT);
+  for(let n=w.nextNode();n;n=w.nextNode()){
+    const m=n.data.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])continue;
+    const v=L(m[2].replace(/\s+/g,' '));if(v!==m[2])n.data=m[1]+v+m[3];
+  }
+}
+
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const stage=$('#stage'),fin=$('#finger'),screen=$('#screen');
+let S=1;
+function fit(){S=Math.min(innerWidth/420,innerHeight/880);stage.style.transform=`translate(-50%,-50%) scale(${S})`;}
+addEventListener('resize',fit);fit();
+
+const ABORT=Symbol('abort');
+let gen=0,paused=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function wait(ms){const g=gen;let left=ms;while(left>0){const st=Math.min(40,left);await sleep(st);if(g!==gen)throw ABORT;if(!paused)left-=st;}}
+let fx=330,fy=760;
+function place(x,y,d){fx=x;fy=y;fin.style.transition=`opacity .3s,scale .12s${d?`,transform ${d}ms cubic-bezier(.65,0,.35,1)`:''}`;fin.style.transform=`translate(${x}px,${y}px)`;}
+async function moveTo(el,dx=.5,dy=.5,d=650){
+  fin.classList.add('on');
+  const r=el.getBoundingClientRect(),s=screen.getBoundingClientRect();
+  place((r.left-s.left)/S+(r.width/S)*dx,(r.top-s.top)/S+(r.height/S)*dy,d);await wait(d+50);
+}
+async function tap(el){
+  fin.classList.add('down');el?.classList.add('press');
+  const r=document.createElement('div');r.className='rip';r.style.left=fx+'px';r.style.top=fy+'px';screen.appendChild(r);setTimeout(()=>r.remove(),600);
+  await wait(130);fin.classList.remove('down');el?.classList.remove('press');await wait(90);
+}
+async function press(el,dx,dy,d){await moveTo(el,dx,dy,d);await tap(el);}
+let toastTimer;
+function toast(t,d){
+  $('#toastT').textContent=L(t);$('#toastD').textContent=L(d);
+  const el=$('#toast');el.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('on'),2600);
+}
+
+// ── Formatos de apps/mobile/src/lib/time.ts ──
+const hm=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h===0?`${r}m`:r===0?`${h}h`:`${h}h ${String(r).padStart(2,'0')}m`;};
+const dur=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60),r=m%60;return h===0?`${r} min`:r===0?`${h} h`:`${h} h ${String(r).padStart(2,'0')} min`;};
+const hhmm=s=>{s=Math.floor(s/60);return `${String(Math.floor(s/60)%24).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;};
+const clk=s=>{s=Math.floor(s);return `${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;};
+const T=(h,m,s=0)=>h*3600+m*60+s;
+
+// ── Estado de la jornada ──
+let now=T(8,1,50),worked=0,pauseSec=0,status='fuera',punches=[];
+function render(){
+  $('#clock').textContent=clk(worked);
+  $('#clock').classList.toggle('pause',status==='pausa');
+  $('#progF').style.width=Math.min(100,worked/288)+'%';
+  $('#sbt').textContent=hhmm(now);
+  $('#metaR').textContent=(pauseSec>=60?`${L('Pausas')} ${dur(pauseSec/60)} · `:'')+`${L('Jornada')} 8 h`;
+  const tb=$('.wd.today');
+  if(tb){const m=worked/60;tb.querySelector('small').textContent=hm(m);tb.querySelector('i').style.height=Math.min(100,m/552*100)+'%';}
+  $('#wkTot').textContent=`${dur(473+worked/60)} ${L('de')} 40 h`;
+}
+function setStatus(s){
+  status=s;
+  const b=$('#badge');b.className='badge'+(s==='trabajando'?' work':s==='pausa'?' pause':'');
+  $('#badgeTx').textContent=L(s==='trabajando'?'Trabajando':s==='pausa'?'En pausa':'Sin fichar');
+  $('#bIn').classList.toggle('hide',s!=='fuera');
+  $('#bPause').classList.toggle('hide',s!=='trabajando');
+  $('#bRes').classList.toggle('hide',s!=='pausa');
+  $('#bOut').className=`pill h64 ${s==='pausa'?'light':'dark'}${s==='fuera'?' hide':''}`;$('#outTx').textContent=L('Salida');
+  $('#inTx').textContent=L(punches.length?'Volver a fichar entrada':'Fichar entrada');
+  $('#geoTx').textContent=L(punches.length?'Ubicación registrada (±12 m)':'Se registra al fichar');
+  $('#metaL').textContent=punches.length?`${L('Entrada')} 08:02`:L('Aún no has fichado');
+  render();
+}
+const KIND={entrada:['in','Entrada','#0b8f7a'],pausa:['cup','Pausa','#c27a0e'],reanudar:['play','Vuelta al trabajo','#0b8f7a'],salida:['out','Salida','#5b7280']};
+function renderPunches(animLast){
+  const box=$('#today');
+  if(!punches.length){box.innerHTML=`<p class="empty">${L('Cuando fiches, aquí verás cada entrada, pausa y salida con su hora y ubicación.')}</p>`;return;}
+  box.innerHTML=punches.map(([k,t],i)=>{const [ic,lb,c]=KIND[k];return `<div class="ent" style="${animLast&&i===punches.length-1?'':'animation:none'}"><span class="ic" style="color:${c}">${svg(ic)}</span><span class="tx"><b>${L(lb)}</b><span>C/ Colón 14, Valencia</span></span><span class="t tnum">${t}</span></div>`;}).join('');
+}
+function addPunch(k,t){punches.push([k,t]);renderPunches(true);}
+async function ff(to,ms){
+  const g=gen,from=now,w0=worked,p0=pauseSec;let t=0;
+  while(t<ms){await sleep(40);if(g!==gen)throw ABORT;if(paused)continue;t+=40;
+    const k=Math.min(1,t/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;now=from+(to-from)*e;
+    if(status==='trabajando')worked=w0+(now-from);if(status==='pausa')pauseSec=p0+(now-from);render();}
+}
+async function tick(ms){const g=gen;let t=0;while(t<ms){await sleep(40);if(g!==gen)throw ABORT;if(paused)continue;t+=40;if(t%1000<40){now+=1;if(status==='trabajando')worked+=1;render();}}}
+// Pill con «busy»: rueda de carga mientras se registra el fichaje
+async function busy(btn,label){
+  const keep=btn.innerHTML,light=btn.classList.contains('light');
+  btn.innerHTML=`<span class="spin"${light?' style="border-color:rgba(10,34,48,.2);border-top-color:var(--ink)"':''}></span>${label?`<span>${L(label)}</span>`:''}`;
+  await wait(450);btn.innerHTML=keep;
+}
+
+function buildWeek(){
+  const days=[['L',473],['M',null,true],['X',null],['J',null],['V',null]];
+  $('#week').innerHTML=days.map(([d,m,t])=>`<div class="wd${t?' today':''}"><small class="tnum">${m==null?(t?'0m':''):hm(m)}</small><div class="bar"><i style="height:${m?Math.min(100,m/552*100):0}%"></i></div><span>${L(d)}</span></div>`).join('');
+}
+function buildHist(anim){
+  const p=` · ${L('pausa')} 20m`;
+  const R=[[L('Hoy'),`08:02 – ${L('ahora')}${p}`,168],['Lun, 30 nov','07:58 – 16:11'+p,473],['Dom, 29 nov',null],['Sáb, 28 nov',null],['Vie, 27 nov','08:04 – 16:20'+p,476],['Jue, 26 nov','08:01 – 16:20'+p,479],['Mié, 25 nov','08:00 – 16:20'+p,480],['Mar, 24 nov','07:56 – 16:28'+p,492],['Lun, 23 nov','08:02 – 16:25'+p,483],['Dom, 22 nov',null],['Sáb, 21 nov',null],['Vie, 20 nov','07:59 – 16:28'+p,489]];
+  $('#hist').innerHTML=R.map(([d,r,m],i)=>`<div class="hrow" style="${anim?`animation-delay:${i*40}ms`:'animation:none'}"><span class="d">${L(d)}</span><span class="m tnum${r?'':' off'}">${r||L('Libre')}</span><span class="h tnum${m?'':' off'}">${m?hm(m):'—'}</span></div>`).join('');
+}
+// Calendario de diciembre de 2026 (el 1 es martes); festivos: 6, 8 y 25
+function buildGrid(){
+  const cells=[null,...Array.from({length:31},(_,i)=>i+1)];while(cells.length%7)cells.push(null);
+  let h='';for(let r=0;r<cells.length/7;r++){h+='<div class="crow">';cells.slice(r*7,r*7+7).forEach((d,c)=>{h+=d?`<span class="c${c>=5?' we':''}${[6,8,25].includes(d)?' hol':''}" data-d="${d}"><em class="tnum">${d}</em></span>`:'<span class="c"></span>';});h+='</div>';}
+  $('#grid').innerHTML=h;
+}
+function setRange(a,b){$$('.c[data-d]').forEach(c=>{const d=+c.dataset.d;c.classList.toggle('edge',d===a||d===b);c.classList.toggle('rng',d>=a&&d<=b&&d!==a&&d!==b);});}
+function tabTo(t){$$('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));}
+function setReq(on,anim){
+  $('#newReq')?.remove();
+  $('#vLeft').textContent=on?2:7;$('#vPend').style.width=on?'22.7%':'0';$('#vPendN').textContent=on?5:0;
+  if(!on)return;
+  const d=document.createElement('div');d.className='req'+(anim?' new':'');d.id='newReq';
+  d.innerHTML=`<span class="dot" style="background:#2b7fae"></span><span class="tx"><b>${L('Vacaciones')}</b><span class="tnum">${L('14 dic – 18 dic · 5 días')}</span><span class="links"><u>${L('Cambiar')}</u><u>${L('Añadir justificante')}</u><u class="g">${L('Retirar')}</u></span></span><span class="rb pend">${L('Pendiente')}</span>`;
+  $('#reqs').prepend(d);
+}
+
+function base(o){
+  $$('.rip').forEach(r=>r.remove());
+  $('#end').classList.remove('on');$('#toast').classList.remove('on');
+  $('#sheet').classList.remove('on');$('#dim').classList.remove('on');$('#sin').style.transform='';
+  setRange(1,1);$('#days').textContent=L('1 dic');$('#help').textContent=L('Toca el primer día');$('#sendTx').textContent=L('Enviar solicitud');
+  setReq(!!o.req,false);
+  now=o.now;worked=o.worked;pauseSec=o.pause||0;punches=o.punches.slice();renderPunches(false);
+  buildWeek();setStatus(o.status);
+  const f=$('#scrF');f.style.transition='none';f.style.transform='';void f.offsetWidth;f.style.transition='';
+  tabTo(o.tab||'fichar');buildHist(false);
+  fin.classList.remove('on');place(320,700,0);
+}
+buildGrid();
+
+const P1=[['entrada','08:02']],P3=[['entrada','08:02'],['pausa','10:30'],['reanudar','10:50']];
+const STAGES=[
+  // Fichar la entrada
+  async()=>{
+    base({now:T(8,1,50),worked:0,status:'fuera',punches:[]});
+    await tick(1300);
+    const b=$('#bIn');await press(b,.5,.5,800);await busy(b,'Registrando…');
+    now=T(8,2,0);punches=[];addPunch('entrada','08:02');setStatus('trabajando');
+    toast('Entrada registrada','Ubicación registrada (±12 m)');
+    await tick(2400);
+    await ff(T(10,30),2000);
+  },
+  // Pausa y vuelta al trabajo
+  async()=>{
+    base({now:T(10,30),worked:T(2,28),status:'trabajando',punches:P1});
+    await wait(500);
+    const b=$('#bPause');await press(b,.5,.5,700);await busy(b);
+    addPunch('pausa','10:30');setStatus('pausa');toast('Pausa iniciada','Ubicación registrada (±12 m)');
+    await ff(T(10,50),2400);
+    await wait(300);
+    const r=$('#bRes');await press(r,.5,.5,500);await busy(r);
+    addPunch('reanudar','10:50');setStatus('trabajando');toast('Has vuelto al trabajo','Ubicación registrada (±12 m)');
+    await ff(T(11,5),1800);
+  },
+  // Historial
+  async()=>{
+    base({now:T(11,5),worked:T(2,48),pause:T(0,20),status:'trabajando',punches:P3});
+    await wait(500);
+    const t=$('.tab[data-t="historial"]');await press(t,.5,.5,800);
+    tabTo('historial');buildHist(true);
+    await wait(2600);
+  },
+  // Pedir vacaciones
+  async()=>{
+    base({now:T(11,6),worked:T(2,49),pause:T(0,20),status:'trabajando',punches:P3,tab:'historial'});
+    await wait(400);
+    const t=$('.tab[data-t="ausencias"]');await press(t,.5,.5,700);tabTo('ausencias');
+    await wait(900);
+    const b=$('#bReq');await press(b,.5,.5,700);
+    $('#dim').classList.add('on');$('#sheet').classList.add('on');await wait(900);
+    $('#sin').style.transform='translateY(-150px)';await wait(700);
+    const c=d=>$(`.c[data-d="${d}"] em`);
+    await press(c(14),.5,.5,700);setRange(14,14);$('#days').textContent=L('14 dic');$('#help').textContent=L('Toca el último día (o el mismo si es solo uno)');await wait(350);
+    await press(c(18),.5,.5,550);setRange(14,18);$('#days').textContent=L('14 dic – 18 dic');$('#help').textContent=L('Toca el primer día');await wait(800);
+    const s=$('#bSend');await press(s,.5,.5,700);$('#sendTx').innerHTML='<span class="spin"></span>';await wait(700);
+    $('#sheet').classList.remove('on');$('#dim').classList.remove('on');fin.classList.remove('on');
+    setReq(true,true);toast('Solicitud enviada','Te avisaremos cuando la administración la revise.');
+    await wait(2700);
+  },
+  // Fichar la salida
+  async()=>{
+    base({now:T(16,30,40),worked:T(7,59,40),pause:T(0,20),status:'trabajando',punches:P3,tab:'ausencias',req:true});
+    await wait(400);
+    const t=$('.tab[data-t="fichar"]');await press(t,.5,.5,700);tabTo('fichar');
+    await ff(T(16,31),700);
+    const o=$('#bOut');await press(o,.5,.5,700);
+    o.className='pill h64 danger';$('#outTx').textContent=L('¿Seguro? Toca');await wait(900);
+    await tap(o);await busy(o);
+    now=T(16,31);worked=T(8,9);addPunch('salida','16:31');setStatus('fuera');
+    toast('Salida registrada. ¡Buen descanso!','Ubicación registrada (±12 m)');fin.classList.remove('on');
+    await wait(1200);
+    $('#scrF').style.transform='translateY(-330px)';
+    await wait(2400);
+    $('#end').classList.add('on');await wait(3200);
+  },
+];
+const NAMES=['Entrada','Pausa','Historial','Vacaciones','Salida'];
+const DUR=[8600,7800,4400,11900,11200];
+
+let etapa=0,stageElapsed=0,next=0,seeking=false;
+const send=m=>{if(parent!==window)parent.postMessage({source:'et-app',...m},location.origin);};
+const sendState=()=>send({type:'state',stage:etapa,progress:Math.min(1,stageElapsed/DUR[etapa]),paused});
+setInterval(()=>{if(!paused)stageElapsed+=100;sendState();},100);
+function setPaused(p){
+  paused=p;
+  document.getAnimations().forEach(a=>{if(p)a.pause();else if(a.playState==='paused')a.play();});
+  sendState();
+}
+function goTo(i){if(!(i>=0&&i<STAGES.length))return;next=i;seeking=true;gen++;if(paused)setPaused(false);}
+addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==parent||e.data?.target!=='et-app')return;
+  if(e.data.cmd==='pause')setPaused(true);
+  else if(e.data.cmd==='play')setPaused(false);
+  else if(e.data.cmd==='goto')goTo(Number(e.data.stage));
+});
+async function run(){
+  send({type:'ready',stages:NAMES,durations:DUR});
+  while(true){
+    try{
+      for(let i=next;i<STAGES.length;i++){etapa=i;stageElapsed=0;seeking=false;await STAGES[i]();}
+      next=0;
+    }catch(err){if(err!==ABORT)throw err;$$('.rip').forEach(r=>r.remove());}
+  }
+}
+run();
+</script>
+</body>
+</html>
