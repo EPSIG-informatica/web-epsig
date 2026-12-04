@@ -17,9 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software/control-de-fichajes", {
     title: t("EpTime: app de control de fichajes y registro de jornada", "EpTime: app de control de fitxatges i registre de jornada", "EpTime: time tracking and clock-in app"),
     description: t(
-      "EpTime: app móvil para fichar entrada, pausas y salida con un toque, y panel para ver quién trabaja, aprobar vacaciones y ausencias, corregir fichajes con historial y exportar las horas a Odoo.",
-      "EpTime: app mòbil per a fitxar entrada, pauses i eixida amb un toc, i panell per a veure qui treballa, aprovar vacances i absències, corregir fitxatges amb historial i exportar les hores a Odoo.",
-      "EpTime: a mobile app to clock in, take breaks and clock out with one tap, plus a dashboard to see who's working, approve holidays and time off, correct records with full history and export hours to Odoo.",
+      "EpTime: ficha entrada, pausas y salida con un toque desde la app o la web, en el móvil o en el ordenador, y un panel para ver quién trabaja, aprobar vacaciones y ausencias, corregir fichajes con historial y exportar las horas a Odoo.",
+      "EpTime: fitxa entrada, pauses i eixida amb un toc des de l'app o la web, en el mòbil o en l'ordinador, i un panell per a veure qui treballa, aprovar vacances i absències, corregir fitxatges amb historial i exportar les hores a Odoo.",
+      "EpTime: clock in, take breaks and clock out with one tap from the app or the web, on your phone or your computer, plus a dashboard to see who's working, approve holidays and time off, correct records with full history and export hours to Odoo.",
     ),
   });
 }
@@ -28,12 +28,12 @@ type Item = { title: Localized; body: Localized };
 
 const features: (Item & { icon: string })[] = [
   {
-    icon: "tap",
-    title: { es: "Fichar en un toque", ca: "Fitxar en un toc", en: "Clock in with one tap" },
+    icon: "devices",
+    title: { es: "App o web, móvil u ordenador", ca: "App o web, mòbil o ordinador", en: "App or web, phone or computer" },
     body: {
-      es: "Entrada, pausa, vuelta y salida con botones grandes, legibles al sol y pensados para manos ocupadas. El reloj de la jornada, siempre a la vista.",
-      ca: "Entrada, pausa, tornada i eixida amb botons grans, llegibles al sol i pensats per a mans ocupades. El rellotge de la jornada, sempre a la vista.",
-      en: "Clock in, break, resume and clock out with large buttons, readable in bright sun and built for busy hands. The day's timer, always in view.",
+      es: "Entrada, pausa y salida en un toque, desde la app Android o desde el navegador, en el móvil, la tablet o el PC. La misma cuenta y las mismas horas en todos.",
+      ca: "Entrada, pausa i eixida en un toc, des de l'app Android o des del navegador, en el mòbil, la tauleta o el PC. El mateix compte i les mateixes hores en tots.",
+      en: "Clock in, break and clock out with one tap, from the Android app or the browser, on a phone, tablet or PC. Same account and same hours everywhere.",
     },
   },
   {
@@ -154,9 +154,9 @@ export default async function ControlDeFichajesPage() {
               style={{ "--d": "480ms" } as React.CSSProperties}
             >
               {t(
-                "EpTime es nuestra app de control de fichajes: los trabajadores fichan desde el móvil, también en la obra, y la administración ve las horas, aprueba vacaciones y saca los informes desde un panel.",
-                "EpTime és la nostra app de control de fitxatges: els treballadors fitxen des del mòbil, també en l'obra, i l'administració veu les hores, aprova vacances i trau els informes des d'un panell.",
-                "EpTime is our time-tracking app: staff clock in from their phones, even on site, while the office sees the hours, approves holidays and pulls reports from a single dashboard.",
+                "EpTime es nuestra app de control de fichajes: cada persona ficha donde le toque trabajar, desde la app o la web, en el móvil o en el ordenador, y la administración ve las horas, aprueba vacaciones y saca los informes desde un panel.",
+                "EpTime és la nostra app de control de fitxatges: cada persona fitxa on li toque treballar, des de l'app o la web, en el mòbil o en l'ordinador, i l'administració veu les hores, aprova vacances i trau els informes des d'un panell.",
+                "EpTime is our time-tracking app: everyone clocks in wherever they're working, from the app or the web, on their phone or their computer, while the office sees the hours, approves holidays and pulls reports from a single dashboard.",
               )}
             </p>
             <div className="hero-in flex flex-wrap gap-3" style={{ "--d": "600ms" } as React.CSSProperties}>
@@ -196,11 +196,11 @@ export default async function ControlDeFichajesPage() {
         <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
           <SectionHeading
             eyebrow={t("App del trabajador", "App del treballador", "Staff app")}
-            title={t("Pensada para fichar en la obra, no en la oficina", "Pensada per a fitxar en l'obra, no en l'oficina", "Built for clocking in on site, not in the office")}
+            title={t("Para fichar donde lo necesites", "Per a fitxar on ho necessites", "Clock in wherever you need to")}
             body={t(
-              "Para equipos que trabajan fuera: con prisa y a pleno sol. Disponible para Android y desde el navegador.",
-              "Per a equips que treballen fora: amb pressa i a ple sol. Disponible per a Android i des del navegador.",
-              "For teams that work out and about: in a hurry and in full sun. Available on Android and in the browser.",
+              "En la oficina, en casa, en la tienda o de visita con un cliente: la app para Android y la versión web en el navegador hacen lo mismo, en el móvil o en el ordenador.",
+              "En l'oficina, en casa, en la botiga o de visita amb un client: l'app per a Android i la versió web en el navegador fan el mateix, en el mòbil o en l'ordinador.",
+              "In the office, at home, in the shop or visiting a client: the Android app and the web version in the browser do the same, on a phone or a computer.",
             )}
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
@@ -235,9 +235,9 @@ export default async function ControlDeFichajesPage() {
             eyebrow={t("Panel de administración", "Panell d'administració", "Admin dashboard")}
             title={t("Quién trabaja, cuántas horas y qué falta por aprobar", "Qui treballa, quantes hores i què falta per aprovar", "Who's working, how many hours, and what needs approving")}
             body={t(
-              "Lo que el trabajador ficha en el móvil aparece al momento en el panel. Desde el ordenador o desde el móvil.",
-              "El que el treballador fitxa en el mòbil apareix al moment en el panell. Des de l'ordinador o des del mòbil.",
-              "Whatever staff clock on their phones shows up on the dashboard straight away. From your computer or your phone.",
+              "Lo que cada persona ficha, desde la app o desde la web, aparece al momento en el panel. Y el panel también se abre en el ordenador o en el móvil.",
+              "El que cada persona fitxa, des de l'app o des de la web, apareix al moment en el panell. I el panell també s'obri en l'ordinador o en el mòbil.",
+              "Whatever anyone clocks, in the app or on the web, shows up on the dashboard straight away. And the dashboard opens on your computer or your phone too.",
             )}
             dark
           />
@@ -272,9 +272,9 @@ export default async function ControlDeFichajesPage() {
       <CtaBand
         title={t("¿Lo probamos con tu equipo?", "El provem amb el teu equip?", "Shall we try it with your team?")}
         body={t(
-          "Te damos de alta tu empresa, tus trabajadores y sus horarios, y en unos días tu equipo ya ficha desde el móvil.",
-          "Donem d'alta la teua empresa, els teus treballadors i els seus horaris, i en uns dies el teu equip ja fitxa des del mòbil.",
-          "We set up your company, your staff and their schedules, and within a few days your team is clocking in from their phones.",
+          "Te damos de alta tu empresa, tus trabajadores y sus horarios, y en unos días tu equipo ya ficha desde el móvil o el ordenador.",
+          "Donem d'alta la teua empresa, els teus treballadors i els seus horaris, i en uns dies el teu equip ja fitxa des del mòbil o l'ordinador.",
+          "We set up your company, your staff and their schedules, and within a few days your team is clocking in from their phones or computers.",
         )}
         ctaLabel={t("Solicitar una demo", "Sol·licitar una demo", "Request a demo")}
       />
@@ -284,10 +284,12 @@ export default async function ControlDeFichajesPage() {
 
 // Iconos propios de esta página (el resto viene del juego común de `Icon`).
 const localGlyphs: Record<string, React.ReactNode> = {
-  tap: (
+  devices: (
     <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
+      <rect x="2.5" y="4.5" width="14" height="10" rx="1.5" />
+      <path d="M6 18.5h6.5M9.5 14.5v4" />
+      <rect x="15.5" y="9" width="6" height="11" rx="1.5" />
+      <path d="M18 17.5h1" />
     </>
   ),
   calendar: (

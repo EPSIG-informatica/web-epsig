@@ -719,9 +719,9 @@ export const software = {
     href: "/software/control-de-fichajes",
     title: { es: "EpTime · Control de fichajes", ca: "EpTime · Control de fitxatges", en: "EpTime · Time tracking" },
     summary: {
-      es: "App móvil para fichar en un toque y panel para ver quién trabaja, aprobar ausencias y exportar las horas a Odoo.",
-      ca: "App mòbil per a fitxar en un toc i panell per a veure qui treballa, aprovar absències i exportar les hores a Odoo.",
-      en: "A mobile app to clock in with one tap and a dashboard to see who's working, approve time off and export hours to Odoo.",
+      es: "Fichar en un toque desde la app o la web, en el móvil o el ordenador, y un panel para ver quién trabaja, aprobar ausencias y exportar las horas a Odoo.",
+      ca: "Fitxar en un toc des de l'app o la web, en el mòbil o l'ordinador, i un panell per a veure qui treballa, aprovar absències i exportar les hores a Odoo.",
+      en: "Clock in with one tap from the app or the web, on a phone or a computer, plus a dashboard to see who's working, approve time off and export hours to Odoo.",
     },
   },
   conectores: {

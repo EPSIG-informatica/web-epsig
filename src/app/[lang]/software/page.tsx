@@ -69,9 +69,9 @@ export default async function SoftwarePage() {
       label: t("Control de fichajes", "Control de fitxatges", "Time tracking"),
       title: t(software.eptime.title),
       body: t(
-        "Tu equipo ficha desde el móvil en un toque. Tú ves quién trabaja, apruebas vacaciones, corriges fichajes con historial y exportas las horas a Odoo.",
-        "El teu equip fitxa des del mòbil en un toc. Tu veus qui treballa, aproves vacances, corregeixes fitxatges amb historial i exportes les hores a Odoo.",
-        "Your team clocks in from their phones with one tap. You see who's working, approve holidays, correct records with full history and export hours to Odoo.",
+        "Tu equipo ficha en un toque desde la app o la web, en el móvil o el ordenador. Tú ves quién trabaja, apruebas vacaciones, corriges fichajes con historial y exportas las horas a Odoo.",
+        "El teu equip fitxa en un toc des de l'app o la web, en el mòbil o l'ordinador. Tu veus qui treballa, aproves vacances, corregeixes fitxatges amb historial i exportes les hores a Odoo.",
+        "Your team clocks in with one tap from the app or the web, on a phone or a computer. You see who's working, approve holidays, correct records with full history and export hours to Odoo.",
       ),
       cta: t("Ver EpTime →", "Veure EpTime →", "See EpTime →"),
       art: (
