@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "@/components/link";
+import { BOOKING_URL } from "@/lib/booking";
 import Breadcrumbs from "@/components/breadcrumbs";
 import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/section-heading";
@@ -160,9 +160,9 @@ export default async function ControlDeFichajesPage() {
               )}
             </p>
             <div className="hero-in flex flex-wrap gap-3" style={{ "--d": "600ms" } as React.CSSProperties}>
-              <Link href="/contacto#diagnostico" data-magnetic className="btn btn-primary">
+              <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary">
                 {t("Solicita una demo", "Sol·licita una demo", "Request a demo")}
-              </Link>
+              </a>
               <a href="#panel" data-magnetic className="btn btn-ghost">
                 {t("Ver el panel ↓", "Veure el panell ↓", "See the dashboard ↓")}
               </a>
