@@ -66,7 +66,7 @@ function QrSvg() {
 
 function Star() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden>
+    <svg viewBox="0 0 24 24" className="h-[min(6.2vw,3.6dvh)] w-[min(6.2vw,3.6dvh)] landscape:lg:h-6 landscape:lg:w-6" aria-hidden>
       <path
         fill="currentColor"
         d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
@@ -80,7 +80,7 @@ export default function QrPage() {
   const holePct = `${(hole / (size + 4)) * 100}%`;
 
   return (
-    <main className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <main className="relative isolate flex min-h-dvh flex-col items-center justify-center overflow-hidden px-6 pt-[max(min(2rem,3dvh),env(safe-area-inset-top))] pb-[max(min(2rem,3dvh),env(safe-area-inset-bottom))]">
       <div className="stars pointer-events-none absolute inset-0 -z-10" aria-hidden />
       <div
         className="pointer-events-none absolute bottom-[-45vh] left-1/2 -z-10 h-[80vh] w-[160vw] max-w-[1600px] -translate-x-1/2 rounded-[50%] opacity-70"
@@ -92,16 +92,16 @@ export default function QrPage() {
         aria-hidden
       />
 
-      <div className="flex w-full max-w-5xl flex-col items-center gap-8 landscape:lg:flex-row landscape:lg:justify-between landscape:lg:gap-16">
+      <div className="flex w-full max-w-5xl flex-col items-center gap-[min(8vw,3dvh)] landscape:lg:flex-row landscape:lg:justify-between landscape:lg:gap-16">
         <div className="flex flex-col items-center text-center landscape:lg:items-start landscape:lg:text-left">
-          <Image src={logoWhite} alt="EPSIG Consultores" priority sizes="160px" className="h-9 w-auto sm:h-11" />
-          <h1 className="mt-8 max-w-[16ch] text-[34px] leading-[1.05] text-white sm:text-[46px] landscape:lg:text-[56px]">
+          <Image src={logoWhite} alt="EPSIG Consultores" priority sizes="160px" className="h-[min(9.5vw,5dvh)] w-auto landscape:lg:h-11" />
+          <h1 className="mt-[min(7vw,3dvh)] max-w-[16ch] text-[length:min(9.2vw,5dvh)] leading-[1.05] text-white landscape:lg:text-[56px]">
             ¿Qué tal te hemos atendido?
           </h1>
-          <p className="mt-4 max-w-[34ch] text-[16.5px] leading-relaxed text-mist-soft sm:text-[18px]">
+          <p className="mt-[min(4vw,2.2dvh)] max-w-[34ch] text-[length:min(4.4vw,2.3dvh)] leading-relaxed text-mist-soft landscape:lg:text-[18px]">
             Escanea el código con la cámara y cuéntalo en Google. Te llevará un minuto y nos ayuda mucho.
           </p>
-          <div className="mt-6 flex gap-1.5 text-[#f5c451]" aria-label="Cinco estrellas">
+          <div className="mt-[min(5.5vw,2.5dvh)] flex gap-[min(1.6vw,1dvh)] text-[#f5c451] landscape:lg:gap-1.5" aria-label="Cinco estrellas">
             {Array.from({ length: 5 }, (_, i) => (
               <Star key={i} />
             ))}
@@ -118,8 +118,8 @@ export default function QrPage() {
             style={{ background: "linear-gradient(140deg, rgba(90,169,230,.55), rgba(42,107,165,.15) 50%, rgba(181,220,251,.45))" }}
             aria-hidden
           />
-          <div className="relative rounded-[32px] bg-white p-4 shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] sm:p-5">
-            <div className="relative h-[min(72vw,46dvh,420px)] w-[min(72vw,46dvh,420px)] landscape:lg:h-[min(60dvh,460px)] landscape:lg:w-[min(60dvh,460px)]">
+          <div className="relative rounded-[min(8vw,32px)] bg-white p-[min(4.5vw,2.2dvh)] shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] landscape:lg:rounded-[32px] landscape:lg:p-5">
+            <div className="relative h-[min(80vw,38dvh)] w-[min(80vw,38dvh)] landscape:lg:h-[min(60dvh,460px)] landscape:lg:w-[min(60dvh,460px)]">
               <QrSvg />
               <div
                 className="absolute top-1/2 left-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[22%] bg-white p-[1.2%]"
@@ -129,7 +129,7 @@ export default function QrPage() {
                 <img src="/qr/icono-192.png" alt="" className="h-full w-full rounded-[22%]" />
               </div>
             </div>
-            <p className="mt-3 text-center font-mono text-[13px] tracking-tight text-ink-soft sm:text-[14px]">{displayUrl}</p>
+            <p className="mt-[min(3vw,1.6dvh)] text-center font-mono text-[length:min(3.6vw,2.1dvh)] tracking-tight text-ink-soft landscape:lg:text-[14px]">{displayUrl}</p>
           </div>
         </a>
       </div>
