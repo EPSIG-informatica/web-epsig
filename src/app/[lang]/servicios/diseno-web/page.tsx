@@ -160,8 +160,8 @@ export default async function WebDesignPage() {
         </div>
       </PageHero>
 
-      {/* Las webs suben sobre la cabecera: se ven nada más entrar, una al lado de la otra. */}
-      <section id="trabajos" className="relative -mt-12 scroll-mt-28 sm:-mt-16 pb-20 sm:pb-28">
+      {/* Las dos webs, una al lado de la otra, enteras sobre el fondo blanco. */}
+      <section id="trabajos" className="scroll-mt-16 pt-14 pb-20 sm:pt-20 sm:pb-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <h2 className="sr-only">{t("Webs que hemos hecho", "Webs que hem fet", "Websites we've made")}</h2>
           <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
