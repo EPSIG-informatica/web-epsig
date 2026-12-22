@@ -135,6 +135,7 @@
 .stage[data-phase="system"] .system {
   visibility: visible;
 }
+.stage[data-phase="system"] .tip,
 .stage[data-phase="system"] .hub,
 .stage[data-phase="system"] .result {
   animation: rise 600ms var(--ease-out) 420ms backwards;
@@ -556,6 +557,14 @@
   background: #fff;
 }
 
+/* Explica que los círculos se abren. */
+.tip {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
 .hub {
   z-index: 1;
   display: grid;

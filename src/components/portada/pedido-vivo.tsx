@@ -567,6 +567,10 @@ export default function PedidoVivo() {
           <div ref={flightRef} className={s.flight} aria-hidden />
         </div>
 
+        <p className={s.tip}>
+          {t("Pulsa un círculo para ver más información", "Prem un cercle per a veure més informació", "Tap a circle to see more information")}
+        </p>
+
         <div className={s.hub}>
           <div className={s.actions}>
             <BotonDemo hint={phase === "system" && hint === "order"} onClick={() => order()}>
