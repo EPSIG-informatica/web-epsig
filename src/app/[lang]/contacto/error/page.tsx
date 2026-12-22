@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/link";
 import HeroBackdrop from "@/components/hero-backdrop";
 import SplitText from "@/components/split-text";
+import { EmailLink } from "@/components/email";
 import { site, telHref } from "@/lib/site";
 import { getT, pageMetadata } from "@/lib/i18n-server";
 
@@ -82,9 +83,7 @@ export default async function ContactoErrorPage() {
               "Torna-ho a provar d'ací a uns minuts o, si ho prefereixes, escriu-nos directament a",
               "Please try again in a few minutes or, if you prefer, email us directly at",
             )}{" "}
-            <a href={`mailto:${site.email}`} className="font-semibold break-all text-ice underline decoration-accent/50 underline-offset-4 hover:decoration-ice">
-              {site.email}
-            </a>{" "}
+            <EmailLink className="font-semibold break-all text-ice underline decoration-accent/50 underline-offset-4 hover:decoration-ice" />{" "}
             {t("o llámanos al", "o telefona'ns al", "or call us on")}{" "}
             <a href={telHref(site.phones[0])} className="font-semibold whitespace-nowrap text-ice underline decoration-accent/50 underline-offset-4 hover:decoration-ice">
               {site.phones[0]}

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Script from "next/script";
 import { useConsent } from "@/lib/consent";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackPlausible } from "@/lib/analytics";
 import { advancedConsentMode, consentState, ensureGtag, gaId } from "@/lib/google-tag";
 
 let configured = false;
@@ -19,16 +19,31 @@ function initGtag(id: string) {
   return gtag;
 }
 
-// Clics en los teléfonos y correos de cualquier página (enlaces tel: y mailto:).
+// Enlaces de contacto de cualquier página y el evento que envía cada uno a GA4 y a Plausible.
+// La página de reserva (/reunion) en sus tres idiomas: /reunion/, /ca/reunion/, /en/meeting/.
+const bookingPage = /^\/(?:(?:es|ca)\/)?reunion\/?(?:[?#]|$)|^\/en\/meeting\/?(?:[?#]|$)/;
+const contactLinks = [
+  { match: (href: string) => href.startsWith("tel:"), event: "phone_click", goal: "Clic telefono" },
+  { match: (href: string) => href.startsWith("mailto:"), event: "email_click", goal: "Clic correo" },
+  { match: (href: string) => bookingPage.test(href), event: "booking_click", goal: "Clic agenda" },
+] as const;
+
+function contactLink(event: MouseEvent) {
+  if (!(event.target instanceof Element)) return null;
+  const href = event.target.closest("a")?.getAttribute("href");
+  const link = href && contactLinks.find(({ match }) => match(href));
+  return link ? { ...link, href } : null;
+}
+
 export function trackContactClick(event: MouseEvent) {
-  if (!(event.target instanceof Element)) return;
-  const link = event.target.closest("a[href^='tel:'], a[href^='mailto:']");
-  const href = link?.getAttribute("href");
-  if (!href) return;
-  trackEvent(href.startsWith("tel:") ? "phone_click" : "email_click", {
-    link_url: href,
-    page_path: window.location.pathname,
-  });
+  const link = contactLink(event);
+  if (!link) return;
+  trackEvent(link.event, { link_url: link.href, page_path: window.location.pathname });
+}
+
+function trackContactClickPlausible(event: MouseEvent) {
+  const link = contactLink(event);
+  if (link) trackPlausible(link.goal);
 }
 
 // Google Analytics 4 (NEXT_PUBLIC_GA_ID) con Consent Mode v2 y eventos de contacto.
@@ -48,6 +63,12 @@ export default function GoogleAnalytics() {
     document.addEventListener("click", trackContactClick, { capture: true });
     return () => document.removeEventListener("click", trackContactClick, { capture: true });
   }, [enabled]);
+
+  // Plausible no usa cookies: cuenta los clics de contacto con o sin consentimiento.
+  useEffect(() => {
+    document.addEventListener("click", trackContactClickPlausible, { capture: true });
+    return () => document.removeEventListener("click", trackContactClickPlausible, { capture: true });
+  }, []);
 
   if (!enabled) return null;
   return <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />;

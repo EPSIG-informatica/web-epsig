@@ -17,7 +17,8 @@ export async function generateMetadata({
   if (!service) return {};
   const t = await getT();
   return pageMetadata(`/kit-consulting/${slug}`, {
-    title: `Kit Consulting: ${t(service.title)}`,
+    // Sin «Asesoramiento en», que en Google alarga el título y lo corta.
+    title: `Kit Consulting: ${t(service.title).replace(/^(Asesoramiento|Assessorament) (en )?/, "")}`,
     description: t(
       `${service.summary.es} Servicio de asesoramiento del catálogo Kit Consulting prestado por ${site.name}.`,
       `${service.summary.ca} Servei d'assessorament del catàleg Kit Consulting prestat per ${site.name}.`,

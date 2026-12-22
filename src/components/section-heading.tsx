@@ -7,6 +7,7 @@ export default function SectionHeading({
   body,
   align = "center",
   dark = false,
+  large = false,
   className = "mb-14",
 }: {
   eyebrow: string;
@@ -14,6 +15,8 @@ export default function SectionHeading({
   body?: string;
   align?: "center" | "left";
   dark?: boolean;
+  /** Título del mismo tamaño que el de la cabecera de la portada. */
+  large?: boolean;
   className?: string;
 }) {
   return (
@@ -26,7 +29,11 @@ export default function SectionHeading({
       <SplitText
         text={title}
         delay={120}
-        className={`mt-5 text-[32px] leading-[1.08] sm:text-[44px] ${dark ? "text-white" : "text-ink"}`}
+        className={`mt-5 ${
+          large
+            ? "text-[40px] leading-[1.02] tracking-[-0.035em] sm:text-[60px] lg:text-[clamp(42px,4.3vw,68px)]"
+            : "text-[32px] leading-[1.08] sm:text-[44px]"
+        } ${dark ? "text-white" : "text-ink"}`}
       />
       {body && (
         <Reveal delay={0.3}>

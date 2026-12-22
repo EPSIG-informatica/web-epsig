@@ -12,9 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software", {
     title: t("Software de gestión a medida para empresas", "Programari de gestió a mida per a empreses", "Custom Business Management Software"),
     description: t(
-      "Software propio de EPSIG: gestión y control eléctrico para campings, gestión de viviendas tuteladas, control de fichajes con EpTime y conectores que integran Forvenues, Ágora, Sage y FACe.",
-      "Programari propi d'EPSIG: gestió i control elèctric per a càmpings, gestió d'habitatges tutelats, control de fitxatges amb EpTime i connectors que integren Forvenues, Ágora, Sage i FACe.",
-      "Our own software: electricity management for campsites, supported housing management, EpTime time tracking and connectors for Forvenues, Ágora, Sage and FACe.",
+      "Software propio: gestión de campings, viviendas tuteladas, control de fichajes con EpTime y conectores para Fourvenues, Ágora, Sage y FACe.",
+      "Programari propi: gestió de càmpings, habitatges tutelats, control de fitxatges amb EpTime i connectors per a Fourvenues, Ágora, Sage i FACe.",
+      "Our own software: campsite management, supported housing management, EpTime time tracking and connectors for Fourvenues, Ágora, Sage and FACe.",
     ),
   });
 }
@@ -29,10 +29,10 @@ export default async function SoftwarePage() {
 
   const products = [
     {
-      href: software.camping.href,
+      href: software.gestionCampings.href,
       icon: "bolt",
       label: t("Campings", "Càmpings", "Campsites"),
-      title: t(software.camping.title),
+      title: t(software.gestionCampings.title),
       body: t(
         "Un CRM para la recepción de tu camping: check-in, clientes, electricidad por parcela, tickets de luz, horarios, gráficos e informes de caja en un solo panel.",
         "Un CRM per a la recepció del teu càmping: check-in, clients, electricitat per parcel·la, tiquets de llum, horaris, gràfics i informes de caixa en un sol panell.",
@@ -88,9 +88,9 @@ export default async function SoftwarePage() {
       label: t("Integraciones", "Integracions", "Integrations"),
       title: t(software.conectores.title),
       body: t(
-        `${connectors.length} conectores que llevan tus ventas de Forvenues a Ágora, de Ágora a Sage cada día y de Sage a la factura electrónica FACe. Por separado o encadenados.`,
-        `${connectors.length} connectors que porten les teues vendes de Forvenues a Ágora, d'Ágora a Sage cada dia i de Sage a la factura electrònica FACe. Per separat o encadenats.`,
-        `${connectors.length} connectors that take your sales from Forvenues to Ágora, from Ágora to Sage every day, and from Sage to FACe e-invoicing. Individually or chained together.`,
+        `${connectors.length} conectores que llevan tus ventas de Fourvenues a Ágora, de Ágora a Sage cada día y de Sage a la factura electrónica FACe. Por separado o encadenados.`,
+        `${connectors.length} connectors que porten les teues vendes de Fourvenues a Ágora, d'Ágora a Sage cada dia i de Sage a la factura electrònica FACe. Per separat o encadenats.`,
+        `${connectors.length} connectors that take your sales from Fourvenues to Ágora, from Ágora to Sage every day, and from Sage to FACe e-invoicing. Individually or chained together.`,
       ),
       cta: t("Ver los conectores →", "Veure els connectors →", "See the connectors →"),
       art: <ConnectorArt />,
@@ -286,7 +286,7 @@ function TimeArt({ working, paused, caption }: { working: string; paused: string
 // Datos que recorren los cuatro programas en circuito.
 function ConnectorArt() {
   const apps = [
-    { name: "Forvenues", x: "22%", y: "26%" },
+    { name: "Fourvenues", x: "22%", y: "26%" },
     { name: "Ágora", x: "78%", y: "26%" },
     { name: "Sage", x: "78%", y: "74%" },
     { name: "FACe", x: "22%", y: "74%" },

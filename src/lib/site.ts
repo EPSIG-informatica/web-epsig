@@ -26,14 +26,17 @@ export const site = {
     en: "Alicante Mercantile Registry, Volume 3962, Folio 29, Section 8, Sheet A-150952, 1st Entry",
   },
   foundedYear: 2017,
+  // Clientes aproximados (344 en diciembre de 2026), redondeados a la baja: se muestra
+  // como "+340" en la portada.
+  clients: 340,
   tagline: {
     es: "El sistema que ayuda a tu empresa a funcionar mejor.",
     ca: "El sistema que ajuda la teua empresa a funcionar millor.",
     en: "The system that helps your business run better.",
   },
   description: {
-    es: "Partner oficial de Odoo, Agente Digitalizador Adherido y Asesor Digital. Implantamos Odoo ERP y acompañamos a pymes de la Marina Alta, Valencia y la Safor a gestionar, digitalizar y proteger su negocio.",
-    ca: "Partner oficial d'Odoo, Agent Digitalitzador Adherit i Assessor Digital. Implantem Odoo ERP i acompanyem pimes de la Marina Alta, València i la Safor a gestionar, digitalitzar i protegir el seu negoci.",
+    es: "Partner oficial de Odoo en la Marina Alta, Valencia y la Safor. Odoo ERP, asesoría fiscal y laboral, digitalización y ciberseguridad para pymes.",
+    ca: "Partner oficial d'Odoo a la Marina Alta, València i la Safor. Odoo ERP, assessoria fiscal i laboral, digitalització i ciberseguretat per a pimes.",
     en: "Official Odoo Partner and business consultancy in Valencia and Alicante: Odoo ERP, tax and accounting advisory, digitalisation and cybersecurity for SMEs.",
   },
   url: "https://epsigconsultores.com",
@@ -664,7 +667,7 @@ export const contactInterestGroups = [
     id: "conectores",
     label: { es: "Conectores", ca: "Connectors", en: "Connectors" },
     items: [
-      { id: "conector-forvenues-agora", label: { es: "Conector Forvenues → Ágora", ca: "Connector Forvenues → Ágora", en: "Forvenues → Ágora connector" } },
+      { id: "conector-fourvenues-agora", label: { es: "Conector Fourvenues → Ágora", ca: "Connector Fourvenues → Ágora", en: "Fourvenues → Ágora connector" } },
       { id: "conector-agora-sage", label: { es: "Conector Ágora → Sage", ca: "Connector Ágora → Sage", en: "Ágora → Sage connector" } },
       { id: "conector-sage-face", label: { es: "Conector Sage → FACe", ca: "Connector Sage → FACe", en: "Sage → FACe connector" } },
     ],
@@ -697,13 +700,22 @@ export function telHref(phone: string) {
 
 // Software propio
 export const software = {
+  gestionCampings: {
+    href: "/software/gestion-campings",
+    title: { es: "Software de gestión de campings", ca: "Programari de gestió de càmpings", en: "Campsite management software" },
+    summary: {
+      es: "Check-in, clientes, parcelas, electricidad y caja en un solo panel.",
+      ca: "Check-in, clients, parcel·les, electricitat i caixa en un sol panell.",
+      en: "Check-in, guests, pitches, electricity and till in a single dashboard.",
+    },
+  },
   camping: {
     href: "/software/control-electrico-camping",
     title: { es: "Control eléctrico para campings", ca: "Control elèctric per a càmpings", en: "Electrical control for campsites" },
     summary: {
-      es: "Check-in, clientes, electricidad por parcela, tickets y caja en un solo panel.",
-      ca: "Check-in, clients, electricitat per parcel·la, tiquets i caixa en un sol panell.",
-      en: "Check-in, guests, electricity per pitch, tickets and till in a single dashboard.",
+      es: "Consumo de cada parcela, tarifas por kWh o por amperios y ticket de luz.",
+      ca: "Consum de cada parcel·la, tarifes per kWh o per ampers i tiquet de llum.",
+      en: "Consumption per pitch, rates by kWh or by amp, and electricity tickets.",
     },
   },
   viviendas: {
@@ -728,28 +740,28 @@ export const software = {
     href: "/software/conectores",
     title: { es: "Conectores de software", ca: "Connectors de programari", en: "Software connectors" },
     summary: {
-      es: "Forvenues, Ágora, Sage y FACe trabajando juntos, sin teclear dos veces.",
-      ca: "Forvenues, Ágora, Sage i FACe treballant junts, sense teclejar dues vegades.",
-      en: "Forvenues, Ágora, Sage and FACe working together, with no double data entry.",
+      es: "Fourvenues, Ágora, Sage y FACe trabajando juntos, sin teclear dos veces.",
+      ca: "Fourvenues, Ágora, Sage i FACe treballant junts, sense teclejar dues vegades.",
+      en: "Fourvenues, Ágora, Sage and FACe working together, with no double data entry.",
     },
   },
 } as const;
 
 export const connectors = [
   {
-    id: "forvenues-agora",
-    from: "Forvenues",
+    id: "fourvenues-agora",
+    from: "Fourvenues",
     to: "Ágora",
-    title: { es: "Conector Forvenues → Ágora", ca: "Connector Forvenues → Ágora", en: "Forvenues → Ágora connector" },
+    title: { es: "Conector Fourvenues → Ágora", ca: "Connector Fourvenues → Ágora", en: "Fourvenues → Ágora connector" },
     tagline: {
       es: "Cada entrada vendida, registrada en tu TPV.",
       ca: "Cada entrada venuda, registrada en el teu TPV.",
       en: "Every ticket sold, recorded in your POS.",
     },
     body: {
-      es: "Las entradas que vendes en Forvenues se registran automáticamente como ventas en Ágora. Taquilla online y TPV cuentan la misma historia, sin tickets duplicados ni cuadres a mano.",
-      ca: "Les entrades que vens en Forvenues es registren automàticament com a vendes en Ágora. Taquilla en línia i TPV conten la mateixa història, sense tiquets duplicats ni quadraments a mà.",
-      en: "The tickets you sell on Forvenues are automatically recorded as sales in Ágora. Your online box office and your POS tell the same story, with no duplicate receipts or manual reconciliation.",
+      es: "Las entradas que vendes en Fourvenues se registran automáticamente como ventas en Ágora. Taquilla online y TPV cuentan la misma historia, sin tickets duplicados ni cuadres a mano.",
+      ca: "Les entrades que vens en Fourvenues es registren automàticament com a vendes en Ágora. Taquilla en línia i TPV conten la mateixa història, sense tiquets duplicats ni quadraments a mà.",
+      en: "The tickets you sell on Fourvenues are automatically recorded as sales in Ágora. Your online box office and your POS tell the same story, with no duplicate receipts or manual reconciliation.",
     },
     points: [
       { es: "Ventas de entradas integradas en tu TPV", ca: "Vendes d'entrades integrades en el teu TPV", en: "Ticket sales integrated into your POS" },
@@ -821,6 +833,11 @@ export const primaryNav: NavLink[] = [
         description: { es: "Implantación completa", ca: "Implantació completa", en: "Full implementation" },
       },
       {
+        label: { es: "Diseño web", ca: "Disseny web", en: "Web design" },
+        href: "/servicios/diseno-web",
+        description: { es: "A medida, interactivo y animado", ca: "A mida, interactiu i animat", en: "Custom, interactive and animated" },
+      },
+      {
         label: pillars[0].title,
         href: "/servicios/consultoria-empresarial",
         description: {
@@ -851,9 +868,14 @@ export const primaryNav: NavLink[] = [
         description: { es: "Software propio y conectores", ca: "Programari propi i connectors", en: "Our own software and connectors" },
       },
       {
+        label: software.gestionCampings.title,
+        href: software.gestionCampings.href,
+        description: { es: "Recepción, parcelas, luz y caja", ca: "Recepció, parcel·les, llum i caixa", en: "Reception, pitches, electricity and till" },
+      },
+      {
         label: software.camping.title,
         href: software.camping.href,
-        description: { es: "CRM para campings: parcelas, luz y caja", ca: "CRM per a càmpings: parcel·les, llum i caixa", en: "CRM for campsites: pitches, electricity and till" },
+        description: { es: "Contador y tarifas de luz por parcela", ca: "Comptador i tarifes de llum per parcel·la", en: "Metering and electricity rates per pitch" },
       },
       {
         label: software.viviendas.title,
@@ -872,7 +894,7 @@ export const primaryNav: NavLink[] = [
       {
         label: software.conectores.title,
         href: software.conectores.href,
-        description: { es: "Forvenues · Ágora · Sage · FACe", ca: "Forvenues · Ágora · Sage · FACe", en: "Forvenues · Ágora · Sage · FACe" },
+        description: { es: "Fourvenues · Ágora · Sage · FACe", ca: "Fourvenues · Ágora · Sage · FACe", en: "Fourvenues · Ágora · Sage · FACe" },
       },
     ],
   },
@@ -924,19 +946,24 @@ type FooterLink = { label: Localized; href: string };
 export const footerNav: Record<"servicios" | "software" | "asesoria" | "financiacion" | "empresa", FooterLink[]> = {
   servicios: [
     { label: { es: "Implantación de Odoo ERP", ca: "Implantació d'Odoo ERP", en: "Odoo ERP implementation" }, href: "/servicios/odoo" },
+    { label: { es: "Odoo en Valencia", ca: "Odoo a València", en: "Odoo in Valencia" }, href: "/servicios/odoo/valencia" },
+    { label: { es: "Odoo en Alicante", ca: "Odoo a Alacant", en: "Odoo in Alicante" }, href: "/servicios/odoo/alicante" },
+    { label: { es: "Odoo en la Marina Alta", ca: "Odoo a la Marina Alta", en: "Odoo in the Marina Alta" }, href: "/servicios/odoo/marina-alta" },
     { label: pillars[0].title, href: "/servicios/consultoria-empresarial" },
     { label: pillars[1].title, href: "/servicios/transformacion-digital" },
     {
       label: { es: "Ciberseguridad y Protección del Negocio", ca: "Ciberseguretat i Protecció del Negoci", en: "Cybersecurity and Business Protection" },
       href: "/servicios/proteccion-del-negocio",
     },
+    { label: { es: "Diseño web a medida", ca: "Disseny web a mida", en: "Custom web design" }, href: "/servicios/diseno-web" },
   ],
   software: [
+    { label: software.gestionCampings.title, href: software.gestionCampings.href },
     { label: software.camping.title, href: software.camping.href },
     { label: software.viviendas.title, href: software.viviendas.href },
     { label: software.eptime.title, href: software.eptime.href },
     {
-      label: { es: "Conectores Forvenues · Ágora · Sage · FACe", ca: "Connectors Forvenues · Ágora · Sage · FACe", en: "Forvenues · Ágora · Sage · FACe connectors" },
+      label: { es: "Conectores Fourvenues · Ágora · Sage · FACe", ca: "Connectors Fourvenues · Ágora · Sage · FACe", en: "Fourvenues · Ágora · Sage · FACe connectors" },
       href: software.conectores.href,
     },
   ],

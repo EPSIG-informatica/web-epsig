@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/page-hero";
+import { EmailLink } from "@/components/email";
 import { site } from "@/lib/site";
 import { getT, pageMetadata } from "@/lib/i18n-server";
 
@@ -91,9 +92,7 @@ export default async function AvisoLegalPage() {
               </li>
               <li>
                 <strong>{t("Correo electrónico:", "Correu electrònic:", "Email:")}</strong>{" "}
-                <a href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
+                <EmailLink />
               </li>
             </ul>
 

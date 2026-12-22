@@ -2,7 +2,7 @@
 
 import Link from "@/components/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import TurnstileWidget, { turnstileEnabled } from "@/components/turnstile-widget";
+import TurnstileWidget, { turnstileEnabled, type TurnstileStatus } from "@/components/turnstile-widget";
 import { useLang, useT } from "@/components/lang-provider";
 import { trackEvent } from "@/lib/analytics";
 import { holidays } from "@/lib/holidays";
@@ -13,6 +13,9 @@ import { holidays } from "@/lib/holidays";
 type Slot = { datetime: string; duration: number };
 type Load = { state: "loading" } | { state: "ready"; slots: Slot[] } | { state: "error"; message: string };
 type Send = "idle" | "loading" | "error";
+
+// Tiempo máximo que se espera a que Cloudflare termine la verificación al pulsar «Confirmar».
+const CAPTCHA_WAIT_MS = 8_000;
 
 const intlLocale = { es: "es-ES", ca: "ca-ES", en: "en-GB" } as const;
 
@@ -54,6 +57,10 @@ export default function BookingWidget() {
   const [error, setError] = useState("");
   const [booked, setBooked] = useState<{ slot: Slot; email: string } | null>(null);
   const [captchaReset, setCaptchaReset] = useState(0);
+  const captchaStatus = useRef<TurnstileStatus>("checking");
+  const handleCaptchaStatus = useCallback((next: TurnstileStatus) => {
+    captchaStatus.current = next;
+  }, []);
   const startedAt = useRef<number | null>(null);
   const formHeading = useRef<HTMLHeadingElement>(null);
   const doneHeading = useRef<HTMLHeadingElement>(null);
@@ -134,20 +141,34 @@ export default function BookingWidget() {
     event.preventDefault();
     if (!slot) return;
     const form = event.currentTarget;
-    const fields = Object.fromEntries(new FormData(form).entries());
-    if (turnstileEnabled() && !fields["cf-turnstile-response"]) {
-      setSend("error");
-      setError(
-        t(
-          "Espera a que termine la verificación de seguridad antes de reservar.",
-          "Espera que acabe la verificació de seguretat abans de reservar.",
-          "Please wait for the security check to finish before booking.",
-        ),
-      );
-      return;
-    }
     setSend("loading");
     setError("");
+    // Si la verificación de Cloudflare aún se está calculando, se espera a que acabe.
+    if (turnstileEnabled()) {
+      const hasToken = () => Boolean(new FormData(form).get("cf-turnstile-response"));
+      const deadline = Date.now() + CAPTCHA_WAIT_MS;
+      while (!hasToken() && captchaStatus.current === "checking" && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 200));
+      }
+      if (!hasToken()) {
+        setSend("error");
+        setError(
+          captchaStatus.current === "interactive"
+            ? t(
+                "Marca la casilla de verificación de Cloudflare, encima del botón, y vuelve a pulsar «Confirmar reunión».",
+                "Marca la casella de verificació de Cloudflare, damunt del botó, i torna a prémer «Confirmar la reunió».",
+                "Tick the Cloudflare verification box above the button, then press “Confirm meeting” again.",
+              )
+            : t(
+                "No se ha podido completar la verificación de seguridad (puede que un bloqueador la impida). Llámanos y te damos cita.",
+                "No s'ha pogut completar la verificació de seguretat (pot ser que un bloquejador la impedisca). Telefona'ns i et donem cita.",
+                "The security check could not be completed (a blocker may be preventing it). Give us a call and we'll book you in.",
+              ),
+        );
+        return;
+      }
+    }
+    const fields = Object.fromEntries(new FormData(form).entries());
     try {
       const res = await fetch("/api/reunion/", {
         method: "POST",
@@ -253,7 +274,7 @@ export default function BookingWidget() {
           </span>
         </label>
 
-        <TurnstileWidget lang={lang} resetKey={captchaReset} />
+        <TurnstileWidget lang={lang} resetKey={captchaReset} onStatus={handleCaptchaStatus} />
 
         <p role="alert" className="text-sm font-medium text-red-700 empty:hidden">
           {send === "error" ? error : ""}

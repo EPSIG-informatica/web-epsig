@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "@/components/link";
 import PageHero from "@/components/page-hero";
 import Reveal from "@/components/reveal";
@@ -8,6 +9,7 @@ import Icon, { moduleIcons } from "@/components/icons";
 import CtaBand from "@/components/sections/cta-band";
 import IndexMark from "@/components/index-mark";
 import { pillars } from "@/lib/site";
+import { webProjects } from "@/lib/web-projects";
 import { getT, pageMetadata } from "@/lib/i18n-server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -142,6 +144,40 @@ export default async function ServiciosPage() {
                   </div>
                 </div>
               </div>
+            </div>
+          </Reveal>
+
+          {/* Diseño web: con la web de un cliente como ejemplo */}
+          <Reveal className="mt-6">
+            <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-panel bg-primary-pale p-7 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:p-12">
+              <div>
+                <h2 className="max-w-[16ch] text-[28px] leading-[1.08] text-ink sm:text-[38px]">
+                  {t("Páginas web hechas para ti", "Pàgines web fetes per a tu", "Websites made for you")}
+                </h2>
+                <p className="mt-4 max-w-[48ch] text-[15.5px] leading-relaxed text-ink-soft">
+                  {t(
+                    "Personalizadas, interactivas y animadas. También nos ocupamos del alojamiento, el mantenimiento y el SEO.",
+                    "Personalitzades, interactives i animades. També ens ocupem de l'allotjament, el manteniment i el SEO.",
+                    "Personalised, interactive and animated. We also take care of hosting, maintenance and SEO.",
+                  )}
+                </p>
+                <Link href="/servicios/diseno-web" data-magnetic className="btn btn-dark mt-8">
+                  {t("Ver diseño web", "Veure disseny web", "See web design")}
+                  <span className="btn-arrow" aria-hidden>
+                    →
+                  </span>
+                </Link>
+              </div>
+              <Image
+                src={webProjects[0].desktop!}
+                alt={t(
+                  `Web de ${webProjects[0].name}, hecha por EPSIG`,
+                  `Web de ${webProjects[0].name}, feta per EPSIG`,
+                  `${webProjects[0].name} website, made by EPSIG`,
+                )}
+                sizes="(min-width: 1024px) 540px, 90vw"
+                className="w-full rounded-xl shadow-[0_30px_70px_-34px_rgba(11,18,32,.55)]"
+              />
             </div>
           </Reveal>
         </div>

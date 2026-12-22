@@ -18,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software/control-de-fichajes", {
     title: t("EpTime: app de control de fichajes y registro de jornada", "EpTime: app de control de fitxatges i registre de jornada", "EpTime: time tracking and clock-in app"),
     description: t(
-      "EpTime: ficha entrada, pausas y salida con un toque desde la app o la web, en el móvil o en el ordenador, y un panel para ver quién trabaja, aprobar vacaciones y ausencias, corregir fichajes con historial y exportar las horas a Odoo.",
-      "EpTime: fitxa entrada, pauses i eixida amb un toc des de l'app o la web, en el mòbil o en l'ordinador, i un panell per a veure qui treballa, aprovar vacances i absències, corregir fitxatges amb historial i exportar les hores a Odoo.",
-      "EpTime: clock in, take breaks and clock out with one tap from the app or the web, on your phone or your computer, plus a dashboard to see who's working, approve holidays and time off, correct records with full history and export hours to Odoo.",
+      "Control de fichajes para empresas: tu equipo ficha con un toque desde la app o la web, y tú gestionas jornadas, vacaciones y horas, con exportación a Odoo.",
+      "Control de fitxatges per a empreses: el teu equip fitxa amb un toc des de l'app o la web, i tu gestiones jornades, vacances i hores, amb exportació a Odoo.",
+      "Time tracking for businesses: your team clocks in with one tap from the app or the web, and you manage hours, holidays and time off, with export to Odoo.",
     ),
   });
 }

@@ -27,8 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/kit-consulting", {
     title: t("Kit Consulting: Asesor Digital en Valencia y Alicante", "Kit Consulting: Assessor Digital a València i Alacant", "Kit Consulting Advisor in Valencia and Alicante"),
     description: t(
-      "Servicios de asesoramiento del programa Kit Consulting: inteligencia artificial, análisis de datos, procesos, estrategia, ciberseguridad y transformación digital, con EPSIG como Asesor Digital.",
-      "Serveis d'assessorament del programa Kit Consulting: intel·ligència artificial, anàlisi de dades, processos, estratègia, ciberseguretat i transformació digital, amb EPSIG com a Assessor Digital.",
+      "Asesoramiento del programa Kit Consulting: inteligencia artificial, análisis de datos, procesos, estrategia y ciberseguridad, con EPSIG como Asesor Digital.",
+      "Assessorament del programa Kit Consulting: intel·ligència artificial, anàlisi de dades, processos, estratègia i ciberseguretat, amb EPSIG com a Assessor Digital.",
       "Kit Consulting advisory in AI, data analytics, processes, strategy, cybersecurity and digital transformation, from an accredited advisor.",
     ),
   });

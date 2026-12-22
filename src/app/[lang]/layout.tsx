@@ -56,7 +56,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
         `${site.name} — Partner Odoo i consultoria per a pimes a Gata de Gorgos i València`,
         `${site.name} — Odoo Partner and business consulting for SMEs in Gata de Gorgos and Valencia`,
       ),
-      template: `%s — ${site.name}`,
+      // Marca corta: con el nombre completo casi todos los títulos se cortaban en Google (~60 caracteres).
+      template: `%s — EPSIG`,
     },
     description: t(site.description),
     // Search Console: código de la meta etiqueta "google-site-verification" (no instala cookies).
@@ -76,6 +77,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html
       lang={lang}
+      // Hay desplazamiento suave en globals.css: con esto Next lo desactiva al cambiar de página,
+      // y la página nueva se abre arriba del todo en lugar de a media altura.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >

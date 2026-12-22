@@ -2,6 +2,8 @@ import Link from "@/components/link";
 import type { Metadata } from "next";
 import { BOOKING_PATH } from "@/lib/booking";
 import Breadcrumbs from "@/components/breadcrumbs";
+import { DetailRows, RelatedSection, type DetailLink } from "@/components/detail-sections";
+import Faq from "@/components/faq";
 import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/section-heading";
 import TiltCard from "@/components/tilt-card";
@@ -18,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software/viviendas-tuteladas", {
     title: t("Software de gestión de viviendas tuteladas", "Programari de gestió d'habitatges tutelats", "Supported Housing Management Software"),
     description: t(
-      "Software para entidades con viviendas tuteladas: entidades y empresas, viviendas, residentes, planning de tareas, documentación ordenada y certificados de ingreso y coste de plaza en PDF.",
-      "Programari per a entitats amb habitatges tutelats: entitats i empreses, habitatges, residents, planificació de tasques, documentació ordenada i certificats d'ingrés i cost de plaça en PDF.",
+      "Software para entidades con viviendas tuteladas: viviendas, residentes, planning de tareas, documentación y certificados de ingreso y coste de plaza en PDF.",
+      "Programari per a entitats amb habitatges tutelats: habitatges, residents, planificació de tasques, documentació i certificats d'ingrés i cost de plaça en PDF.",
       "Software for supported housing providers: homes, residents, task planning, organised documentation and admission certificates as PDFs.",
     ),
   });
@@ -148,6 +150,102 @@ const wins: Item[] = [
       es: "Normativa, protocolos e inspecciones archivados y localizables.",
       ca: "Normativa, protocols i inspeccions arxivats i localitzables.",
       en: "Regulations, protocols and inspections filed and easy to find.",
+    },
+  },
+];
+
+const audiences: Item[] = [
+  {
+    title: { es: "Entidades con varias viviendas", ca: "Entitats amb diversos habitatges", en: "Organisations with several homes" },
+    body: {
+      es: "Asociaciones, fundaciones y empresas que gestionan más de una vivienda tutelada y necesitan ver todas desde el mismo sitio, sin mezclar los datos de cada una.",
+      ca: "Associacions, fundacions i empreses que gestionen més d'un habitatge tutelat i necessiten veure'ls tots des del mateix lloc, sense mesclar les dades de cadascun.",
+      en: "Associations, foundations and companies that run more than one supported home and need to see them all in one place without mixing up their data.",
+    },
+  },
+  {
+    title: { es: "Dirección y coordinación", ca: "Direcció i coordinació", en: "Managers and coordinators" },
+    body: {
+      es: "Quien responde ante una inspección o una familia y necesita encontrar un documento, una tarea o un dato del residente sin llamar a la vivienda.",
+      ca: "Qui respon davant d'una inspecció o una família i necessita trobar un document, una tasca o una dada del resident sense telefonar a l'habitatge.",
+      en: "The people who answer to inspectors or families and need to find a document, a task or a resident's details without phoning the home.",
+    },
+  },
+  {
+    title: { es: "Equipo de atención", ca: "Equip d'atenció", en: "Support staff" },
+    body: {
+      es: "Cada trabajador entra, ve sus tareas del día y qué queda pendiente en cada vivienda, también al cambiar de turno.",
+      ca: "Cada treballador entra, veu les seues tasques del dia i què queda pendent en cada habitatge, també en canviar de torn.",
+      en: "Each member of staff logs in and sees the day's tasks and what is outstanding in each home, including at shift changes.",
+    },
+  },
+];
+
+const related: DetailLink[] = [
+  {
+    href: "/software/control-de-fichajes",
+    label: { es: "Control de fichajes con EpTime", ca: "Control de fitxatges amb EpTime", en: "Time tracking with EpTime" },
+    body: { es: "Registro de jornada para equipos repartidos en varias viviendas y turnos.", ca: "Registre de jornada per a equips repartits en diversos habitatges i torns.", en: "Working-time records for teams spread across several homes and shifts." },
+  },
+  {
+    href: "/laboral",
+    label: { es: "Asesoría laboral", ca: "Assessoria laboral", en: "Employment and payroll advisory" },
+    body: { es: "Nóminas, contratos y sustituciones del personal de la entidad.", ca: "Nòmines, contractes i substitucions del personal de l'entitat.", en: "Payroll, contracts and cover for your organisation's staff." },
+  },
+  {
+    href: "/servicios/proteccion-del-negocio",
+    label: { es: "Ciberseguridad", ca: "Ciberseguretat", en: "Cybersecurity" },
+    body: { es: "Los datos de los residentes son sensibles: protege también los equipos desde los que se consultan.", ca: "Les dades dels residents són sensibles: protegix també els equips des dels quals es consulten.", en: "Residents' data is sensitive: protect the devices used to access it too." },
+  },
+];
+
+const faqs: { q: Localized; a: Localized }[] = [
+  {
+    q: { es: "¿Qué es un software de gestión de viviendas tuteladas?", ca: "Què és un programari de gestió d'habitatges tutelats?", en: "What is supported housing management software?" },
+    a: {
+      es: "Un programa que reúne lo que genera cada vivienda: residentes, tareas del equipo, documentación, informes y certificados. Sustituye a las carpetas, las hojas de cálculo y los mensajes sueltos.",
+      ca: "Un programa que reunix el que genera cada habitatge: residents, tasques de l'equip, documentació, informes i certificats. Substituïx les carpetes, els fulls de càlcul i els missatges solts.",
+      en: "A program that brings together everything each home generates: residents, staff tasks, documentation, reports and certificates. It replaces folders, spreadsheets and stray messages.",
+    },
+  },
+  {
+    q: { es: "¿En qué se diferencia de un programa para residencias?", ca: "En què es diferencia d'un programa per a residències?", en: "How is it different from care home software?" },
+    a: {
+      es: "Un programa de residencias suele partir de un único centro grande. Este parte de la entidad y sus viviendas: varias casas pequeñas, cada una con sus residentes, sus tareas y su documentación.",
+      ca: "Un programa de residències sol partir d'un únic centre gran. Este partix de l'entitat i els seus habitatges: diverses cases menudes, cadascuna amb els seus residents, les seues tasques i la seua documentació.",
+      en: "Care home software usually assumes one large centre. This starts from the organisation and its homes: several small houses, each with its own residents, tasks and documents.",
+    },
+  },
+  {
+    q: { es: "¿Puedo gestionar varias entidades y empresas?", ca: "Puc gestionar diverses entitats i empreses?", en: "Can I manage several organisations and companies?" },
+    a: {
+      es: "Sí. Cada entidad tiene sus empresas y cada empresa sus viviendas. Cambias de una a otra desde la barra superior, sin cerrar sesión.",
+      ca: "Sí. Cada entitat té les seues empreses i cada empresa els seus habitatges. Canvies d'una a una altra des de la barra superior, sense tancar la sessió.",
+      en: "Yes. Each organisation has its companies, and each company its homes. You switch between them from the top bar without logging out.",
+    },
+  },
+  {
+    q: { es: "¿Qué documentación se puede guardar?", ca: "Quina documentació es pot guardar?", en: "What documents can be stored?" },
+    a: {
+      es: "La de la vivienda, los residentes y los trabajadores, la normativa vigente, las inspecciones, el protocolo de funcionamiento y la protección de datos. Las carpetas son las mismas en todas las viviendas.",
+      ca: "La de l'habitatge, els residents i els treballadors, la normativa vigent, les inspeccions, el protocol de funcionament i la protecció de dades. Les carpetes són les mateixes en tots els habitatges.",
+      en: "Documents for the home, residents and staff, current regulations, inspections, the operating protocol and data protection. The folders are the same in every home.",
+    },
+  },
+  {
+    q: { es: "¿Qué certificados genera?", ca: "Quins certificats genera?", en: "Which certificates does it generate?" },
+    a: {
+      es: "El certificado de ingreso y coste de plaza. Los datos de la entidad y de la vivienda ya están, completas los del residente y lo descargas en PDF.",
+      ca: "El certificat d'ingrés i cost de plaça. Les dades de l'entitat i de l'habitatge ja hi són, completes les del resident i el baixes en PDF.",
+      en: "The admission and place cost certificate. The organisation's and home's details are already there; you add the resident's and download the PDF.",
+    },
+  },
+  {
+    q: { es: "¿Cuánto cuesta y cómo puedo probarlo?", ca: "Quant costa i com puc provar-lo?", en: "How much does it cost and how can I try it?" },
+    a: {
+      es: "El precio depende de cuántas viviendas gestionas y de lo que necesites adaptar. Primero te enseñamos el programa en una demo y después te damos un presupuesto.",
+      ca: "El preu depén de quants habitatges gestiones i del que necessites adaptar. Primer t'ensenyem el programa en una demo i després et donem un pressupost.",
+      en: "The price depends on how many homes you run and what you need adapted. First we show you the software in a demo, then we give you a quote.",
     },
   },
 ];
@@ -340,6 +438,21 @@ export default async function ViviendasTuteladasPage() {
           </div>
         </div>
       </section>
+
+      <DetailRows
+        eyebrow={t("Para quién es", "Per a qui és", "Who it's for")}
+        title={t("Una herramienta para toda la entidad", "Una ferramenta per a tota l'entitat", "One tool for the whole organisation")}
+        items={audiences}
+      />
+
+      <RelatedSection
+        eyebrow={t("Relacionado", "Relacionat", "Related")}
+        title={t("Lo que también suele necesitar una entidad", "El que també sol necessitar una entitat", "What organisations often need as well")}
+        items={related}
+        tint
+      />
+
+      <Faq title={t("Preguntas sobre el programa", "Preguntes sobre el programa", "Questions about the software")} items={faqs} />
 
       <CtaBand
         title={t("¿Lo vemos funcionando con tus viviendas?", "El veiem funcionant amb els teus habitatges?", "Shall we see it working with your homes?")}

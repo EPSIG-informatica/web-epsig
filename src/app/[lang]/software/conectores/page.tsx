@@ -1,12 +1,13 @@
-import Link from "@/components/link";
 import type { Metadata } from "next";
 import { BOOKING_PATH } from "@/lib/booking";
 import Breadcrumbs from "@/components/breadcrumbs";
 import Reveal from "@/components/reveal";
+import Faq from "@/components/faq";
 import SectionHeading from "@/components/section-heading";
 import TiltCard from "@/components/tilt-card";
 import SplitText, { type Segment } from "@/components/split-text";
 import Icon from "@/components/icons";
+import Link from "@/components/link";
 import CtaBand from "@/components/sections/cta-band";
 import ConnectorFlow from "@/components/software/connector-flow";
 import { connectors } from "@/lib/site";
@@ -17,11 +18,11 @@ import type { Localized } from "@/lib/i18n";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return pageMetadata("/software/conectores", {
-    title: t("Conectores Forvenues, Ágora, Sage y FACe", "Connectors Forvenues, Ágora, Sage i FACe", "Forvenues, Ágora, Sage and FACe Connectors"),
+    title: t("Conectores Fourvenues, Ágora, Sage y FACe", "Connectors Fourvenues, Ágora, Sage i FACe", "Fourvenues, Ágora, Sage and FACe Connectors"),
     description: t(
-      "Conectores de software que integran Forvenues con Ágora, Ágora con Sage cada día y Sage con FACe: de la venta de una entrada a la contabilidad y la factura electrónica, sin teclear dos veces.",
-      "Connectors de programari que integren Forvenues amb Ágora, Ágora amb Sage cada dia i Sage amb FACe: de la venda d'una entrada a la comptabilitat i la factura electrònica, sense teclejar dues vegades.",
-      "Connectors linking Forvenues to Ágora, Ágora to Sage daily and Sage to FACe: from ticket sale to accounting and e-invoice, with no double entry.",
+      "Conectores que integran Fourvenues con Ágora, Ágora con Sage y Sage con FACe: de la venta a la contabilidad y la factura electrónica, sin teclear dos veces.",
+      "Connectors que integren Fourvenues amb Ágora, Ágora amb Sage i Sage amb FACe: de la venda a la comptabilitat i la factura electrònica, sense teclejar dues vegades.",
+      "Connectors linking Fourvenues to Ágora, Ágora to Sage daily and Sage to FACe: from ticket sale to accounting and e-invoice, with no double entry.",
     ),
   });
 }
@@ -65,9 +66,9 @@ const faqs: { q: Localized; a: Localized }[] = [
   {
     q: { es: "¿Tengo que cambiar los programas que ya uso?", ca: "He de canviar els programes que ja utilitze?", en: "Do I have to change the software I already use?" },
     a: {
-      es: "No. Los conectores trabajan con tu Forvenues, tu Ágora y tu Sage tal como los tienes: simplemente hacen que se hablen entre ellos.",
-      ca: "No. Els connectors treballen amb el teu Forvenues, el teu Ágora i el teu Sage tal com els tens: simplement fan que es parlen entre ells.",
-      en: "No. The connectors work with your Forvenues, Ágora and Sage exactly as they are: they simply get them talking to each other.",
+      es: "No. Los conectores trabajan con tu Fourvenues, tu Ágora y tu Sage tal como los tienes: simplemente hacen que se hablen entre ellos.",
+      ca: "No. Els connectors treballen amb el teu Fourvenues, el teu Ágora i el teu Sage tal com els tens: simplement fan que es parlen entre ells.",
+      en: "No. The connectors work with your Fourvenues, Ágora and Sage exactly as they are: they simply get them talking to each other.",
     },
   },
   {
@@ -130,9 +131,9 @@ export default async function ConectoresPage() {
               style={{ "--d": "480ms" } as React.CSSProperties}
             >
               {t(
-                "Conectamos Forvenues, Ágora, Sage y FACe para que cada venta viaje sola hasta tu contabilidad y tu factura electrónica. Sin exportar, sin copiar y sin errores.",
-                "Connectem Forvenues, Ágora, Sage i FACe perquè cada venda viatge sola fins a la teua comptabilitat i la teua factura electrònica. Sense exportar, sense copiar i sense errors.",
-                "We connect Forvenues, Ágora, Sage and FACe so every sale flows on its own into your accounting and your e-invoices. No exporting, no copying and no errors.",
+                "Conectamos Fourvenues, Ágora, Sage y FACe para que cada venta viaje sola hasta tu contabilidad y tu factura electrónica. Sin exportar, sin copiar y sin errores.",
+                "Connectem Fourvenues, Ágora, Sage i FACe perquè cada venda viatge sola fins a la teua comptabilitat i la teua factura electrònica. Sense exportar, sense copiar i sense errors.",
+                "We connect Fourvenues, Ágora, Sage and FACe so every sale flows on its own into your accounting and your e-invoices. No exporting, no copying and no errors.",
               )}
             </p>
           </div>
@@ -146,15 +147,15 @@ export default async function ConectoresPage() {
               {t(
                 <>
                   <strong className="font-semibold text-white">Del ticket vendido al asiento contable:</strong>{" "}
-                  alguien compra una entrada en Forvenues y acaba reflejada en Sage a través de Ágora.
+                  alguien compra una entrada en Fourvenues y acaba reflejada en Sage a través de Ágora.
                 </>,
                 <>
                   <strong className="font-semibold text-white">Del tiquet venut a l&apos;assentament comptable:</strong>{" "}
-                  algú compra una entrada en Forvenues i acaba reflectida en Sage a través d&apos;Ágora.
+                  algú compra una entrada en Fourvenues i acaba reflectida en Sage a través d&apos;Ágora.
                 </>,
                 <>
                   <strong className="font-semibold text-white">From ticket sold to accounting entry:</strong>{" "}
-                  someone buys a ticket on Forvenues and it ends up recorded in Sage via Ágora.
+                  someone buys a ticket on Fourvenues and it ends up recorded in Sage via Ágora.
                 </>,
               )}
             </p>
@@ -242,6 +243,12 @@ export default async function ConectoresPage() {
                         </li>
                       ))}
                     </ul>
+                    <Link
+                      href={`/software/conectores/${connector.id}`}
+                      className="mt-6 self-start text-[14.5px] font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
+                    >
+                      {t(`Ver el conector ${connector.from} – ${connector.to}`, `Veure el connector ${connector.from} – ${connector.to}`, `See the ${connector.from} – ${connector.to} connector`)}
+                    </Link>
                   </div>
                 </TiltCard>
               </Reveal>
@@ -276,9 +283,9 @@ export default async function ConectoresPage() {
             <Reveal delay={0.25}>
               <p className="mt-5 max-w-[56ch] text-[15.5px] leading-relaxed text-mist-soft sm:text-[16.5px]">
                 {t(
-                  "Encadenando los conectores, la venta de una entrada en Forvenues pasa a Ágora como venta de tu TPV y, de ahí, llega a Sage cada día. Si además facturas a la Administración, la factura sale de Sage hacia FACe. Un solo registro, de principio a fin.",
-                  "Encadenant els connectors, la venda d'una entrada en Forvenues passa a Ágora com a venda del teu TPV i, d'allí, arriba a Sage cada dia. Si a més factures a l'Administració, la factura ix de Sage cap a FACe. Un sol registre, de principi a fi.",
-                  "With the connectors chained together, a ticket sale in Forvenues passes to Ágora as a sale on your POS and, from there, reaches Sage every day. And if you invoice public authorities, the invoice goes from Sage to FACe. A single record, from start to finish.",
+                  "Encadenando los conectores, la venta de una entrada en Fourvenues pasa a Ágora como venta de tu TPV y, de ahí, llega a Sage cada día. Si además facturas a la Administración, la factura sale de Sage hacia FACe. Un solo registro, de principio a fin.",
+                  "Encadenant els connectors, la venda d'una entrada en Fourvenues passa a Ágora com a venda del teu TPV i, d'allí, arriba a Sage cada dia. Si a més factures a l'Administració, la factura ix de Sage cap a FACe. Un sol registre, de principi a fi.",
+                  "With the connectors chained together, a ticket sale in Fourvenues passes to Ágora as a sale on your POS and, from there, reaches Sage every day. And if you invoice public authorities, the invoice goes from Sage to FACe. A single record, from start to finish.",
                 )}
               </p>
             </Reveal>
@@ -307,34 +314,7 @@ export default async function ConectoresPage() {
         </div>
       </section>
 
-      <section className="section-tint py-28 sm:py-36">
-        <div className="mx-auto max-w-3xl px-5 sm:px-6">
-          <SectionHeading
-            eyebrow={t("Preguntas frecuentes", "Preguntes freqüents", "Frequently asked questions")}
-            title={t("Lo que suelen preguntarnos", "El que solen preguntar-nos", "What people usually ask us")}
-          />
-          <div className="flex flex-col gap-3">
-            {faqs.map((faq, index) => (
-              <Reveal key={faq.q.es} delay={index * 0.08}>
-                <details className="group rounded-brand border border-line bg-white shadow-[0_18px_40px_-34px_rgba(11,18,32,.35)] transition-[border-color,box-shadow] duration-300 open:border-accent/40 open:shadow-[0_24px_50px_-30px_rgba(42,107,165,.45)] hover:border-primary-light/60">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-[15.5px] font-semibold text-ink sm:p-6 sm:text-[16.5px] [&::-webkit-details-marker]:hidden">
-                    {t(faq.q)}
-                    <span
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-surface-alt text-primary transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-180 group-open:border-transparent group-open:bg-accent-strong group-open:text-white"
-                      aria-hidden
-                    >
-                      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 6l4 4 4-4" />
-                      </svg>
-                    </span>
-                  </summary>
-                  <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-ink-soft sm:px-6 sm:pb-6 sm:text-[15px]">{t(faq.a)}</p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq title={t("Lo que suelen preguntarnos", "El que solen preguntar-nos", "What people usually ask us")} items={faqs} />
 
       <CtaBand
         title={t("¿Qué programas usas hoy?", "Quins programes utilitzes hui?", "Which software do you use today?")}

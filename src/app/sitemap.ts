@@ -1,22 +1,27 @@
 import type { MetadataRoute } from "next";
-import { kitConsultingServices, kitDigitalCategories, site } from "@/lib/site";
+import { connectors, kitConsultingServices, kitDigitalCategories, site } from "@/lib/site";
+import { odooZones } from "@/lib/odoo-zones";
 import { defaultLocale, localizePath, locales } from "@/lib/i18n";
 
 const routes = [
   "",
   "/servicios",
   "/servicios/odoo",
+  ...odooZones.map((zone) => `/servicios/odoo/${zone.slug}`),
   "/servicios/consultoria-empresarial",
   "/servicios/transformacion-digital",
   "/servicios/proteccion-del-negocio",
+  "/servicios/diseno-web",
   "/economico-financiero",
   "/laboral",
   "/fiscal-contable",
   "/software",
+  "/software/gestion-campings",
   "/software/control-electrico-camping",
   "/software/viviendas-tuteladas",
   "/software/control-de-fichajes",
   "/software/conectores",
+  ...connectors.map((connector) => `/software/conectores/${connector.id}`),
   "/kit-digital",
   ...kitDigitalCategories.map((cat) => `/kit-digital/${cat.slug}`),
   "/kit-consulting",

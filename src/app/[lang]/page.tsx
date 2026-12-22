@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Hero from "@/components/sections/hero";
+import HeroInteractivo from "@/components/portada/hero-interactivo";
+import EmpresaSeccion from "@/components/portada/empresa-seccion";
 import TrustStrip from "@/components/sections/trust-strip";
 import Mission from "@/components/sections/mission";
 import Pillars from "@/components/sections/pillars";
-import OdooSpotlight from "@/components/sections/odoo-spotlight";
 import SoftwareSpotlight from "@/components/sections/software-spotlight";
 import Sectors from "@/components/sections/sectors";
 import Zone from "@/components/sections/zone";
@@ -15,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return pageMetadata("/", {
     title: t(
-      `${site.name} — Partner Odoo y consultoría para pymes en Gata de Gorgos y Valencia`,
-      `${site.name} — Partner Odoo i consultoria per a pimes a Gata de Gorgos i València`,
+      "Partner Odoo y consultoría en Valencia y Marina Alta | EPSIG",
+      "Partner Odoo i consultoria a València i Marina Alta | EPSIG",
       `Odoo Partner and Business Consultancy in Spain | ${site.name}`,
     ),
     description: t(site.description),
@@ -27,11 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   return (
     <>
-      <Hero />
+      <HeroInteractivo />
       <TrustStrip />
+      <EmpresaSeccion />
       <Mission />
       <Pillars />
-      <OdooSpotlight />
       <SoftwareSpotlight />
       <Sectors />
       <Zone />

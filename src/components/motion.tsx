@@ -11,9 +11,14 @@ const AUTO_SELECTOR = [
   ".card-light", ".glass", ".card-spotlight", ".btn", ".eyebrow", ".icon-tile", ".icon-tile-dark",
 ].map((s) => `#contenido section ${s}, #contenido article ${s}`).join(", ");
 
+// En pantallas táctiles, solo lo que da ritmo a la página: animar cada párrafo frena el desplazamiento.
+const AUTO_SELECTOR_TOUCH = ["h2", "h3", "img", "video", "figure", "iframe", ".card-light", ".glass", ".card-spotlight"]
+  .map((s) => `#contenido section ${s}, #contenido article ${s}`)
+  .join(", ");
+
 // Zonas que no se tocan: la cabecera de cada página (ya tiene su entrada), decoraciones,
 // marquesinas, demos de producto y el banner de cookies.
-const AUTO_SKIP = "#contenido > :first-child, [aria-hidden='true'], .marquee, svg, [role='img'], .pointer-events-none";
+const AUTO_SKIP = "#contenido > :first-child, [data-live], [aria-hidden='true'], .marquee, svg, [role='img'], .pointer-events-none";
 
 /**
  * Motor de animaciones de toda la web (un único componente en el layout):
@@ -54,6 +59,7 @@ export default function Motion() {
     // ---- Entradas automáticas: todo el contenido de las páginas que no tiene ya su propia
     // animación aparece al hacer scroll, escalonado entre hermanos. Solo lo que aún está por
     // debajo de la pantalla (lo visible al cargar no parpadea).
+    const autoSelector = window.matchMedia("(max-width: 1023px), (hover: none)").matches ? AUTO_SELECTOR_TOUCH : AUTO_SELECTOR;
     const autoSeen = new WeakSet<Element>();
     function autoTag() {
       if (reduced) return;
@@ -75,7 +81,7 @@ export default function Motion() {
         const rect = el.getBoundingClientRect();
         return rect.top >= limit && rect.height > 0;
       };
-      document.querySelectorAll<HTMLElement>(AUTO_SELECTOR).forEach((el) => {
+      document.querySelectorAll<HTMLElement>(autoSelector).forEach((el) => {
         if (autoSeen.has(el)) return;
         autoSeen.add(el);
         if (el.closest(AUTO_SKIP)) return;
@@ -98,12 +104,14 @@ export default function Motion() {
     }
 
     // ---- Animaciones continuas (pulsos, brillos, flotación...) pausadas fuera de pantalla.
+    // También las de secciones con `content-visibility`: el navegador las deja en marcha si están
+    // cerca, y una sola que no vaya por la tarjeta gráfica hace trabajar a toda la página.
     const pauseSeen = new WeakSet<Element>();
     const pauseIo = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) entry.target.classList.toggle("anim-paused", !entry.isIntersecting);
       },
-      { rootMargin: "200px 0px" },
+      { rootMargin: "40px 0px" },
     );
 
     const progressEls = new Set<HTMLElement>();
@@ -115,7 +123,7 @@ export default function Motion() {
         else io.observe(el);
       });
       autoTag();
-      document.querySelectorAll("#contenido > *, footer").forEach((el) => {
+      document.querySelectorAll("#contenido > *, #contenido > div > section, footer").forEach((el) => {
         if (pauseSeen.has(el)) return;
         pauseSeen.add(el);
         pauseIo.observe(el);
@@ -125,8 +133,9 @@ export default function Motion() {
     scan();
 
     let scanQueued = false;
-    const mo = new MutationObserver(() => {
-      if (scanQueued) return;
+    const mo = new MutationObserver((records) => {
+      // Las demos interactivas cambian sin parar y llevan sus propias animaciones.
+      if (scanQueued || records.every(({ target }) => (target as Element).closest("[data-live]"))) return;
       scanQueued = true;
       requestAnimationFrame(() => {
         scanQueued = false;

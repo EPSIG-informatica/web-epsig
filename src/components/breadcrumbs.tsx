@@ -2,11 +2,13 @@ import Link from "@/components/link";
 import { JsonLd } from "@/components/structured-data";
 import {
   asesoriaAreas,
+  connectors,
   kitConsultingServices,
   kitDigitalCategories,
   pillars,
   software,
 } from "@/lib/site";
+import { odooZones } from "@/lib/odoo-zones";
 import { absoluteUrl, getT } from "@/lib/i18n-server";
 import type { Localized } from "@/lib/i18n";
 
@@ -16,6 +18,8 @@ import type { Localized } from "@/lib/i18n";
 const pages: Record<string, { label: Localized; parent?: string }> = {
   "/servicios": { label: { es: "Servicios", ca: "Serveis", en: "Services" } },
   "/servicios/odoo": { label: { es: "Odoo ERP", ca: "Odoo ERP", en: "Odoo ERP" } },
+  ...Object.fromEntries(odooZones.map((zone) => [`/servicios/odoo/${zone.slug}`, { label: zone.name }])),
+  "/servicios/diseno-web": { label: { es: "Diseño web", ca: "Disseny web", en: "Web design" } },
   ...Object.fromEntries(pillars.map((pillar) => [`/servicios/${pillar.slug}`, { label: pillar.title }])),
   ...Object.fromEntries(
     asesoriaAreas
@@ -24,6 +28,7 @@ const pages: Record<string, { label: Localized; parent?: string }> = {
   ),
   "/software": { label: { es: "Software", ca: "Software", en: "Software" } },
   ...Object.fromEntries(Object.values(software).map((item) => [item.href, { label: item.title }])),
+  ...Object.fromEntries(connectors.map((item) => [`/software/conectores/${item.id}`, { label: item.title }])),
   "/kit-digital": { label: { es: "Kit Digital", ca: "Kit Digital", en: "Kit Digital" } },
   ...Object.fromEntries(kitDigitalCategories.map((cat) => [`/kit-digital/${cat.slug}`, { label: cat.title }])),
   "/kit-consulting": { label: { es: "Kit Consulting", ca: "Kit Consulting", en: "Kit Consulting" } },

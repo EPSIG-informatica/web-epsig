@@ -122,6 +122,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/animaciones/:path*", headers: embeddableHeaders },
+      // Vídeos y capturas: un mes en el navegador. Si se cambia un archivo, hay que cambiarle el nombre.
+      {
+        source: "/:folder(webs|software)/:file(.+\\.(?:mp4|webp))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
     ];
   },
   redirects() {

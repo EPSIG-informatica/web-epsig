@@ -107,7 +107,6 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -334,12 +333,6 @@ h3,
     radial-gradient(1.5px 1.5px at 22% 88%, rgba(255, 255, 255, 0.35), transparent 60%),
     radial-gradient(1px 1px at 66% 84%, rgba(181, 220, 251, 0.45), transparent 60%),
     radial-gradient(1px 1px at 4% 48%, rgba(255, 255, 255, 0.35), transparent 60%);
-  animation: twinkle 6s ease-in-out infinite alternate;
-}
-@keyframes twinkle {
-  to {
-    opacity: 0.45;
-  }
 }
 
 /* Trazas de circuito con pulsos de luz que viajan (pathLength="100"). */
@@ -375,21 +368,6 @@ h3,
   animation: dash 3.2s linear infinite;
 }
 
-@keyframes drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2%, -4%, 0) scale(1.08);
-  }
-}
-.blob-drift {
-  animation: drift 16s ease-in-out infinite;
-}
-.blob-drift-slow {
-  animation: drift 22s ease-in-out infinite reverse;
-}
 
 @keyframes float {
   0%,
@@ -441,7 +419,8 @@ h3,
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shine 6s linear infinite;
+  /* Dos pasadas y se queda quieto: sin fin obligaba a repintar el titular todo el rato. */
+  animation: shine 6s linear 2;
 }
 @keyframes shine {
   from {
@@ -726,20 +705,29 @@ h3,
 
 /* Software: parcelas que se encienden y tareas completadas. */
 .pitch-on {
+  position: relative;
   background: white;
+}
+/* La luz es una capa que aparece y desaparece: solo cambia su opacidad. */
+.pitch-on::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--color-accent);
+  box-shadow: 0 0 16px -2px var(--color-accent);
+  opacity: 0;
   animation: pitch 3.6s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * 0.23s);
 }
 @keyframes pitch {
   0%,
   100% {
-    background: white;
-    box-shadow: none;
+    opacity: 0;
   }
   40%,
   70% {
-    background: var(--color-accent);
-    box-shadow: 0 0 16px -2px var(--color-accent);
+    opacity: 1;
   }
 }
 .js .check {
@@ -802,7 +790,12 @@ h3,
 
 /* Navegación flotante: barra completa arriba, píldora centrada al hacer scroll. */
 .site-nav {
+  /* La franja ocupa todo el ancho, pero solo la barra recibe clics: si no, tapa lo que hay a los lados. */
+  pointer-events: none;
   transition: padding 0.5s var(--ease-out);
+}
+.site-nav > * {
+  pointer-events: auto;
 }
 .site-nav .nav-shell {
   transition:
@@ -1012,9 +1005,42 @@ footer {
     animation: none;
     background-position: 30% 0;
   }
+  /* Los titulares entran de una pieza, no palabra a palabra. */
+  .js .split .w {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js .split {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 0.7s var(--ease-out),
+      transform 0.8s var(--ease-out);
+  }
+  .js .split.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* El desenfoque de lo que pasa por debajo es de lo más caro en un móvil: fondo casi opaco. */
+  .site-nav[data-scrolled="true"] .nav-shell {
+    background: rgba(7, 16, 31, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .btn-ghost {
+    backdrop-filter: none;
+  }
   .trace-pulse,
   svg [style*="drop-shadow"] {
     filter: none !important;
+  }
+  /* Los pulsos obligan a redibujar el trazado en cada fotograma: quedan como línea encendida. */
+  .trace-pulse {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 0.4;
   }
   .float {
     animation: none;

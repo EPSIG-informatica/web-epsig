@@ -1,0 +1,422 @@
+/* Ficha abierta de «Pedido vivo» */
+.detail {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 26px;
+  background: #12305a;
+  color: var(--color-mist);
+  animation: open 380ms var(--ease-out);
+}
+/* Crece desde la tarjeta que se ha pulsado. */
+.detail[data-view="sales"] {
+  transform-origin: 22% 18%;
+}
+.detail[data-view="stock"] {
+  transform-origin: 78% 18%;
+}
+.detail[data-view="income"] {
+  transform-origin: 22% 82%;
+}
+.detail[data-view="invoice"] {
+  transform-origin: 78% 82%;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.views {
+  display: flex;
+  min-width: 0;
+  gap: 2px;
+}
+.view,
+.close {
+  display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-mist);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.view[aria-pressed="true"] {
+  background: #07182f;
+  color: #fff;
+}
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--color-mist-accent);
+}
+.close {
+  background: rgba(181, 220, 251, 0.16);
+  color: #fff;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 6px 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3a6aa3 transparent;
+  animation: body 320ms var(--ease-out);
+}
+@keyframes body {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.empty,
+.lead {
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-mist);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.orders li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 88px 58px;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  font-size: 15px;
+  color: #fff;
+  animation: body 380ms var(--ease-out);
+}
+.orders li + li {
+  border-top: 1px solid rgba(181, 220, 251, 0.16);
+}
+.orders .num {
+  text-align: right;
+}
+.who {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+}
+.who span {
+  overflow: hidden;
+  color: var(--color-mist-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.track i {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(181, 220, 251, 0.18);
+}
+.track i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
+}
+.track i[data-on]::before {
+  transform: none;
+}
+.stage {
+  font-size: 13.5px;
+  color: var(--color-mist-soft);
+}
+.stage[data-paid] {
+  color: var(--color-ice);
+}
+
+.stock {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+.stock li {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+.stockName {
+  display: grid;
+  font-size: 13.5px;
+  color: var(--color-mist-soft);
+}
+.stockName b {
+  font-size: 16px;
+  color: #fff;
+}
+.stock li[data-low] .stockName span {
+  color: var(--color-ice);
+}
+.crates {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.crates i {
+  position: relative;
+  height: 46px;
+  border-radius: 6px;
+  background: rgba(181, 220, 251, 0.12);
+}
+.crates i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent 42%, #2a6ba5 42% 58%, transparent 58%), var(--color-accent);
+  opacity: 0;
+  transform: translateY(-18px);
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+.crates i[data-full]::before {
+  opacity: 1;
+  transform: none;
+}
+/* Marca del mínimo, a la derecha de la última caja que lo cumple. */
+.crates i[data-min]::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -4.5px;
+  bottom: -5px;
+  width: 3px;
+  border-radius: 2px;
+  background: #fff;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #07182f;
+  color: #fff;
+}
+.stepper button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.stepper svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.stepper output {
+  width: 18px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.paper {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  border-radius: 6px;
+  background: #f7f9fc;
+  color: #26344b;
+  font-size: 15px;
+  animation: body 420ms var(--ease-out);
+}
+.paperHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #cfd8e5;
+  font-size: 17px;
+}
+.paper dl {
+  margin: 12px 0 18px;
+}
+.paper dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 2;
+  font-variant-numeric: tabular-nums;
+}
+.paper .sum {
+  margin-top: 6px;
+  border-top: 1px solid #cfd8e5;
+  font-size: 18px;
+  font-weight: 700;
+}
+.paper p {
+  max-width: 24ch;
+  font-size: 14px;
+  color: #4b5b74;
+}
+.paid {
+  position: absolute;
+  right: 26px;
+  bottom: 24px;
+  padding: 2px 14px;
+  border: 3px solid var(--color-primary);
+  border-radius: 6px;
+  color: var(--color-primary);
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0;
+  transform: rotate(-9deg) scale(1.8);
+  transition:
+    opacity 140ms ease,
+    transform 280ms var(--ease-out);
+}
+.paid[data-on] {
+  opacity: 1;
+  transform: rotate(-9deg);
+}
+
+.total {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.split {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+.split li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: #fff;
+}
+.split .num {
+  text-align: right;
+}
+.meter {
+  height: 26px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(181, 220, 251, 0.12);
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  transition: transform 700ms var(--ease-out);
+}
+
+/* Deja sitio al canto del botón. */
+.order {
+  flex: none;
+  padding-bottom: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .view:not([aria-pressed="true"]):hover {
+    background: rgba(7, 24, 47, 0.45);
+  }
+  .close:hover {
+    background: rgba(181, 220, 251, 0.28);
+  }
+}
+
+@media (max-width: 639px), (min-width: 64rem) and (max-width: 78rem) {
+  .view:not([aria-pressed="true"]) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 639px) {
+  .detail {
+    padding: 12px;
+  }
+  .orders li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 9px 0;
+  }
+  .orders .num {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .stage {
+    text-align: right;
+  }
+  .stock li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .crates {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .crates i {
+    height: 32px;
+  }
+  .paper {
+    padding: 18px 18px 22px;
+  }
+  .paid {
+    right: 14px;
+    bottom: 18px;
+    font-size: 17px;
+  }
+  .split li {
+    grid-template-columns: 78px minmax(0, 1fr) 56px;
+    gap: 10px;
+    font-size: 14px;
+  }
+}

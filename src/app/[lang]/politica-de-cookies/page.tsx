@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/page-hero";
 import Link from "@/components/link";
 import CookieSettingsButton from "@/components/cookie-settings-button";
+import { EmailLink } from "@/components/email";
 import { site } from "@/lib/site";
 import { gtmId } from "@/lib/google-tag";
 import type { Localized, Translate } from "@/lib/i18n";
@@ -281,9 +282,7 @@ export default async function PoliticaDeCookiesPage() {
                 "Si tens dubtes sobre esta política de cookies, pots contactar-nos a ",
                 "If you have any questions about this cookie policy, you can contact us at ",
               )}
-              <a href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
+              <EmailLink />
               .
             </p>
           </article>

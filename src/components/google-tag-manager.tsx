@@ -10,7 +10,7 @@ let started = false;
 
 // Prepara `dataLayer` y `gtag` (con todo denegado por defecto) y marca el arranque del contenedor
 // antes de que Tag Manager cargue ninguna etiqueta. `window.gtag` hace que `trackEvent` siga
-// enviando los eventos de contacto (generate_lead, phone_click, email_click) al contenedor.
+// enviando los eventos de contacto (generate_lead, phone_click, email_click, booking_click) al contenedor.
 function initDataLayer() {
   const gtag = ensureGtag();
   if (!started) {

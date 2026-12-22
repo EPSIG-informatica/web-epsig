@@ -38,18 +38,23 @@ export async function pageMetadata(
     title,
     description,
     absoluteTitle = false,
+    image,
     ...rest
   }: Omit<Metadata, "title" | "description"> & {
     title: string;
     description?: string;
     /** El título se usa tal cual, sin añadir " — EPSIG Consultores" (p. ej. en la portada). */
     absoluteTitle?: boolean;
+    /** Imagen propia al compartir (JPG de 1200×630 en public/compartir/). Sin ella, la general. */
+    image?: { url: string; alt: string };
   },
 ): Promise<Metadata> {
   const current = await getLang();
   const url = absoluteUrl(path, current);
+  // Google corta los títulos hacia los 60 caracteres: si con la marca no cabe, va sin ella.
+  const withoutBrand = absoluteTitle || `${title} — EPSIG`.length > 60;
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: withoutBrand ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,
@@ -71,11 +76,11 @@ export async function pageMetadata(
       // caché la vista previa por dirección.
       images: [
         {
-          url: "/compartir/epsig-consultores.jpg",
+          url: image?.url ?? "/compartir/epsig-consultores.jpg",
           width: 1200,
           height: 630,
           type: "image/jpeg",
-          alt: `${site.name} — Odoo, consultoría, digitalización y ciberseguridad`,
+          alt: image?.alt ?? `${site.name} — Odoo, consultoría, digitalización y ciberseguridad`,
         },
       ],
     },
