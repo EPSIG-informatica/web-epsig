@@ -6,7 +6,7 @@ import { getT, pageMetadata } from "@/lib/i18n-server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return pageMetadata("/servicios/consultoria-empresarial", {
-    title: t("Consultoría empresarial para pymes en Valencia y la Marina Alta", "Consultoria empresarial per a pimes a València i la Marina Alta", "Business Consulting for SMEs in Valencia"),
+    title: t("Consultoría para pymes en Valencia y la Marina Alta", "Consultoria per a pimes a València i la Marina Alta", "Business Consulting for SMEs in Valencia"),
     description: t(
       "Asesoría económico-financiera, laboral y fiscal-contable, empresa familiar y protección de datos para pymes y particulares.",
       "Assessoria economicofinancera, laboral i fiscal-comptable, empresa familiar i protecció de dades per a pimes i particulars.",

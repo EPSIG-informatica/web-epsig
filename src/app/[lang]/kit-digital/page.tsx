@@ -31,8 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/kit-digital", {
     title: t("Kit Digital: Agente Digitalizador en Valencia y Alicante", "Kit Digital: Agent Digitalitzador a València i Alacant", "Kit Digital Agent in Valencia and Alicante"),
     description: t(
-      "Soluciones del programa Kit Digital para pymes y autónomos: web, tienda online, CRM, factura electrónica, ciberseguridad y más, con EPSIG como Agente Digitalizador Adherido.",
-      "Solucions del programa Kit Digital per a pimes i autònoms: web, botiga en línia, CRM, factura electrònica, ciberseguretat i més, amb EPSIG com a Agent Digitalitzador Adherit.",
+      "Kit Digital para pymes y autónomos: web, tienda online, CRM, factura electrónica y ciberseguridad, con EPSIG como Agente Digitalizador Adherido.",
+      "Kit Digital per a pimes i autònoms: web, botiga en línia, CRM, factura electrònica i ciberseguretat, amb EPSIG com a Agent Digitalitzador Adherit.",
       "Kit Digital solutions for SMEs and the self-employed: website, online shop, CRM, e-invoicing and cybersecurity, from an accredited agent.",
     ),
   });

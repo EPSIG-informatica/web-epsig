@@ -667,7 +667,7 @@ export const contactInterestGroups = [
     id: "conectores",
     label: { es: "Conectores", ca: "Connectors", en: "Connectors" },
     items: [
-      { id: "conector-forvenues-agora", label: { es: "Conector Forvenues → Ágora", ca: "Connector Forvenues → Ágora", en: "Forvenues → Ágora connector" } },
+      { id: "conector-fourvenues-agora", label: { es: "Conector Fourvenues → Ágora", ca: "Connector Fourvenues → Ágora", en: "Fourvenues → Ágora connector" } },
       { id: "conector-agora-sage", label: { es: "Conector Ágora → Sage", ca: "Connector Ágora → Sage", en: "Ágora → Sage connector" } },
       { id: "conector-sage-face", label: { es: "Conector Sage → FACe", ca: "Connector Sage → FACe", en: "Sage → FACe connector" } },
     ],
@@ -731,28 +731,28 @@ export const software = {
     href: "/software/conectores",
     title: { es: "Conectores de software", ca: "Connectors de programari", en: "Software connectors" },
     summary: {
-      es: "Forvenues, Ágora, Sage y FACe trabajando juntos, sin teclear dos veces.",
-      ca: "Forvenues, Ágora, Sage i FACe treballant junts, sense teclejar dues vegades.",
-      en: "Forvenues, Ágora, Sage and FACe working together, with no double data entry.",
+      es: "Fourvenues, Ágora, Sage y FACe trabajando juntos, sin teclear dos veces.",
+      ca: "Fourvenues, Ágora, Sage i FACe treballant junts, sense teclejar dues vegades.",
+      en: "Fourvenues, Ágora, Sage and FACe working together, with no double data entry.",
     },
   },
 } as const;
 
 export const connectors = [
   {
-    id: "forvenues-agora",
-    from: "Forvenues",
+    id: "fourvenues-agora",
+    from: "Fourvenues",
     to: "Ágora",
-    title: { es: "Conector Forvenues → Ágora", ca: "Connector Forvenues → Ágora", en: "Forvenues → Ágora connector" },
+    title: { es: "Conector Fourvenues → Ágora", ca: "Connector Fourvenues → Ágora", en: "Fourvenues → Ágora connector" },
     tagline: {
       es: "Cada entrada vendida, registrada en tu TPV.",
       ca: "Cada entrada venuda, registrada en el teu TPV.",
       en: "Every ticket sold, recorded in your POS.",
     },
     body: {
-      es: "Las entradas que vendes en Forvenues se registran automáticamente como ventas en Ágora. Taquilla online y TPV cuentan la misma historia, sin tickets duplicados ni cuadres a mano.",
-      ca: "Les entrades que vens en Forvenues es registren automàticament com a vendes en Ágora. Taquilla en línia i TPV conten la mateixa història, sense tiquets duplicats ni quadraments a mà.",
-      en: "The tickets you sell on Forvenues are automatically recorded as sales in Ágora. Your online box office and your POS tell the same story, with no duplicate receipts or manual reconciliation.",
+      es: "Las entradas que vendes en Fourvenues se registran automáticamente como ventas en Ágora. Taquilla online y TPV cuentan la misma historia, sin tickets duplicados ni cuadres a mano.",
+      ca: "Les entrades que vens en Fourvenues es registren automàticament com a vendes en Ágora. Taquilla en línia i TPV conten la mateixa història, sense tiquets duplicats ni quadraments a mà.",
+      en: "The tickets you sell on Fourvenues are automatically recorded as sales in Ágora. Your online box office and your POS tell the same story, with no duplicate receipts or manual reconciliation.",
     },
     points: [
       { es: "Ventas de entradas integradas en tu TPV", ca: "Vendes d'entrades integrades en el teu TPV", en: "Ticket sales integrated into your POS" },
@@ -875,7 +875,7 @@ export const primaryNav: NavLink[] = [
       {
         label: software.conectores.title,
         href: software.conectores.href,
-        description: { es: "Forvenues · Ágora · Sage · FACe", ca: "Forvenues · Ágora · Sage · FACe", en: "Forvenues · Ágora · Sage · FACe" },
+        description: { es: "Fourvenues · Ágora · Sage · FACe", ca: "Fourvenues · Ágora · Sage · FACe", en: "Fourvenues · Ágora · Sage · FACe" },
       },
     ],
   },
@@ -927,6 +927,9 @@ type FooterLink = { label: Localized; href: string };
 export const footerNav: Record<"servicios" | "software" | "asesoria" | "financiacion" | "empresa", FooterLink[]> = {
   servicios: [
     { label: { es: "Implantación de Odoo ERP", ca: "Implantació d'Odoo ERP", en: "Odoo ERP implementation" }, href: "/servicios/odoo" },
+    { label: { es: "Odoo en Valencia", ca: "Odoo a València", en: "Odoo in Valencia" }, href: "/servicios/odoo/valencia" },
+    { label: { es: "Odoo en Alicante", ca: "Odoo a Alacant", en: "Odoo in Alicante" }, href: "/servicios/odoo/alicante" },
+    { label: { es: "Odoo en la Marina Alta", ca: "Odoo a la Marina Alta", en: "Odoo in the Marina Alta" }, href: "/servicios/odoo/marina-alta" },
     { label: pillars[0].title, href: "/servicios/consultoria-empresarial" },
     { label: pillars[1].title, href: "/servicios/transformacion-digital" },
     {
@@ -939,7 +942,7 @@ export const footerNav: Record<"servicios" | "software" | "asesoria" | "financia
     { label: software.viviendas.title, href: software.viviendas.href },
     { label: software.eptime.title, href: software.eptime.href },
     {
-      label: { es: "Conectores Forvenues · Ágora · Sage · FACe", ca: "Connectors Forvenues · Ágora · Sage · FACe", en: "Forvenues · Ágora · Sage · FACe connectors" },
+      label: { es: "Conectores Fourvenues · Ágora · Sage · FACe", ca: "Connectors Fourvenues · Ágora · Sage · FACe", en: "Fourvenues · Ágora · Sage · FACe connectors" },
       href: software.conectores.href,
     },
   ],

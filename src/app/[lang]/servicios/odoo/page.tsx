@@ -3,11 +3,12 @@ import PageHero from "@/components/page-hero";
 import Reveal from "@/components/reveal";
 import IndexMark from "@/components/index-mark";
 import Faq from "@/components/faq";
-import Link from "@/components/link";
 import SectionHeading from "@/components/section-heading";
 import TiltCard from "@/components/tilt-card";
 import Icon, { moduleIcons } from "@/components/icons";
 import CtaBand from "@/components/sections/cta-band";
+import { LinkRows } from "@/components/detail-sections";
+import { odooZones } from "@/lib/odoo-zones";
 import { odooModules } from "@/lib/site";
 import type { Localized } from "@/lib/i18n";
 import { getT, pageMetadata } from "@/lib/i18n-server";
@@ -15,7 +16,7 @@ import { getT, pageMetadata } from "@/lib/i18n-server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return pageMetadata("/servicios/odoo", {
-    title: t("Partner Odoo en Valencia y Alicante: implantación ERP", "Partner Odoo a València i Alacant: implantació ERP", "Odoo Partner in Valencia and Alicante"),
+    title: t("Implantación de Odoo ERP para pymes: partner oficial", "Implantació d'Odoo ERP per a pimes: partner oficial", "Odoo ERP Implementation for SMEs in Spain"),
     description: t(
       "Centraliza ventas, compras, stock y contabilidad en Odoo. Diagnóstico gratuito, migración, formación y soporte para pymes en Valencia y la Marina Alta.",
       "Centralitza vendes, compres, estoc i comptabilitat en Odoo. Diagnòstic gratuït, migració, formació i suport per a pimes a València i la Marina Alta.",
@@ -357,18 +358,23 @@ export default async function OdooPage() {
             )}
             align="left"
           />
-          <ul className="self-start border-t border-line">
-            {related.map((item) => (
-              <li key={item.href} className="border-b border-line">
-                <Link href={item.href} className="group block py-5">
-                  <span className="text-[17px] font-semibold text-ink underline decoration-line underline-offset-4 transition-colors group-hover:text-primary group-hover:decoration-primary">
-                    {t(item.label)}
-                  </span>
-                  <span className="mt-1.5 block max-w-[56ch] text-[15px] leading-relaxed text-ink-soft">{t(item.body)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <LinkRows items={related} />
+        </div>
+      </section>
+
+      <section className="section-tint py-20 sm:py-28">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-16 px-6 lg:grid-cols-[1fr_1.2fr]">
+          <SectionHeading
+            eyebrow={t("Dónde trabajamos", "On treballem", "Where we work")}
+            title={t("Odoo cerca de tu empresa", "Odoo prop de la teua empresa", "Odoo support near your business")}
+            body={t(
+              "Hacemos muchas tareas en remoto, pero una implantación empieza mejor sentados en la misma mesa.",
+              "Fem moltes tasques en remot, però una implantació comença millor asseguts a la mateixa taula.",
+              "Much of the work is done remotely, but an implementation starts better around the same table.",
+            )}
+            align="left"
+          />
+          <LinkRows items={odooZones.map((zone) => ({ href: `/servicios/odoo/${zone.slug}`, label: zone.linkLabel, body: zone.linkBody }))} />
         </div>
       </section>
 

@@ -48,8 +48,10 @@ export async function pageMetadata(
 ): Promise<Metadata> {
   const current = await getLang();
   const url = absoluteUrl(path, current);
+  // Google corta los títulos hacia los 60 caracteres: si con la marca no cabe, va sin ella.
+  const withoutBrand = absoluteTitle || `${title} — EPSIG`.length > 60;
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: withoutBrand ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,

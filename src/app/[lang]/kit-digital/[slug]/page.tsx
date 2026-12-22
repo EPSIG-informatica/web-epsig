@@ -19,9 +19,9 @@ export async function generateMetadata({
   return pageMetadata(`/kit-digital/${slug}`, {
     title: `Kit Digital: ${t(category.title)}`,
     description: t(
-      `${category.summary.es} ${category.priceFrom.es}. Solución del catálogo Kit Digital implantada por ${site.name}.`,
-      `${category.summary.ca} ${category.priceFrom.ca}. Solució del catàleg Kit Digital implantada per ${site.name}.`,
-      `${category.summary.en} ${category.priceFrom.en}. A Kit Digital catalogue solution implemented by ${site.name}.`,
+      `${category.summary.es} ${category.priceFrom.es}. Solución Kit Digital de ${site.name}.`,
+      `${category.summary.ca} ${category.priceFrom.ca}. Solució Kit Digital d'${site.name}.`,
+      `${category.summary.en} ${category.priceFrom.en}. Kit Digital solution by ${site.name}.`,
     ),
   });
 }

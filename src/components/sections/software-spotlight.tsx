@@ -146,7 +146,7 @@ function TimeArt() {
 
 // Datos que viajan entre programas.
 function ConnectorArt() {
-  const apps = ["Forvenues", "Ágora", "Sage", "FACe"];
+  const apps = ["Fourvenues", "Ágora", "Sage", "FACe"];
   return (
     <div className="absolute inset-0 grid place-items-center">
       <svg viewBox="0 0 300 200" className="absolute inset-0 h-full w-full" fill="none">

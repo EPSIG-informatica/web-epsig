@@ -12,7 +12,7 @@ import { getT, pageMetadata } from "@/lib/i18n-server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return pageMetadata("/servicios/proteccion-del-negocio", {
-    title: t("Ciberseguridad gestionada para empresas en Valencia y Alicante", "Ciberseguretat gestionada per a empreses a València i Alacant", "Managed Cybersecurity in Valencia and Alicante"),
+    title: t("Ciberseguridad para empresas en Valencia y Alicante", "Ciberseguretat per a empreses a València i Alacant", "Managed Cybersecurity in Valencia and Alicante"),
     description: t(
       "Ciberseguridad gestionada para servidores Windows, Ubuntu y Plesk y equipos de trabajo, con presupuesto personalizado. Partner oficial de ESET.",
       "Ciberseguretat gestionada per a servidors Windows, Ubuntu i Plesk i equips de treball, amb pressupost personalitzat. Partner oficial d'ESET.",
