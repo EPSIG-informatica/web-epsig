@@ -24,6 +24,13 @@ export default async function EmpresaSeccion() {
               "Step into each area and see what Odoo does there. Or follow an order from sale to payment.",
             )}
           />
+          {/* Fuera del mapa para que no pise nunca los edificios ni sus etiquetas. */}
+          <p className="mt-6 flex items-center gap-2 text-[15px] font-semibold text-balance text-white max-lg:justify-center sm:text-[16px]">
+            <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M9 11.5V5a1.75 1.75 0 0 1 3.5 0v5.5m0-.5a1.6 1.6 0 0 1 3.2 0v1m0-.3a1.6 1.6 0 0 1 3.2 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 15.1a1.7 1.7 0 0 1 2.5-2.3L9 15" />
+            </svg>
+            {t("Mapa interactivo: pulsa un edificio o gíralo", "Mapa interactiu: polsa un edifici o gira'l", "Interactive map: tap a building or spin it")}
+          </p>
           <Link href="/servicios/odoo" data-magnetic className="btn btn-ghost mt-8">
             {t("Cómo implantamos Odoo", "Com implantem Odoo", "How we implement Odoo")}
           </Link>
