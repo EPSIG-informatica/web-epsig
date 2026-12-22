@@ -5,6 +5,7 @@ import Icon from "@/components/icons";
 import { useT } from "@/components/lang-provider";
 import type { Localized } from "@/lib/i18n";
 import type { Mando } from "./empresa-lienzo";
+import BotonDemo from "./boton-demo";
 import s from "./empresa-3d.module.css";
 
 type Place = { icon: string; place: Localized; app: Localized; body: Localized; steps: Localized[] };
@@ -153,10 +154,18 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
   // Frases de la escena que ya han ocurrido.
   const [beats, setBeats] = useState(0);
   const [failed, setFailed] = useState(false);
+  // Las ondas dejan de señalar el botón cuando ya se ha seguido un pedido.
+  const [followed, setFollowed] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const barsRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<Mando | null>(null);
+
+  /** El botón pulsado desaparece: el foco pasa al principal de la ficha. */
+  function focusMain() {
+    requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>("[data-main]")?.focus({ preventScroll: true }));
+  }
 
   function pick(index: number | null) {
     setTouched(true);
@@ -271,18 +280,8 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
           </button>
         ))}
       </div>
-      <div className={s.controls}>
-        {near ? (
-          <button type="button" className={s.main} onClick={() => pick(null)}>
-            {t("Ver toda la empresa", "Veure tota l'empresa", "See the whole company")}
-          </button>
-        ) : (
-          <button type="button" className={s.main} onClick={() => goTo(0)}>
-            {t("Seguir un pedido", "Seguir una comanda", "Follow an order")}
-          </button>
-        )}
-      </div>
-      <div className={s.panel} aria-live={touched ? "polite" : "off"}>
+      {/* Todo lo que se pulsa va en la ficha: lejos del menú y siempre en el mismo sitio. */}
+      <div ref={panelRef} className={s.panel} aria-live={touched ? "polite" : "off"}>
         {stop !== null && (
           <div ref={barsRef} className={s.stops} aria-hidden>
             {story.map((item, i) => (
@@ -294,7 +293,7 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
           {stop === null ? (
             <>
               <h2>{t(current.app)}</h2>
-              <p>{t(current.body)}</p>
+              <p className={near ? undefined : s.body}>{t(current.body)}</p>
               {near && (
                 <ol className={s.steps}>
                   {current.steps.map((item, i) => (
@@ -338,20 +337,46 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
             </>
           )}
         </div>
-        {stop !== null ? (
-          <button type="button" className={s.next} onClick={() => goTo(stop >= story.length ? 0 : stop + 1)}>
-            {stop >= story.length ? t("Verlo otra vez", "Tornar a veure-ho", "Watch again") : t("Siguiente", "Següent", "Next")}
-          </button>
+        {near || stop !== null ? (
+          <div className={s.controls}>
+            {stop !== null ? (
+              <button type="button" data-main className={s.next} onClick={() => goTo(stop >= story.length ? 0 : stop + 1)}>
+                {stop >= story.length ? t("Verlo otra vez", "Tornar a veure-ho", "Watch again") : t("Siguiente", "Següent", "Next")}
+              </button>
+            ) : (
+              <div className={s.jump}>
+                {places.map((item, i) => (
+                  <button key={item.icon} type="button" aria-label={t(item.place)} aria-pressed={i === active} onClick={() => pick(i)}>
+                    <Icon name={item.icon} className={s.icon} />
+                  </button>
+                ))}
+              </div>
+            )}
+            <button
+              type="button"
+              className={s.back}
+              onClick={() => {
+                pick(null);
+                focusMain();
+              }}
+            >
+              {t("Ver todo", "Veure-ho tot", "See it all")}
+            </button>
+          </div>
         ) : (
-          near && (
-            <div className={s.jump}>
-              {places.map((item, i) => (
-                <button key={item.icon} type="button" aria-label={t(item.place)} aria-pressed={i === active} onClick={() => pick(i)}>
-                  <Icon name={item.icon} className={s.icon} />
-                </button>
-              ))}
-            </div>
-          )
+          <div className={s.follow}>
+            <BotonDemo
+              data-main
+              hint={!followed}
+              onClick={() => {
+                setFollowed(true);
+                goTo(0);
+                focusMain();
+              }}
+            >
+              {t("Seguir un pedido", "Seguir una comanda", "Follow an order")}
+            </BotonDemo>
+          </div>
         )}
       </div>
     </div>

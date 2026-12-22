@@ -790,7 +790,12 @@ h3,
 
 /* Navegación flotante: barra completa arriba, píldora centrada al hacer scroll. */
 .site-nav {
+  /* La franja ocupa todo el ancho, pero solo la barra recibe clics: si no, tapa lo que hay a los lados. */
+  pointer-events: none;
   transition: padding 0.5s var(--ease-out);
+}
+.site-nav > * {
+  pointer-events: auto;
 }
 .site-nav .nav-shell {
   transition:

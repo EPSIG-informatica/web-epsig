@@ -1,5 +1,6 @@
 "use client";
 
+import BotonDemo from "./boton-demo";
 import CaosVentanas from "./caos-ventanas";
 import Detalle from "./pedido-detalle";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
@@ -104,6 +105,10 @@ export default function PedidoVivo() {
   const [lit, setLit] = useState<Station | null>(null);
   const [rush, setRush] = useState(false);
   const [detail, setDetail] = useState<Detail | null>(null);
+  // Qué botón señalan las ondas: primero el pedido y, cuando ya se ha probado, la hora punta.
+  // Los círculos laten hasta que se abre alguno.
+  const [opened, setOpened] = useState(false);
+  const [hint, setHint] = useState<"order" | "rush" | null>("order");
 
   const stageRef = useRef<HTMLDivElement>(null);
   const flightRef = useRef<HTMLDivElement>(null);
@@ -308,6 +313,7 @@ export default function PedidoVivo() {
     l.touched = true;
     l.rush = true;
     setRush(true);
+    setHint(null);
     const all: Promise<void>[] = [];
     for (let i = 0; i < RUSH && live.current.run === run; i++) {
       all.push(placeOrder());
@@ -396,6 +402,7 @@ export default function PedidoVivo() {
   const busy = restocking.some(Boolean);
   const order = (product?: number) => {
     live.current.touched = true;
+    setHint((now) => (now === "order" ? "rush" : now));
     void placeOrder(product);
   };
   /** Área de la órbita: un disco con su dibujo que se abre al pulsarlo. */
@@ -409,11 +416,17 @@ export default function PedidoVivo() {
       style={{ "--i": index } as React.CSSProperties}
       onClick={() => {
         live.current.touched = true;
+        setOpened(true);
         setDetail(name);
       }}
     >
       <span className={s.plate} aria-hidden>
         {drawing}
+      </span>
+      <span className={s.more} data-beat={(phase === "system" && !opened) || undefined} aria-hidden>
+        <svg viewBox="0 0 16 16">
+          <path d="M8 3v10M3 8h10" />
+        </svg>
       </span>
       <span className={s.label}>
         <b>{label}</b>
@@ -453,10 +466,6 @@ export default function PedidoVivo() {
           >
             {t("Ordenar mi empresa", "Ordenar la meua empresa", "Sort out my business")}
           </button>
-          {/* Mano que pulsa el botón de vez en cuando: enseña qué hay que hacer. */}
-          <svg viewBox="0 0 32 32" className={s.hand} aria-hidden>
-            <path d="M11 17.5V6.2a2.2 2.2 0 0 1 4.4 0v7.3l8 1.7a3.2 3.2 0 0 1 2.5 3.7l-1 5.6a5 5 0 0 1-4.9 4.1h-4.6a5 5 0 0 1-3.9-1.9l-5.2-6.6a2.1 2.1 0 0 1 3-2.9z" />
-          </svg>
           </span>
         </div>
       )}
@@ -559,6 +568,15 @@ export default function PedidoVivo() {
         </div>
 
         <div className={s.hub}>
+          <div className={s.actions}>
+            <BotonDemo hint={phase === "system" && hint === "order"} onClick={() => order()}>
+              {t("Haz un pedido", "Fes una comanda", "Place an order")}
+            </BotonDemo>
+            <BotonDemo tone="light" hint={phase === "system" && hint === "rush"} aria-disabled={rush} data-on={rush || undefined} onClick={() => void startRush()}>
+              <Icon name="bolt" className={s.bolt} />
+              {t("Hora punta", "Hora punta", "Rush hour")}
+            </BotonDemo>
+          </div>
           <div className={s.shops} role="group" aria-label={t("Tipo de negocio", "Tipus de negoci", "Type of business")}>
             {shops.map((item, i) => (
               <button key={item.id} type="button" aria-pressed={i === shopIndex} className={s.shop} onClick={() => chooseShop(i)}>
@@ -567,9 +585,6 @@ export default function PedidoVivo() {
               </button>
             ))}
           </div>
-          <button type="button" className={s.order} onClick={() => order()}>
-            {t("Haz un pedido", "Fes una comanda", "Place an order")}
-          </button>
           <div className={s.products}>
             {shop.products.map((product, i) => (
               <button key={product.name.es} type="button" className={s.product} onClick={() => order(i)}>
@@ -577,10 +592,6 @@ export default function PedidoVivo() {
                 <span className={s.num}>{eur(product.price)}</span>
               </button>
             ))}
-            <button type="button" className={s.rush} aria-disabled={rush} data-on={rush || undefined} onClick={() => void startRush()}>
-              <Icon name="bolt" className={s.icon} />
-              {t("Hora punta", "Hora punta", "Rush hour")}
-            </button>
           </div>
         </div>
 
@@ -596,7 +607,7 @@ export default function PedidoVivo() {
               : t("Demostración con datos de ejemplo", "Demostració amb dades d'exemple", "Demo with sample data")}
           </p>
           <p key={news?.id} className={s.news}>
-            {news ? t(news.text) : t("Elige un producto o lanza la hora punta", "Tria un producte o llança l'hora punta", "Pick a product or start rush hour")}
+            {news ? t(news.text) : t("Pulsa «Haz un pedido» y mira cómo recorre la empresa", "Prem «Fes una comanda» i mira com recorre l'empresa", "Press “Place an order” and watch it move through the business")}
           </p>
           </div>
           <button

@@ -5,6 +5,7 @@ import Icon from "@/components/icons";
 import { useT } from "@/components/lang-provider";
 import type { Detail, Order, Product } from "./pedido-vivo";
 import { SLOTS } from "./pedido-vivo";
+import BotonDemo from "./boton-demo";
 import s from "./pedido-detalle.module.css";
 
 type Props = {
@@ -68,9 +69,9 @@ export default function Detalle(props: Props) {
         {view === "invoice" && <Invoice {...props} />}
         {view === "income" && <Income {...props} />}
       </div>
-      <button type="button" className={s.order} onClick={onOrder}>
-        {t("Haz un pedido", "Fes una comanda", "Place an order")}
-      </button>
+      <div className={s.order}>
+        <BotonDemo onClick={onOrder}>{t("Haz un pedido", "Fes una comanda", "Place an order")}</BotonDemo>
+      </div>
     </div>
   );
 }
