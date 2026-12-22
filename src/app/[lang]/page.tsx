@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Hero from "@/components/sections/hero";
+import HeroInteractivo from "@/components/portada/hero-interactivo";
+import EmpresaSeccion from "@/components/portada/empresa-seccion";
 import TrustStrip from "@/components/sections/trust-strip";
 import Mission from "@/components/sections/mission";
 import Pillars from "@/components/sections/pillars";
-import OdooSpotlight from "@/components/sections/odoo-spotlight";
 import SoftwareSpotlight from "@/components/sections/software-spotlight";
 import Sectors from "@/components/sections/sectors";
 import Zone from "@/components/sections/zone";
@@ -27,11 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   return (
     <>
-      <Hero />
+      <HeroInteractivo />
       <TrustStrip />
+      <EmpresaSeccion />
       <Mission />
       <Pillars />
-      <OdooSpotlight />
       <SoftwareSpotlight />
       <Sectors />
       <Zone />

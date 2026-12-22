@@ -1,0 +1,315 @@
+/* Portada «La empresa en 3D» */
+.stage {
+  position: relative;
+  width: 100%;
+}
+.canvas {
+  position: relative;
+  height: min(96vw, 540px);
+  user-select: none;
+}
+.fallback {
+  padding: 24px 0;
+}
+
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #0b1f3a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  /* La escena la coloca y la muestra en cuanto está lista. */
+  opacity: 0;
+  will-change: transform;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.7);
+  transition:
+    background-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
+}
+.label[aria-pressed="true"] {
+  z-index: 1;
+  background: #fff;
+  color: #0b1f3a;
+}
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.panel {
+  position: relative;
+  max-width: 440px;
+  min-height: 116px;
+  margin: 8px auto 0;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #12305a;
+}
+.panelIn {
+  animation: swap 420ms var(--ease-out);
+}
+.panel h2 {
+  font-size: 20px;
+  color: #fff;
+}
+.panel p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-mist);
+}
+/* Cada paso aparece cuando el paquete llega a su sitio en la maqueta. */
+.steps {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  animation: step 420ms var(--ease-out) backwards;
+  animation-delay: calc(250ms + var(--i) * 950ms);
+}
+.steps svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: var(--color-accent);
+}
+.steps path {
+  fill: none;
+  stroke: #0b1f3a;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: tick 320ms var(--ease-out) backwards;
+  animation-delay: calc(420ms + var(--i) * 950ms);
+}
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.controls {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.main,
+.next {
+  min-height: 48px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b1f3a;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+.main {
+  padding: 0 22px;
+}
+.next {
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+.main:active,
+.next:active {
+  transform: scale(0.97);
+}
+
+/* Paradas del recorrido: la actual se llena mientras dura. */
+.stops {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.stops i {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(181, 220, 251, 0.2);
+}
+.stops i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.stops i[data-state="done"]::before {
+  transform: none;
+}
+.stops i[data-state="now"]::before {
+  transform: scaleX(var(--k, 0));
+}
+
+/* Frases de la historia: ocupan su sitio desde el principio y aparecen cuando pasa lo que cuentan. */
+.panel .lines li {
+  animation: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 320ms var(--ease-out);
+}
+.panel .lines li[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.lines path {
+  animation-delay: 0ms;
+}
+.steps .dot {
+  fill: #0b1f3a;
+}
+
+.jump {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 0 -8px;
+}
+.jump button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-mist);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.jump button[aria-pressed="true"] {
+  background: #fff;
+  color: #0b1f3a;
+}
+
+/* De cerca la maqueta se sale del lienzo: los bordes se funden con el fondo. */
+.stage[data-near] .canvas {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 92%, transparent),
+    linear-gradient(transparent, #000 12%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .label:not([aria-pressed="true"]):hover {
+    background: #1f5088;
+  }
+  .main:hover,
+  .next:hover {
+    background: var(--color-ice);
+  }
+  .jump button:not([aria-pressed="true"]):hover {
+    background: rgba(181, 220, 251, 0.16);
+  }
+}
+
+/* En el móvil las etiquetas son solo el icono; la elegida enseña también su nombre. */
+@media (max-width: 639px) {
+  .label {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .label:not([aria-pressed="true"]) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Sin sitio a los lados, los controles van bajo la maqueta y no pisan las etiquetas. */
+@media (max-width: 63.99rem) {
+  /* Mismo alto en las cinco escenas: lo de debajo no salta. */
+  .panel .lines {
+    min-height: 128px;
+    align-content: start;
+  }
+  .controls {
+    position: relative;
+    justify-content: center;
+    margin-top: -20px;
+  }
+  .panel {
+    margin-top: 16px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .stage {
+    height: 100%;
+  }
+  .canvas {
+    height: 100%;
+  }
+  .panel {
+    position: absolute;
+    right: 40px;
+    bottom: 28px;
+    z-index: 2;
+    width: 400px;
+    margin: 0;
+  }
+  /* Por debajo del menú fijo cuando el apartado llena la pantalla. */
+  .controls {
+    top: 60px;
+    right: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps li,
+  .steps path {
+    animation: none !important;
+  }
+}

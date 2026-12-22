@@ -1,0 +1,264 @@
+/* Caos de «Pedido vivo»: ventanas que se multiplican */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.desk {
+  position: absolute;
+  inset: 0 0 58px;
+}
+.window {
+  position: absolute;
+  width: 226px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #fff;
+  color: #26344b;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow:
+    0 0 0 1px rgba(7, 16, 31, 0.35),
+    0 22px 40px -14px rgba(0, 0, 0, 0.75);
+  cursor: grab;
+  touch-action: pan-y;
+  animation: open 240ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 140ms);
+}
+/* `scale` y no `transform`: así no choca con el arrastre. */
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.86;
+  }
+}
+.window[data-held] {
+  cursor: grabbing;
+  box-shadow:
+    0 0 0 1px rgba(7, 16, 31, 0.35),
+    0 40px 60px -16px rgba(0, 0, 0, 0.8);
+}
+.bar {
+  display: flex;
+  height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 12px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.bar > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.close {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 100%;
+  flex: none;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+/* Zona de toque cómoda sin agrandar el botón. */
+.close::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -12px -8px;
+}
+.close svg {
+  width: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.body {
+  padding: 12px 14px 14px;
+}
+.body p + p {
+  margin-top: 6px;
+}
+.action {
+  display: block;
+  width: fit-content;
+  margin: 12px 0 0 auto;
+  padding: 6px 16px;
+  border-radius: 7px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+.close:active,
+.action:active {
+  transform: scale(0.95);
+}
+
+.sheet {
+  width: 262px;
+}
+.sheet .bar {
+  background: var(--color-secondary);
+}
+.sheet .body {
+  padding: 0;
+}
+.cells {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.6fr;
+}
+.cells > span {
+  display: flex;
+  height: 27px;
+  align-items: center;
+  padding: 0 9px;
+  border: solid #dbe4ef;
+  border-width: 0 1px 1px 0;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.cells i {
+  width: 70%;
+  height: 4px;
+  border-radius: 2px;
+  background: #c4d1e0;
+}
+.mail p {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #dbe4ef;
+}
+.mail p:first-child {
+  font-weight: 700;
+}
+.alert {
+  background: var(--color-ice);
+  color: #0b2748;
+}
+.alert .bar {
+  background: #0f2f59;
+}
+.chat {
+  background: #dcebf9;
+}
+.chat .bar {
+  background: var(--color-accent-strong);
+}
+.chat p {
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 11px 11px 11px 3px;
+  background: #fff;
+}
+.chat p + p {
+  margin-left: auto;
+  border-radius: 11px 11px 3px 11px;
+  background: var(--color-accent-strong);
+  color: #fff;
+}
+.bill p:first-child {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b1f3a;
+}
+.progress {
+  display: block;
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #d5dfeb;
+}
+.progress::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation: copy 24s linear both;
+}
+@keyframes copy {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.16);
+  }
+}
+.hung .bar {
+  background: #5d6f88;
+}
+.hung .body {
+  background: #e4e9f0;
+  color: #4a5a72;
+}
+
+/* Barra de abajo: cuenta las ventanas y deja claro que es un ordenador. */
+.taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 18px 0 14px;
+  border-radius: 12px;
+  background: #10294c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 240ms ease;
+}
+.tiles {
+  display: flex;
+  min-width: 0;
+  gap: 5px;
+  overflow: hidden;
+}
+.tiles i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 4px;
+  background: linear-gradient(var(--color-accent) 5px, #dcebf9 5px);
+  animation: open 240ms var(--ease-out);
+}
+.count {
+  font-variant-numeric: tabular-nums;
+  animation: bump 260ms var(--ease-out);
+}
+@keyframes bump {
+  from {
+    transform: translateY(-5px);
+  }
+}
+.layer[data-sorting] {
+  pointer-events: none;
+}
+.layer[data-sorting] .taskbar {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+}
+@media (max-width: 639px) {
+  .window {
+    width: 186px;
+  }
+  .sheet {
+    width: 208px;
+  }
+  .tiles i {
+    width: 14px;
+    height: 14px;
+  }
+}
