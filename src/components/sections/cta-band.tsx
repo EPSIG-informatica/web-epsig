@@ -1,5 +1,5 @@
 import Link from "@/components/link";
-import { BOOKING_URL } from "@/lib/booking";
+import { BOOKING_PATH } from "@/lib/booking";
 import Reveal from "@/components/reveal";
 import SplitText from "@/components/split-text";
 import { getT } from "@/lib/i18n-server";
@@ -9,7 +9,7 @@ export default async function CtaBand({
   title,
   body,
   ctaLabel,
-  ctaHref = BOOKING_URL,
+  ctaHref = BOOKING_PATH,
 }: {
   title?: string;
   body?: string;

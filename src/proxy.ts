@@ -12,6 +12,9 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1];
 
+  // Fuera del sistema de idiomas: la app del QR (/qr/) y la redirección a las reseñas (/opina/).
+  if (first === "qr" || first === "opina") return NextResponse.next();
+
   if (first === "en") return englishRoute(request);
   if (isLocale(first) && first !== defaultLocale) return NextResponse.next();
 

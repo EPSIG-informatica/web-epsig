@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BOOKING_URL } from "@/lib/booking";
+import { BOOKING_PATH } from "@/lib/booking";
 import Breadcrumbs from "@/components/breadcrumbs";
 import Faq from "@/components/faq";
 import HeroBackdrop from "@/components/hero-backdrop";
@@ -159,9 +159,9 @@ export default async function CampingElectricityPage() {
               )}
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary">
+              <Link href={BOOKING_PATH} data-magnetic className="btn btn-primary">
                 {t("Solicita una demo", "Sol·licita una demo", "Request a demo")}
-              </a>
+              </Link>
               <Link href="/software/gestion-campings" data-magnetic className="btn btn-ghost">
                 {t("Ver todo el software", "Veure tot el programari", "See the full software")}
               </Link>

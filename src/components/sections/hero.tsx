@@ -3,7 +3,7 @@ import HeroBackdrop from "@/components/hero-backdrop";
 import SplitText from "@/components/split-text";
 import CircuitBoard from "@/components/circuit-board";
 import { getT } from "@/lib/i18n-server";
-import { BOOKING_URL } from "@/lib/booking";
+import { BOOKING_PATH } from "@/lib/booking";
 
 export default async function Hero() {
   const t = await getT();
@@ -47,12 +47,12 @@ export default async function Hero() {
           className="hero-in mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-6"
           style={{ "--d": "800ms" } as React.CSSProperties}
         >
-          <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary">
+          <Link href={BOOKING_PATH} data-magnetic className="btn btn-primary">
             {t("Solicita un diagnóstico gratuito", "Sol·licita un diagnòstic gratuït", "Request a free assessment")}
             <span className="btn-arrow" aria-hidden>
               →
             </span>
-          </a>
+          </Link>
           <Link href="/servicios/odoo" data-magnetic className="btn btn-ghost">
             {t("Cómo implantamos Odoo", "Com implantem Odoo", "How we implement Odoo")}
           </Link>

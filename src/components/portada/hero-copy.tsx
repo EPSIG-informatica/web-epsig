@@ -1,7 +1,7 @@
 import Link from "@/components/link";
 import SplitText from "@/components/split-text";
 import { getT } from "@/lib/i18n-server";
-import { BOOKING_URL } from "@/lib/booking";
+import { BOOKING_PATH } from "@/lib/booking";
 
 /** Titular, texto y botones de la cabecera. */
 export default async function HeroCopy() {
@@ -33,12 +33,12 @@ export default async function HeroCopy() {
         className="hero-in mt-8 flex flex-col items-center justify-center gap-3 *:shrink-0 sm:flex-row lg:flex-wrap lg:justify-start"
         style={{ "--d": "650ms" } as React.CSSProperties}
       >
-        <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary">
+        <Link href={BOOKING_PATH} data-magnetic className="btn btn-primary">
           {t("Solicita un diagnóstico gratuito", "Sol·licita un diagnòstic gratuït", "Request a free assessment")}
           <span className="btn-arrow" aria-hidden>
             →
           </span>
-        </a>
+        </Link>
         <Link href="/servicios/odoo" data-magnetic className="btn btn-ghost">
           {t("Cómo implantamos Odoo", "Com implantem Odoo", "How we implement Odoo")}
         </Link>

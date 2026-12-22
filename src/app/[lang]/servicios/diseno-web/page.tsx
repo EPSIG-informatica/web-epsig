@@ -6,7 +6,7 @@ import Faq from "@/components/faq";
 import CtaBand from "@/components/sections/cta-band";
 import LoopVideo from "@/components/loop-video";
 import type { Segment } from "@/components/split-text";
-import { BOOKING_URL } from "@/lib/booking";
+import { BOOKING_PATH } from "@/lib/booking";
 import { videoSources, webProjects } from "@/lib/web-projects";
 import type { Localized } from "@/lib/i18n";
 import { getT, pageMetadata } from "@/lib/i18n-server";
@@ -151,9 +151,9 @@ export default async function WebDesignPage() {
         )}
       >
         <div className="hero-in relative mt-9 flex flex-wrap justify-center gap-3 px-6" style={{ "--d": "600ms" } as React.CSSProperties}>
-          <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary">
+          <Link href={BOOKING_PATH} data-magnetic className="btn btn-primary">
             {t("Cuéntanos tu idea", "Conta'ns la teua idea", "Tell us your idea")}
-          </a>
+          </Link>
           <a href="#trabajos" className="btn btn-ghost">
             {t("Ver webs reales", "Veure webs reals", "See real websites")}
           </a>

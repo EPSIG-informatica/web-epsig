@@ -37,6 +37,7 @@ const pages: Record<string, { label: Localized; parent?: string }> = {
   ),
   "/nosotros": { label: { es: "Nosotros", ca: "Nosaltres", en: "About us" } },
   "/contacto": { label: { es: "Contacto", ca: "Contacte", en: "Contact" } },
+  "/reunion": { label: { es: "Reservar reunión", ca: "Reservar reunió", en: "Book a meeting" } },
 };
 
 function parentOf(path: string) {

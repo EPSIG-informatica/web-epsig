@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import Script from "next/script";
 import { useConsent } from "@/lib/consent";
 import { trackEvent, trackPlausible } from "@/lib/analytics";
-import { BOOKING_URL } from "@/lib/booking";
 import { advancedConsentMode, consentState, ensureGtag, gaId } from "@/lib/google-tag";
 
 let configured = false;
@@ -21,16 +20,18 @@ function initGtag(id: string) {
 }
 
 // Enlaces de contacto de cualquier página y el evento que envía cada uno a GA4 y a Plausible.
+// La página de reserva (/reunion) en sus tres idiomas: /reunion/, /ca/reunion/, /en/meeting/.
+const bookingPage = /^\/(?:(?:es|ca)\/)?reunion\/?(?:[?#]|$)|^\/en\/meeting\/?(?:[?#]|$)/;
 const contactLinks = [
-  { prefix: "tel:", event: "phone_click", goal: "Clic telefono" },
-  { prefix: "mailto:", event: "email_click", goal: "Clic correo" },
-  { prefix: BOOKING_URL, event: "booking_click", goal: "Clic agenda" },
+  { match: (href: string) => href.startsWith("tel:"), event: "phone_click", goal: "Clic telefono" },
+  { match: (href: string) => href.startsWith("mailto:"), event: "email_click", goal: "Clic correo" },
+  { match: (href: string) => bookingPage.test(href), event: "booking_click", goal: "Clic agenda" },
 ] as const;
 
 function contactLink(event: MouseEvent) {
   if (!(event.target instanceof Element)) return null;
   const href = event.target.closest("a")?.getAttribute("href");
-  const link = href && contactLinks.find(({ prefix }) => href.startsWith(prefix));
+  const link = href && contactLinks.find(({ match }) => match(href));
   return link ? { ...link, href } : null;
 }
 

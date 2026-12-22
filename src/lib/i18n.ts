@@ -46,6 +46,7 @@ const enSegments: Record<string, string> = {
   conectores: "connectors",
   nosotros: "about-us",
   contacto: "contact",
+  reunion: "meeting",
   enviado: "sent",
   "aviso-legal": "legal-notice",
   "politica-de-privacidad": "privacy-policy",
