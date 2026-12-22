@@ -1,6 +1,6 @@
-import Reveal from "@/components/reveal";
 import CountUp from "@/components/count-up";
-import { odooModules, site } from "@/lib/site";
+import Reveal from "@/components/reveal";
+import { site } from "@/lib/site";
 import { getT } from "@/lib/i18n-server";
 
 type Part = { text: string; strong?: boolean };
@@ -37,16 +37,16 @@ export default async function Mission() {
 
   const stats = [
     {
+      value: <CountUp value={site.clients} prefix="+" />,
+      label: t("Clientes que ya confían en nosotros", "Clients que ja confien en nosaltres", "Clients who already trust us"),
+    },
+    {
       value: <CountUp value={site.foundedYear} from={2000} />,
       label: t("Año en que empezamos a acompañar empresas", "Any en què vam començar a acompanyar empreses", "The year we started supporting businesses"),
     },
     {
       value: <CountUp value={site.offices.length} />,
       label: t("Oficinas: Gata de Gorgos y Valencia", "Oficines: Gata de Gorgos i València", "Offices: Gata de Gorgos and Valencia"),
-    },
-    {
-      value: <CountUp value={odooModules.length} suffix="+" />,
-      label: t("Módulos de Odoo que implantamos", "Mòduls d'Odoo que implantem", "Odoo apps we implement"),
     },
   ];
 
@@ -74,21 +74,14 @@ export default async function Mission() {
             </span>
           ))}
         </p>
-        <Reveal className="mt-6 text-center">
-          <small className="font-mono text-[12.5px] tracking-[0.16em] text-ink-faint">
-            {t("ESTE ES EL PORQUÉ DETRÁS DE CADA SERVICIO DE EPSIG", "ESTE ÉS EL PERQUÈ DE CADA SERVEI D'EPSIG", "THIS IS THE WHY BEHIND EVERY EPSIG SERVICE")}
-          </small>
-        </Reveal>
 
-        <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 divide-y divide-line sm:mt-20 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {stats.map((stat, index) => (
-            <Reveal key={stat.label} delay={index * 0.1}>
-              <div className="card-spotlight h-full rounded-brand border border-line bg-surface p-7 text-center">
-                <div className="font-display text-[52px] leading-none font-bold tracking-[-0.04em] text-ink">
-                  {stat.value}
-                </div>
-                <p className="mx-auto mt-3 max-w-[24ch] text-[14px] leading-snug text-ink-soft">{stat.label}</p>
+            <Reveal key={stat.label} delay={index * 0.1} className="px-6 py-8 text-center sm:py-2">
+              <div className="font-display text-[56px] leading-none font-bold tracking-[-0.04em] text-primary lg:text-[64px]">
+                {stat.value}
               </div>
+              <p className="mx-auto mt-4 max-w-[24ch] text-balance text-[15px] leading-snug text-ink-soft">{stat.label}</p>
             </Reveal>
           ))}
         </div>

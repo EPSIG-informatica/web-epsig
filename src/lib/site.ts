@@ -26,14 +26,17 @@ export const site = {
     en: "Alicante Mercantile Registry, Volume 3962, Folio 29, Section 8, Sheet A-150952, 1st Entry",
   },
   foundedYear: 2017,
+  // Clientes aproximados (344 en diciembre de 2026), redondeados a la baja: se muestra
+  // como "+340" en la portada.
+  clients: 340,
   tagline: {
     es: "El sistema que ayuda a tu empresa a funcionar mejor.",
     ca: "El sistema que ajuda la teua empresa a funcionar millor.",
     en: "The system that helps your business run better.",
   },
   description: {
-    es: "Partner oficial de Odoo, Agente Digitalizador Adherido y Asesor Digital. Implantamos Odoo ERP y acompañamos a pymes de la Marina Alta, Valencia y la Safor a gestionar, digitalizar y proteger su negocio.",
-    ca: "Partner oficial d'Odoo, Agent Digitalitzador Adherit i Assessor Digital. Implantem Odoo ERP i acompanyem pimes de la Marina Alta, València i la Safor a gestionar, digitalitzar i protegir el seu negoci.",
+    es: "Partner oficial de Odoo en la Marina Alta, Valencia y la Safor. Odoo ERP, asesoría fiscal y laboral, digitalización y ciberseguridad para pymes.",
+    ca: "Partner oficial d'Odoo a la Marina Alta, València i la Safor. Odoo ERP, assessoria fiscal i laboral, digitalització i ciberseguretat per a pimes.",
     en: "Official Odoo Partner and business consultancy in Valencia and Alicante: Odoo ERP, tax and accounting advisory, digitalisation and cybersecurity for SMEs.",
   },
   url: "https://epsigconsultores.com",

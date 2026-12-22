@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software/viviendas-tuteladas", {
     title: t("Software de gestión de viviendas tuteladas", "Programari de gestió d'habitatges tutelats", "Supported Housing Management Software"),
     description: t(
-      "Software para entidades con viviendas tuteladas: entidades y empresas, viviendas, residentes, planning de tareas, documentación ordenada y certificados de ingreso y coste de plaza en PDF.",
-      "Programari per a entitats amb habitatges tutelats: entitats i empreses, habitatges, residents, planificació de tasques, documentació ordenada i certificats d'ingrés i cost de plaça en PDF.",
+      "Software para entidades con viviendas tuteladas: viviendas, residentes, planning de tareas, documentación y certificados de ingreso y coste de plaza en PDF.",
+      "Programari per a entitats amb habitatges tutelats: habitatges, residents, planificació de tasques, documentació i certificats d'ingrés i cost de plaça en PDF.",
       "Software for supported housing providers: homes, residents, task planning, organised documentation and admission certificates as PDFs.",
     ),
   });

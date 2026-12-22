@@ -2,6 +2,7 @@ import Link from "@/components/link";
 import Reveal from "@/components/reveal";
 import SplitText from "@/components/split-text";
 import { getT } from "@/lib/i18n-server";
+import { site, telHref } from "@/lib/site";
 
 export default async function CtaBand({
   title,
@@ -59,6 +60,9 @@ export default async function CtaBand({
                 →
               </span>
             </Link>
+            <a href={telHref(site.phones[0])} className="btn btn-ghost">
+              {t("Llámanos:", "Telefona'ns:", "Call us:")} <span className="whitespace-nowrap">{site.phones[0]}</span>
+            </a>
           </Reveal>
         </div>
       </div>

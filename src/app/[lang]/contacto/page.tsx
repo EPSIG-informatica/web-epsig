@@ -4,6 +4,7 @@ import Reveal from "@/components/reveal";
 import SplitText from "@/components/split-text";
 import ContactForm from "@/components/contact-form";
 import Icon from "@/components/icons";
+import { EmailLink } from "@/components/email";
 import { site, telHref } from "@/lib/site";
 import { getT, pageMetadata } from "@/lib/i18n-server";
 
@@ -75,9 +76,7 @@ export default async function ContactoPage() {
                   </span>
                   <div className="min-w-0">
                     <h3 className={label}>{t("Correo electrónico", "Correu electrònic", "Email")}</h3>
-                    <a href={`mailto:${site.email}`} className="text-[15.5px] font-semibold break-all text-primary hover:text-accent-strong">
-                      {site.email}
-                    </a>
+                    <EmailLink className="text-[15.5px] font-semibold break-all text-primary hover:text-accent-strong" />
                   </div>
                 </div>
               </Reveal>

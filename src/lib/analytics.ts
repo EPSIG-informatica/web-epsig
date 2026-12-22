@@ -7,6 +7,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: Gtag;
+    plausible?: (event: string) => void;
   }
 }
 
@@ -16,4 +17,13 @@ declare global {
  */
 export function trackEvent(name: string, params?: Record<string, string | number | undefined>) {
   window.gtag?.("event", name, params);
+}
+
+/**
+ * Cuenta un contacto en Plausible (sin cookies ni datos personales), aunque el visitante haya
+ * rechazado las cookies de Google. Para verlos hay que crear en Plausible (Site settings → Goals)
+ * los objetivos de tipo "Custom event" con estos mismos nombres.
+ */
+export function trackPlausible(name: "Lead" | "Clic telefono" | "Clic correo") {
+  window.plausible?.(name);
 }

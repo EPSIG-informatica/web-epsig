@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/link";
 import Breadcrumbs from "@/components/breadcrumbs";
 import Reveal from "@/components/reveal";
+import Faq from "@/components/faq";
 import SectionHeading from "@/components/section-heading";
 import TiltCard from "@/components/tilt-card";
 import SplitText, { type Segment } from "@/components/split-text";
@@ -18,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software/conectores", {
     title: t("Conectores Forvenues, Ágora, Sage y FACe", "Connectors Forvenues, Ágora, Sage i FACe", "Forvenues, Ágora, Sage and FACe Connectors"),
     description: t(
-      "Conectores de software que integran Forvenues con Ágora, Ágora con Sage cada día y Sage con FACe: de la venta de una entrada a la contabilidad y la factura electrónica, sin teclear dos veces.",
-      "Connectors de programari que integren Forvenues amb Ágora, Ágora amb Sage cada dia i Sage amb FACe: de la venda d'una entrada a la comptabilitat i la factura electrònica, sense teclejar dues vegades.",
+      "Conectores que integran Forvenues con Ágora, Ágora con Sage y Sage con FACe: de la venta a la contabilidad y la factura electrónica, sin teclear dos veces.",
+      "Connectors que integren Forvenues amb Ágora, Ágora amb Sage i Sage amb FACe: de la venda a la comptabilitat i la factura electrònica, sense teclejar dues vegades.",
       "Connectors linking Forvenues to Ágora, Ágora to Sage daily and Sage to FACe: from ticket sale to accounting and e-invoice, with no double entry.",
     ),
   });
@@ -306,34 +307,7 @@ export default async function ConectoresPage() {
         </div>
       </section>
 
-      <section className="section-tint py-28 sm:py-36">
-        <div className="mx-auto max-w-3xl px-5 sm:px-6">
-          <SectionHeading
-            eyebrow={t("Preguntas frecuentes", "Preguntes freqüents", "Frequently asked questions")}
-            title={t("Lo que suelen preguntarnos", "El que solen preguntar-nos", "What people usually ask us")}
-          />
-          <div className="flex flex-col gap-3">
-            {faqs.map((faq, index) => (
-              <Reveal key={faq.q.es} delay={index * 0.08}>
-                <details className="group rounded-brand border border-line bg-white shadow-[0_18px_40px_-34px_rgba(11,18,32,.35)] transition-[border-color,box-shadow] duration-300 open:border-accent/40 open:shadow-[0_24px_50px_-30px_rgba(42,107,165,.45)] hover:border-primary-light/60">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-[15.5px] font-semibold text-ink sm:p-6 sm:text-[16.5px] [&::-webkit-details-marker]:hidden">
-                    {t(faq.q)}
-                    <span
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-surface-alt text-primary transition-[transform,background-color,color,border-color] duration-300 group-open:rotate-180 group-open:border-transparent group-open:bg-accent-strong group-open:text-white"
-                      aria-hidden
-                    >
-                      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 6l4 4 4-4" />
-                      </svg>
-                    </span>
-                  </summary>
-                  <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-ink-soft sm:px-6 sm:pb-6 sm:text-[15px]">{t(faq.a)}</p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq title={t("Lo que suelen preguntarnos", "El que solen preguntar-nos", "What people usually ask us")} items={faqs} />
 
       <CtaBand
         title={t("¿Qué programas usas hoy?", "Quins programes utilitzes hui?", "Which software do you use today?")}

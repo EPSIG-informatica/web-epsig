@@ -15,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return pageMetadata("/", {
     title: t(
-      `${site.name} — Partner Odoo y consultoría para pymes en Gata de Gorgos y Valencia`,
-      `${site.name} — Partner Odoo i consultoria per a pimes a Gata de Gorgos i València`,
+      "Partner Odoo y consultoría en Valencia y Marina Alta | EPSIG",
+      "Partner Odoo i consultoria a València i Marina Alta | EPSIG",
       `Odoo Partner and Business Consultancy in Spain | ${site.name}`,
     ),
     description: t(site.description),

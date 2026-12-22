@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/page-hero";
+import { TextWithEmail } from "@/components/email";
 import { site } from "@/lib/site";
 import { getT, pageMetadata } from "@/lib/i18n-server";
 
@@ -69,11 +70,13 @@ export default async function PoliticaDePrivacidadPage() {
               {sections[0].label}
             </h2>
             <p>
-              {t(
-                `${site.legalName} (NIF ${site.nif}), con domicilio en ${site.registeredAddress}, es responsable del tratamiento de los datos personales que nos facilites a través de este sitio web. Puedes contactar con nosotros en ${site.email}.`,
-                `${site.legalName} (NIF ${site.nif}), amb domicili a ${site.registeredAddress}, és responsable del tractament de les dades personals que ens facilites a través d'este lloc web. Pots contactar amb nosaltres a ${site.email}.`,
-                `${site.legalName} (NIF ${site.nif}), with registered office at ${site.registeredAddress}, is the controller of the personal data you provide to us through this website. You can contact us at ${site.email}.`,
-              )}
+              <TextWithEmail
+                text={t(
+                  `${site.legalName} (NIF ${site.nif}), con domicilio en ${site.registeredAddress}, es responsable del tratamiento de los datos personales que nos facilites a través de este sitio web. Puedes contactar con nosotros en ${site.email}.`,
+                  `${site.legalName} (NIF ${site.nif}), amb domicili a ${site.registeredAddress}, és responsable del tractament de les dades personals que ens facilites a través d'este lloc web. Pots contactar amb nosaltres a ${site.email}.`,
+                  `${site.legalName} (NIF ${site.nif}), with registered office at ${site.registeredAddress}, is the controller of the personal data you provide to us through this website. You can contact us at ${site.email}.`,
+                )}
+              />
             </p>
 
             <h2 id={sections[1].id}>
@@ -110,11 +113,13 @@ export default async function PoliticaDePrivacidadPage() {
 
             <h2 id={sections[2].id}>{sections[2].label}</h2>
             <p>
-              {t(
-                `La base legal para el tratamiento es el consentimiento que otorgas al marcar la casilla de aceptación y enviar el formulario de contacto. Puedes retirarlo en cualquier momento escribiendo a ${site.email}, sin que ello afecte a la licitud del tratamiento realizado antes de retirarlo.`,
-                `La base legal per al tractament és el consentiment que atorgues en marcar la casella d'acceptació i enviar el formulari de contacte. Pots retirar-lo en qualsevol moment escrivint a ${site.email}, sense que això afecte la licitud del tractament fet abans de retirar-lo.`,
-                `The legal basis for the processing is the consent you give by ticking the acceptance box and submitting the contact form. You may withdraw your consent at any time by writing to ${site.email}, without affecting the lawfulness of processing carried out before its withdrawal.`,
-              )}
+              <TextWithEmail
+                text={t(
+                  `La base legal para el tratamiento es el consentimiento que otorgas al marcar la casilla de aceptación y enviar el formulario de contacto. Puedes retirarlo en cualquier momento escribiendo a ${site.email}, sin que ello afecte a la licitud del tratamiento realizado antes de retirarlo.`,
+                  `La base legal per al tractament és el consentiment que atorgues en marcar la casella d'acceptació i enviar el formulari de contacte. Pots retirar-lo en qualsevol moment escrivint a ${site.email}, sense que això afecte la licitud del tractament fet abans de retirar-lo.`,
+                  `The legal basis for the processing is the consent you give by ticking the acceptance box and submitting the contact form. You may withdraw your consent at any time by writing to ${site.email}, without affecting the lawfulness of processing carried out before its withdrawal.`,
+                )}
+              />
             </p>
             <p className="mt-3">
               {t(
@@ -206,11 +211,13 @@ export default async function PoliticaDePrivacidadPage() {
 
             <h2 id={sections[5].id}>{sections[5].label}</h2>
             <p>
-              {t(
-                `Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${site.email}, indicando el derecho que deseas ejercer y adjuntando copia de un documento que acredite tu identidad.`,
-                `Pots exercir els teus drets d'accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a ${site.email}, indicant el dret que vols exercir i adjuntant còpia d'un document que acredite la teua identitat.`,
-                `You may exercise your rights of access, rectification, erasure, objection, restriction of processing and data portability by writing to ${site.email}, stating the right you wish to exercise and enclosing a copy of a document proving your identity.`,
-              )}
+              <TextWithEmail
+                text={t(
+                  `Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${site.email}, indicando el derecho que deseas ejercer y adjuntando copia de un documento que acredite tu identidad.`,
+                  `Pots exercir els teus drets d'accés, rectificació, supressió, oposició, limitació i portabilitat escrivint a ${site.email}, indicant el dret que vols exercir i adjuntant còpia d'un document que acredite la teua identitat.`,
+                  `You may exercise your rights of access, rectification, erasure, objection, restriction of processing and data portability by writing to ${site.email}, stating the right you wish to exercise and enclosing a copy of a document proving your identity.`,
+                )}
+              />
             </p>
             <p className="mt-3">
               {t(

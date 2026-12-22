@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "@/components/link";
 import CookieSettingsButton from "@/components/cookie-settings-button";
 import logoWhite from "@/assets/logo-epsig-white.png";
+import { EmailLink } from "@/components/email";
 import { footerNav, site, telHref } from "@/lib/site";
 import { getT } from "@/lib/i18n-server";
 import type { Localized, Translate } from "@/lib/i18n";
@@ -69,9 +70,7 @@ export default async function Footer() {
                 </li>
               ))}
               <li>
-                <a href={`mailto:${site.email}`} className="text-mist transition-colors hover:text-white">
-                  {site.email}
-                </a>
+                <EmailLink className="text-mist transition-colors hover:text-white" />
               </li>
             </ul>
           </div>

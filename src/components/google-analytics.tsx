@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Script from "next/script";
 import { useConsent } from "@/lib/consent";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackPlausible } from "@/lib/analytics";
 import { advancedConsentMode, consentState, ensureGtag, gaId } from "@/lib/google-tag";
 
 let configured = false;
@@ -20,15 +20,23 @@ function initGtag(id: string) {
 }
 
 // Clics en los teléfonos y correos de cualquier página (enlaces tel: y mailto:).
+function contactHref(event: MouseEvent) {
+  if (!(event.target instanceof Element)) return null;
+  return event.target.closest("a[href^='tel:'], a[href^='mailto:']")?.getAttribute("href") ?? null;
+}
+
 export function trackContactClick(event: MouseEvent) {
-  if (!(event.target instanceof Element)) return;
-  const link = event.target.closest("a[href^='tel:'], a[href^='mailto:']");
-  const href = link?.getAttribute("href");
+  const href = contactHref(event);
   if (!href) return;
   trackEvent(href.startsWith("tel:") ? "phone_click" : "email_click", {
     link_url: href,
     page_path: window.location.pathname,
   });
+}
+
+function trackContactClickPlausible(event: MouseEvent) {
+  const href = contactHref(event);
+  if (href) trackPlausible(href.startsWith("tel:") ? "Clic telefono" : "Clic correo");
 }
 
 // Google Analytics 4 (NEXT_PUBLIC_GA_ID) con Consent Mode v2 y eventos de contacto.
@@ -48,6 +56,12 @@ export default function GoogleAnalytics() {
     document.addEventListener("click", trackContactClick, { capture: true });
     return () => document.removeEventListener("click", trackContactClick, { capture: true });
   }, [enabled]);
+
+  // Plausible no usa cookies: cuenta los clics de contacto con o sin consentimiento.
+  useEffect(() => {
+    document.addEventListener("click", trackContactClickPlausible, { capture: true });
+    return () => document.removeEventListener("click", trackContactClickPlausible, { capture: true });
+  }, []);
 
   if (!enabled) return null;
   return <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />;

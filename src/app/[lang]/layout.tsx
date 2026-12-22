@@ -56,7 +56,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
         `${site.name} — Partner Odoo i consultoria per a pimes a Gata de Gorgos i València`,
         `${site.name} — Odoo Partner and business consulting for SMEs in Gata de Gorgos and Valencia`,
       ),
-      template: `%s — ${site.name}`,
+      // Marca corta: con el nombre completo casi todos los títulos se cortaban en Google (~60 caracteres).
+      template: `%s — EPSIG`,
     },
     description: t(site.description),
     // Search Console: código de la meta etiqueta "google-site-verification" (no instala cookies).

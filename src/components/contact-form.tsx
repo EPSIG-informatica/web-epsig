@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "@/components/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { contactInterestGroups, contactInterests, site } from "@/lib/site";
 import CustomSelect from "@/components/custom-select";
 import { originForSubmit } from "@/lib/attribution";
-import { trackEvent } from "@/lib/analytics";
-import TurnstileWidget, { turnstileEnabled } from "@/components/turnstile-widget";
+import { trackEvent, trackPlausible } from "@/lib/analytics";
+import { TextWithEmail } from "@/components/email";
+import TurnstileWidget, { turnstileEnabled, type TurnstileStatus } from "@/components/turnstile-widget";
 import { useLang, useT } from "@/components/lang-provider";
 
 type Status = "idle" | "loading" | "success" | "error";
+
+// Tiempo máximo que se espera, al pulsar «Enviar», a que Cloudflare termine su comprobación.
+const CAPTCHA_WAIT_MS = 8_000;
 
 export default function ContactForm() {
   const t = useT();
@@ -18,6 +22,10 @@ export default function ContactForm() {
   const [errorMsg, setErrorMsg] = useState("");
   // Al cambiar, se reinicia el widget de Turnstile (cada token vale para un envío).
   const [captchaReset, setCaptchaReset] = useState(0);
+  const captchaStatus = useRef<TurnstileStatus>("checking");
+  const handleCaptchaStatus = useCallback((next: TurnstileStatus) => {
+    captchaStatus.current = next;
+  }, []);
   // Enlaces con la opción preseleccionada: /contacto/?interes=eset-advanced
   const preset = useSyncExternalStore(
     () => () => {},
@@ -42,21 +50,36 @@ export default function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
 
-    // Verificación de Cloudflare sin completar: se avisa sin llamar al servidor.
-    if (turnstileEnabled() && !new FormData(form).get("cf-turnstile-response")) {
-      setStatus("error");
-      setErrorMsg(
-        t(
-          "Espera a que termine la verificación de seguridad antes de enviar el formulario.",
-          "Espera que acabe la verificació de seguretat abans d'enviar el formulari.",
-          "Please wait for the security check to finish before sending the form.",
-        ),
-      );
-      return;
-    }
-
     setStatus("loading");
     setErrorMsg("");
+
+    // Si la verificación de Cloudflare aún se está calculando, se espera a que acabe y se envía solo.
+    // Si pide marcar la casilla o no ha podido cargarse, se explica qué hacer.
+    if (turnstileEnabled()) {
+      const hasToken = () => Boolean(new FormData(form).get("cf-turnstile-response"));
+      const deadline = Date.now() + CAPTCHA_WAIT_MS;
+      while (!hasToken() && captchaStatus.current === "checking" && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 200));
+      }
+      if (!hasToken()) {
+        setStatus("error");
+        setErrorMsg(
+          captchaStatus.current === "interactive"
+            ? t(
+                "Marca la casilla de verificación de Cloudflare, encima del botón, y vuelve a pulsar «Enviar mensaje».",
+                "Marca la casella de verificació de Cloudflare, damunt del botó, i torna a prémer «Enviar el missatge».",
+                "Tick the Cloudflare verification box above the button, then press “Send message” again.",
+              )
+            : t(
+                `No se ha podido completar la verificación de seguridad (puede que un bloqueador la impida). Llámanos al ${site.phones[0]} o escríbenos a ${site.email} y te atendemos igual.`,
+                `No s'ha pogut completar la verificació de seguretat (pot ser que un bloquejador la impedisca). Telefona'ns al ${site.phones[0]} o escriu-nos a ${site.email} i t'atendrem igual.`,
+                `The security check could not be completed (a blocker may be preventing it). Call us on ${site.phones[0]} or email ${site.email} and we'll help you just the same.`,
+              ),
+        );
+        return;
+      }
+    }
+
     const data = {
       ...Object.fromEntries(new FormData(form).entries()),
       elapsed: startedAt.current ? Date.now() - startedAt.current : 0,
@@ -84,6 +107,7 @@ export default function ContactForm() {
         interest: typeof interest === "string" && interest ? interest : undefined,
         page_path: window.location.pathname,
       });
+      trackPlausible("Lead");
       form.reset();
     } catch (err) {
       setStatus("error");
@@ -182,7 +206,7 @@ export default function ContactForm() {
         </span>
       </label>
 
-      <TurnstileWidget lang={lang} resetKey={captchaReset} />
+      <TurnstileWidget lang={lang} resetKey={captchaReset} onStatus={handleCaptchaStatus} />
 
       {/* Siempre presente para que los lectores de pantalla anuncien el error. */}
       <p role="alert" className="text-sm font-medium text-red-700 empty:hidden">
@@ -201,11 +225,13 @@ export default function ContactForm() {
         <strong className="font-semibold text-ink">
           {t("Información básica sobre protección de datos.", "Informació bàsica sobre protecció de dades.", "Basic data protection information.")}
         </strong>{" "}
-        {t(
-          `Responsable: ${site.legalName}. Finalidad: atender tu solicitud de información o diagnóstico. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros, salvo obligación legal. Derechos: acceso, rectificación, supresión y otros derechos, escribiendo a ${site.email}. Más información en la `,
-          `Responsable: ${site.legalName}. Finalitat: atendre la teua sol·licitud d'informació o de diagnòstic. Legitimació: el teu consentiment. Destinataris: no se cedixen dades a tercers, excepte per obligació legal. Drets: accés, rectificació, supressió i altres drets, escrivint a ${site.email}. Més informació en la `,
-          `Controller: ${site.legalName}. Purpose: to handle your request for information or an assessment. Legal basis: your consent. Recipients: no data is disclosed to third parties unless required by law. Rights: access, rectification, erasure and other rights, by writing to ${site.email}. More information in our `,
-        )}
+        <TextWithEmail
+          text={t(
+            `Responsable: ${site.legalName}. Finalidad: atender tu solicitud de información o diagnóstico. Legitimación: tu consentimiento. Destinatarios: no se ceden datos a terceros, salvo obligación legal. Derechos: acceso, rectificación, supresión y otros derechos, escribiendo a ${site.email}. Más información en la `,
+            `Responsable: ${site.legalName}. Finalitat: atendre la teua sol·licitud d'informació o de diagnòstic. Legitimació: el teu consentiment. Destinataris: no se cedixen dades a tercers, excepte per obligació legal. Drets: accés, rectificació, supressió i altres drets, escrivint a ${site.email}. Més informació en la `,
+            `Controller: ${site.legalName}. Purpose: to handle your request for information or an assessment. Legal basis: your consent. Recipients: no data is disclosed to third parties unless required by law. Rights: access, rectification, erasure and other rights, by writing to ${site.email}. More information in our `,
+          )}
+        />
         <Link href="/politica-de-privacidad" className="underline hover:text-primary">
           {t("política de privacidad", "política de privacitat", "privacy policy")}
         </Link>

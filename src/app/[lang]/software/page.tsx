@@ -12,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software", {
     title: t("Software de gestión a medida para empresas", "Programari de gestió a mida per a empreses", "Custom Business Management Software"),
     description: t(
-      "Software propio de EPSIG: gestión y control eléctrico para campings, gestión de viviendas tuteladas, control de fichajes con EpTime y conectores que integran Forvenues, Ágora, Sage y FACe.",
-      "Programari propi d'EPSIG: gestió i control elèctric per a càmpings, gestió d'habitatges tutelats, control de fitxatges amb EpTime i connectors que integren Forvenues, Ágora, Sage i FACe.",
+      "Software propio: control eléctrico para campings, viviendas tuteladas, control de fichajes con EpTime y conectores para Forvenues, Ágora, Sage y FACe.",
+      "Programari propi: control elèctric per a càmpings, habitatges tutelats, control de fitxatges amb EpTime i connectors per a Forvenues, Ágora, Sage i FACe.",
       "Our own software: electricity management for campsites, supported housing management, EpTime time tracking and connectors for Forvenues, Ágora, Sage and FACe.",
     ),
   });

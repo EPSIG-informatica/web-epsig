@@ -14,8 +14,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/servicios/proteccion-del-negocio", {
     title: t("Ciberseguridad gestionada para empresas en Valencia y Alicante", "Ciberseguretat gestionada per a empreses a València i Alacant", "Managed Cybersecurity in Valencia and Alicante"),
     description: t(
-      "Ciberseguridad gestionada a medida para servidores Windows, Ubuntu, Plesk/web y equipos de trabajo: paquetes orientativos o servicios por separado, con presupuesto personalizado. Partner oficial de ESET.",
-      "Ciberseguretat gestionada a mida per a servidors Windows, Ubuntu, Plesk/web i equips de treball: paquets orientatius o serveis per separat, amb pressupost personalitzat. Partner oficial d'ESET.",
+      "Ciberseguridad gestionada para servidores Windows, Ubuntu y Plesk y equipos de trabajo, con presupuesto personalizado. Partner oficial de ESET.",
+      "Ciberseguretat gestionada per a servidors Windows, Ubuntu i Plesk i equips de treball, amb pressupost personalitzat. Partner oficial d'ESET.",
       "Managed cybersecurity for Windows, Ubuntu and Plesk servers and workstations: monthly packages or standalone services. Official ESET Partner.",
     ),
   });

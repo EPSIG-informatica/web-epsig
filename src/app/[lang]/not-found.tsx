@@ -4,6 +4,7 @@ import Reveal from "@/components/reveal";
 import SplitText from "@/components/split-text";
 import HeroBackdrop from "@/components/hero-backdrop";
 import Icon from "@/components/icons";
+import { EmailLink } from "@/components/email";
 import { site, telHref } from "@/lib/site";
 import { getT } from "@/lib/i18n-server";
 import type { Localized } from "@/lib/i18n";
@@ -175,9 +176,7 @@ export default async function NotFound() {
           <Reveal delay={0.1}>
             <p className="mt-12 text-center text-sm text-ink-soft">
               {t("¿No encuentras lo que buscas? Escríbenos a", "No trobes el que busques? Escriu-nos a", "Can't find what you're looking for? Email us at")}{" "}
-              <a href={`mailto:${site.email}`} className="font-medium break-all text-primary underline underline-offset-2 hover:no-underline">
-                {site.email}
-              </a>{" "}
+              <EmailLink className="font-medium break-all text-primary underline underline-offset-2 hover:no-underline" />{" "}
               {t("o llámanos al", "o telefona'ns al", "or call us on")}{" "}
               <a href={telHref(site.phones[0])} className="font-medium whitespace-nowrap text-primary underline underline-offset-2 hover:no-underline">
                 {site.phones[0]}
