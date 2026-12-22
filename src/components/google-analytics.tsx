@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Script from "next/script";
 import { useConsent } from "@/lib/consent";
 import { trackEvent, trackPlausible } from "@/lib/analytics";
+import { BOOKING_URL } from "@/lib/booking";
 import { advancedConsentMode, consentState, ensureGtag, gaId } from "@/lib/google-tag";
 
 let configured = false;
@@ -19,24 +20,29 @@ function initGtag(id: string) {
   return gtag;
 }
 
-// Clics en los teléfonos y correos de cualquier página (enlaces tel: y mailto:).
-function contactHref(event: MouseEvent) {
+// Enlaces de contacto de cualquier página y el evento que envía cada uno a GA4 y a Plausible.
+const contactLinks = [
+  { prefix: "tel:", event: "phone_click", goal: "Clic telefono" },
+  { prefix: "mailto:", event: "email_click", goal: "Clic correo" },
+  { prefix: BOOKING_URL, event: "booking_click", goal: "Clic agenda" },
+] as const;
+
+function contactLink(event: MouseEvent) {
   if (!(event.target instanceof Element)) return null;
-  return event.target.closest("a[href^='tel:'], a[href^='mailto:']")?.getAttribute("href") ?? null;
+  const href = event.target.closest("a")?.getAttribute("href");
+  const link = href && contactLinks.find(({ prefix }) => href.startsWith(prefix));
+  return link ? { ...link, href } : null;
 }
 
 export function trackContactClick(event: MouseEvent) {
-  const href = contactHref(event);
-  if (!href) return;
-  trackEvent(href.startsWith("tel:") ? "phone_click" : "email_click", {
-    link_url: href,
-    page_path: window.location.pathname,
-  });
+  const link = contactLink(event);
+  if (!link) return;
+  trackEvent(link.event, { link_url: link.href, page_path: window.location.pathname });
 }
 
 function trackContactClickPlausible(event: MouseEvent) {
-  const href = contactHref(event);
-  if (href) trackPlausible(href.startsWith("tel:") ? "Clic telefono" : "Clic correo");
+  const link = contactLink(event);
+  if (link) trackPlausible(link.goal);
 }
 
 // Google Analytics 4 (NEXT_PUBLIC_GA_ID) con Consent Mode v2 y eventos de contacto.

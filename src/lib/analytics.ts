@@ -12,8 +12,8 @@ declare global {
 }
 
 /**
- * Envía un evento a GA4. Los de conversión (`generate_lead`, `phone_click`, `email_click`) hay que
- * marcarlos como "eventos clave" en GA4 (Administrar → Eventos) para verlos como conversiones.
+ * Envía un evento a GA4. Los de conversión (`generate_lead`, `phone_click`, `email_click`,
+ * `booking_click`) hay que marcarlos como "eventos clave" en GA4 (Administrar → Eventos) para verlos como conversiones.
  */
 export function trackEvent(name: string, params?: Record<string, string | number | undefined>) {
   window.gtag?.("event", name, params);
@@ -24,6 +24,6 @@ export function trackEvent(name: string, params?: Record<string, string | number
  * rechazado las cookies de Google. Para verlos hay que crear en Plausible (Site settings → Goals)
  * los objetivos de tipo "Custom event" con estos mismos nombres.
  */
-export function trackPlausible(name: "Lead" | "Clic telefono" | "Clic correo") {
+export function trackPlausible(name: "Lead" | "Clic telefono" | "Clic correo" | "Clic agenda") {
   window.plausible?.(name);
 }
