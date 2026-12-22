@@ -32,6 +32,10 @@
     opacity 1.2s var(--ease-out),
     transform 1.4s var(--ease-out);
 }
+/* En el caos el botón está en medio de las ventanas, y el resplandor con él. */
+.stage[data-phase="chaos"] .glow {
+  top: calc((100% - 58px) / 2);
+}
 .stage[data-phase="sorting"] .glow {
   opacity: 1;
   transform: translateX(-50%) scale(1.15);
@@ -39,8 +43,8 @@
 
 .start {
   position: absolute;
-  inset: 0 0 auto;
-  height: var(--orbit);
+  /* El mismo hueco que las ventanas: todo menos la barra de abajo (.desk en caos-ventanas). */
+  inset: 0 0 58px;
   z-index: 3;
   display: grid;
   place-items: center;

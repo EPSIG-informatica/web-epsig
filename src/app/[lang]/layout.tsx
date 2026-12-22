@@ -77,6 +77,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html
       lang={lang}
+      // Hay desplazamiento suave en globals.css: con esto Next lo desactiva al cambiar de página,
+      // y la página nueva se abre arriba del todo en lugar de a media altura.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { useT } from "@/components/lang-provider";
 import type { Localized } from "@/lib/i18n";
+import { prefersNoAutoplay, whenLoaded } from "@/lib/when-loaded";
 
 // Recorrido en vídeo por la app real de camping, grabado con un camping de demostración
 // (clientes y consumos inventados). Se reproduce en silencio y en bucle solo mientras está
@@ -33,7 +35,8 @@ const capituloEn = (t: number) => {
   return index;
 };
 
-export default function CampingAppVideo() {
+/** `inicio`: segundo en el que empieza y al que vuelve al acabar. `poster`: imagen de ese momento. */
+export default function CampingAppVideo({ inicio = 4.2, poster = VIDEO.poster }: { inicio?: number; poster?: string }) {
   const t = useT();
   const marcoRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -47,12 +50,18 @@ export default function CampingAppVideo() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducido) pausadoPorUsuario.current = true;
+    if (prefersNoAutoplay()) pausadoPorUsuario.current = true;
+
+    const repetir = () => {
+      video.currentTime = inicio;
+      if (!pausadoPorUsuario.current) video.play().catch(() => {});
+    };
+    video.addEventListener("ended", repetir);
 
     let enPantalla = false;
+    let cargada = false;
     const reanudar = () => {
-      if (enPantalla && !pausadoPorUsuario.current && document.visibilityState === "visible") video.play().catch(() => {});
+      if (cargada && enPantalla && !pausadoPorUsuario.current && document.visibilityState === "visible") video.play().catch(() => {});
     };
     const observer = new IntersectionObserver(
       ([entrada]) => {
@@ -63,6 +72,10 @@ export default function CampingAppVideo() {
       { threshold: 0.35 }
     );
     observer.observe(video);
+    const cancelarCarga = whenLoaded(() => {
+      cargada = true;
+      reanudar();
+    });
     document.addEventListener("visibilitychange", reanudar);
 
     let frame = 0;
@@ -102,6 +115,8 @@ export default function CampingAppVideo() {
 
     return () => {
       observer.disconnect();
+      cancelarCarga();
+      video.removeEventListener("ended", repetir);
       document.removeEventListener("visibilitychange", reanudar);
       cancelAnimationFrame(frame);
       video.removeEventListener("play", alReproducir);
@@ -110,7 +125,7 @@ export default function CampingAppVideo() {
       video.removeEventListener("timeupdate", pintar);
       document.removeEventListener("fullscreenchange", alCambiarPantalla);
     };
-  }, []);
+  }, [inicio]);
 
   const alternar = () => {
     const video = videoRef.current;
@@ -164,22 +179,25 @@ export default function CampingAppVideo() {
           </span>
         </div>
 
-        <video
-          ref={videoRef}
-          className="block aspect-video w-full cursor-pointer rounded-[14px] bg-surface-dark object-contain [:fullscreen_&]:mx-auto [:fullscreen_&]:max-h-[calc(100vh-8rem)] [:fullscreen_&]:w-auto"
-          src={VIDEO.mp4}
-          poster={VIDEO.poster}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onClick={alternar}
-          aria-label={t(
-            "Recorrido en vídeo por el software: acceso, panel de parcelas, check-in, consumo eléctrico de una parcela, informes de caja y ajustes de Shelly y tarifas.",
-            "Recorregut en vídeo pel programari: accés, panell de parcel·les, check-in, consum elèctric d'una parcel·la, informes de caixa i ajustos de Shelly i tarifes.",
-            "Video tour of the software: login, pitch dashboard, check-in, a pitch's electricity consumption, cash reports and Shelly and rate settings.",
-          )}
-        />
+        <div className="relative aspect-video w-full overflow-hidden rounded-[14px] bg-surface-dark [:fullscreen_&]:mx-auto [:fullscreen_&]:max-w-[calc((100vh-8rem)*16/9)]">
+          {/* Se ve mientras carga el vídeo, que no se descarga hasta que la página está lista. */}
+          <Image src={poster} alt="" fill sizes="(min-width: 1024px) 640px, 92vw" loading="eager" fetchPriority="high" className="object-contain" />
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full cursor-pointer object-contain"
+            // #t: el navegador abre el vídeo ya en ese segundo.
+            src={`${VIDEO.mp4}#t=${inicio}`}
+            muted
+            playsInline
+            preload="none"
+            onClick={alternar}
+            aria-label={t(
+              "Recorrido en vídeo por el software: acceso, panel de parcelas, check-in, consumo eléctrico de una parcela, informes de caja y ajustes de Shelly y tarifas.",
+              "Recorregut en vídeo pel programari: accés, panell de parcel·les, check-in, consum elèctric d'una parcel·la, informes de caixa i ajustos de Shelly i tarifes.",
+              "Video tour of the software: login, pitch dashboard, check-in, a pitch's electricity consumption, cash reports and Shelly and rate settings.",
+            )}
+          />
+        </div>
 
         {/* Controles y capítulos */}
         <div className="px-1.5 pt-3 pb-1">

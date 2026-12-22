@@ -3,10 +3,39 @@
   position: relative;
   width: 100%;
 }
+.scene {
+  position: relative;
+}
 .canvas {
   position: relative;
   height: min(96vw, 540px);
   user-select: none;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-out);
+}
+.hint[data-off] {
+  opacity: 0;
+}
+.hint svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .fallback {
   padding: 24px 0;
@@ -152,6 +181,8 @@
   color: #0b1f3a;
 }
 .back {
+  /* Cabe en la misma fila que los iconos. */
+  padding: 0 16px;
   background: rgba(181, 220, 251, 0.14);
   color: #fff;
 }
@@ -290,8 +321,22 @@
 }
 
 @media (min-width: 64rem) {
+  /* Por debajo del menú cuando el apartado llega arriba del todo. */
+  .hint {
+    position: absolute;
+    inset: 48px 0 auto;
+    z-index: 1;
+    margin: 0;
+  }
   .stage {
     height: 100%;
+  }
+  .scene {
+    height: calc(100% - 64px);
+    margin-top: 64px;
+  }
+  .stage {
+    display: flow-root;
   }
   .canvas {
     height: 100%;

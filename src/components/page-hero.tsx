@@ -1,6 +1,6 @@
 import Breadcrumbs from "@/components/breadcrumbs";
 import HeroBackdrop from "@/components/hero-backdrop";
-import SplitText from "@/components/split-text";
+import SplitText, { type Segment } from "@/components/split-text";
 import { ServiceSchema } from "@/components/structured-data";
 
 export default function PageHero({
@@ -9,14 +9,17 @@ export default function PageHero({
   lead,
   path,
   service,
+  children,
 }: {
   eyebrow: string;
-  title: string;
+  title: string | Segment[];
   lead?: string;
   /** Ruta interna de la página ("/servicios/odoo"): muestra la ruta de navegación. */
   path?: string;
   /** Nombre del servicio que presenta la página: se describe para Google con `lead`. */
   service?: string;
+  /** Contenido propio debajo del texto (botones, un vídeo...). */
+  children?: React.ReactNode;
 }) {
   return (
     <header className="relative overflow-hidden bg-surface-dark pb-20 text-white sm:pb-28">
@@ -42,13 +45,14 @@ export default function PageHero({
         />
         {lead && (
           <p
-            className="hero-in mx-auto mt-6 max-w-[58ch] text-[16.5px] leading-relaxed text-mist-soft sm:text-[17.5px]"
+            className="hero-in mx-auto mt-6 max-w-[58ch] text-pretty text-[16.5px] leading-relaxed text-mist-soft sm:text-[17.5px]"
             style={{ "--d": "480ms" } as React.CSSProperties}
           >
             {lead}
           </p>
         )}
       </div>
+      {children}
     </header>
   );
 }

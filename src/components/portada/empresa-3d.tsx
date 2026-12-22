@@ -262,23 +262,32 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
   const current = places[active];
   return (
     <div className={s.stage} data-near={near || undefined} data-live>
-      <div ref={canvasRef} className={s.canvas} aria-hidden />
-      <div className={s.labels} role="group" aria-label={t("Áreas de la empresa", "Àrees de l'empresa", "Areas of the company")}>
-        {places.map((item, i) => (
-          <button
-            key={item.icon}
-            ref={(el) => {
-              labelRefs.current[i] = el;
-            }}
-            type="button"
-            className={s.label}
-            aria-pressed={i === active}
-            onClick={() => pick(i)}
-          >
-            <Icon name={item.icon} className={s.icon} />
-            <span>{t(item.place)}</span>
-          </button>
-        ))}
+      {/* Avisa de que la maqueta se toca. Dentro de un área o de la historia ya no hace falta. */}
+      <p className={s.hint} data-off={near || stop !== null || undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden>
+          <path d="M9 11.5V5a1.75 1.75 0 0 1 3.5 0v5.5m0-.5a1.6 1.6 0 0 1 3.2 0v1m0-.3a1.6 1.6 0 0 1 3.2 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 15.1a1.7 1.7 0 0 1 2.5-2.3L9 15" />
+        </svg>
+        {t("Mapa interactivo: pulsa un edificio o gíralo", "Mapa interactiu: polsa un edifici o gira'l", "Interactive map: tap a building or spin it")}
+      </p>
+      <div className={s.scene}>
+        <div ref={canvasRef} className={s.canvas} aria-hidden />
+        <div className={s.labels} role="group" aria-label={t("Áreas de la empresa", "Àrees de l'empresa", "Areas of the company")}>
+          {places.map((item, i) => (
+            <button
+              key={item.icon}
+              ref={(el) => {
+                labelRefs.current[i] = el;
+              }}
+              type="button"
+              className={s.label}
+              aria-pressed={i === active}
+              onClick={() => pick(i)}
+            >
+              <Icon name={item.icon} className={s.icon} />
+              <span>{t(item.place)}</span>
+            </button>
+          ))}
+        </div>
       </div>
       {/* Todo lo que se pulsa va en la ficha: lejos del menú y siempre en el mismo sitio. */}
       <div ref={panelRef} className={s.panel} aria-live={touched ? "polite" : "off"}>
@@ -360,7 +369,7 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
                 focusMain();
               }}
             >
-              {t("Ver todo", "Veure-ho tot", "See it all")}
+              {t("Volver atrás", "Tornar arrere", "Go back")}
             </button>
           </div>
         ) : (

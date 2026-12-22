@@ -169,7 +169,7 @@ export default async function ServiciosPage() {
                 </Link>
               </div>
               <Image
-                src={webProjects[0].desktop}
+                src={webProjects[0].desktop!}
                 alt={t(
                   `Web de ${webProjects[0].name}, hecha por EPSIG`,
                   `Web de ${webProjects[0].name}, feta per EPSIG`,

@@ -6,7 +6,8 @@ import HeroBackdrop from "@/components/hero-backdrop";
 import Link from "@/components/link";
 import SectionHeading from "@/components/section-heading";
 import CtaBand from "@/components/sections/cta-band";
-import AppScreen from "@/components/software/app-screen";
+import CampingAppVideo from "@/components/software/camping-app-video";
+import LoopVideo from "@/components/loop-video";
 import SplitText, { type Segment } from "@/components/split-text";
 import { getT, pageMetadata } from "@/lib/i18n-server";
 import type { Localized } from "@/lib/i18n";
@@ -166,17 +167,9 @@ export default async function CampingElectricityPage() {
               </Link>
             </div>
           </div>
-          <AppScreen
-            preload
-            src="/software/app-camping-consumo-electrico-parcela.webp"
-            width={1920}
-            height={1080}
-            alt={t(
-              "Control eléctrico de una parcela de camping: vatios, amperios, kWh, ticket de consumo y gráfico",
-              "Control elèctric d'una parcel·la de càmping: watts, ampers, kWh, tiquet de consum i gràfic",
-              "Electricity control for a campsite pitch: watts, amps, kWh, consumption ticket and chart",
-            )}
-          />
+          <div className="min-w-0">
+            <CampingAppVideo inicio={14.8} poster="/software/app-camping-consumo-electrico-parcela.webp" />
+          </div>
         </div>
       </header>
 
@@ -221,19 +214,6 @@ export default async function CampingElectricityPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-          <div className="mt-8">
-            <AppScreen
-              src="/software/app-camping-tarifas-kwh-amperios.webp"
-              width={1760}
-              height={680}
-              wide
-              alt={t(
-                "Tarifas de electricidad del camping: por kWh con kWh gratuitos y planas de 6, 10 y 16 amperios",
-                "Tarifes d'electricitat del càmping: per kWh amb kWh gratuïts i planes de 6, 10 i 16 ampers",
-                "Campsite electricity rates: by kWh with free kWh, and flat rates for 6, 10 and 16 amps",
-              )}
-            />
           </div>
         </div>
       </section>
@@ -295,14 +275,17 @@ export default async function CampingElectricityPage() {
               {t("Ver el software de gestión de campings completo", "Veure el programari de gestió de càmpings complet", "See the complete campsite management software")}
             </Link>
           </div>
-          <AppScreen
-            src="/software/app-camping-parcelas-shelly.webp"
-            width={1760}
-            height={680}
-            alt={t(
-              "Lista de parcelas del camping con el dispositivo Shelly Pro 4PM y el canal asignado a cada una",
-              "Llista de parcel·les del càmping amb el dispositiu Shelly Pro 4PM i el canal assignat a cadascuna",
-              "List of campsite pitches with the Shelly Pro 4PM device and channel assigned to each",
+          <LoopVideo
+            sources={[{ src: "/software/camper-shelly-demo-1080p.mp4", type: "video/mp4" }]}
+            sizes="(min-width: 1024px) 640px, 95vw"
+            poster="/software/app-camping-tarifas-shelly.webp"
+            from={23.5}
+            to={26.1}
+            ratio="16 / 9"
+            label={t(
+              "Ajustes de la app: parcelas con su dispositivo Shelly y su canal, y tarifas de electricidad",
+              "Ajustos de l'app: parcel·les amb el seu dispositiu Shelly i el seu canal, i tarifes d'electricitat",
+              "App settings: pitches with their Shelly device and channel, and electricity rates",
             )}
           />
         </div>

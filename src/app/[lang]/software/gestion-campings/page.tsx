@@ -7,7 +7,7 @@ import TiltCard from "@/components/tilt-card";
 import CtaBand from "@/components/sections/cta-band";
 import SplitText, { type Segment } from "@/components/split-text";
 import Icon from "@/components/icons";
-import AppScreen from "@/components/software/app-screen";
+import LoopVideo from "@/components/loop-video";
 import Faq from "@/components/faq";
 import Link from "@/components/link";
 import { SoftwareSchema } from "@/components/structured-data";
@@ -231,7 +231,7 @@ export default async function CampingSoftwarePage() {
         screenshots={[
           "/software/app-camping-consumo-electrico-parcela.webp",
           "/software/app-camping-informe-caja.webp",
-          "/software/app-camping-tarifas-kwh-amperios.webp",
+          "/software/app-camping-tarifas-shelly.webp",
         ]}
         video={{
           name: t("Demo del software de gestión de campings", "Demo del programari de gestió de càmpings", "Campsite management software demo"),
@@ -423,11 +423,14 @@ export default async function CampingSoftwarePage() {
                 {t("Cómo funciona el control eléctrico para campings", "Com funciona el control elèctric per a càmpings", "How campsite electricity control works")}
               </Link>
             </div>
-            <AppScreen
-              src="/software/app-camping-consumo-electrico-parcela.webp"
-              width={1920}
-              height={1080}
-              alt={t(
+            <LoopVideo
+              sources={[{ src: "/software/camper-shelly-demo-1080p.mp4", type: "video/mp4" }]}
+              sizes="(min-width: 1024px) 640px, 95vw"
+              poster="/software/app-camping-consumo-electrico-parcela.webp"
+              from={14.8}
+              to={20.3}
+              ratio="16 / 9"
+              label={t(
                 "Ficha de una parcela en el software de camping: datos del cliente, vatios, amperios, kWh, ticket de consumo y gráfico",
                 "Fitxa d'una parcel·la en el programari de càmping: dades del client, watts, ampers, kWh, tiquet de consum i gràfic",
                 "Pitch record in the campsite software: guest details, watts, amps, kWh, consumption ticket and chart",
@@ -447,11 +450,14 @@ export default async function CampingSoftwarePage() {
                 )}
               </p>
             </div>
-            <AppScreen
-              src="/software/app-camping-informe-caja.webp"
-              width={1760}
-              height={990}
-              alt={t(
+            <LoopVideo
+              sources={[{ src: "/software/camper-shelly-demo-1080p.mp4", type: "video/mp4" }]}
+              sizes="(min-width: 1024px) 640px, 95vw"
+              poster="/software/app-camping-informe-caja.webp"
+              from={20.7}
+              to={23.2}
+              ratio="16 / 9"
+              label={t(
                 "Resumen de caja del software de camping con el total cobrado, efectivo, tarjeta y exportación a CSV y PDF",
                 "Resum de caixa del programari de càmping amb el total cobrat, efectiu, targeta i exportació a CSV i PDF",
                 "Cash summary in the campsite software with total collected, cash, card and CSV and PDF export",

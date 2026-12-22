@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/page-hero";
 import Reveal from "@/components/reveal";
-import SectionHeading from "@/components/section-heading";
 import { DetailRows, RelatedSection, type DetailItem, type DetailLink } from "@/components/detail-sections";
+import Link from "@/components/link";
 import Faq from "@/components/faq";
 import CtaBand from "@/components/sections/cta-band";
-import StyleDemo from "@/components/web/style-demo";
-import { webProjects } from "@/lib/web-projects";
+import LoopVideo from "@/components/loop-video";
+import type { Segment } from "@/components/split-text";
+import { BOOKING_URL } from "@/lib/booking";
+import { videoSources, webProjects } from "@/lib/web-projects";
 import type { Localized } from "@/lib/i18n";
 import { getT, pageMetadata } from "@/lib/i18n-server";
 
@@ -139,88 +141,83 @@ export default async function WebDesignPage() {
         path="/servicios/diseno-web"
         service={t("Diseño web a medida", "Disseny web a mida", "Custom web design")}
         eyebrow={t("Diseño web", "Disseny web", "Web design")}
-        title={t("Una web que se parece a tu empresa", "Una web que s'assembla a la teua empresa", "A website that looks like your business")}
-        lead={t(
-          "Hacemos páginas web personalizadas, interactivas y animadas, adaptadas a lo que haces y a quién te compra.",
-          "Fem pàgines web personalitzades, interactives i animades, adaptades al que fas i a qui et compra.",
-          "We build personalised, interactive and animated websites, shaped around what you do and who buys from you.",
+        title={t<Segment[]>(
+          ["Páginas web que", { text: "da gusto visitar.", className: "text-shine" }],
+          ["Pàgines web que", { text: "dona gust visitar.", className: "text-shine" }],
+          ["Websites people", { text: "enjoy visiting.", className: "text-shine" }],
         )}
-      />
-
-      <section className="bg-surface py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading
-            eyebrow={t("Pruébalo", "Prova-ho", "Try it")}
-            title={t("Elige un negocio y mira cómo cambia", "Tria un negoci i mira com canvia", "Choose a business and watch it change")}
-            body={t(
-              "Cambian los colores, la letra, el movimiento y lo que el cliente puede hacer.",
-              "Canvien els colors, la lletra, el moviment i el que el client pot fer.",
-              "The colours, the type, the movement and what customers can do all change.",
-            )}
-            align="left"
-            className="mb-10"
-          />
-          <StyleDemo />
+        lead={t(
+          "Diseñamos la tuya a medida, con movimiento y detalles que invitan a quedarse. Tú nos cuentas cómo es tu negocio y nosotros nos ocupamos del resto.",
+          "Dissenyem la teua a mida, amb moviment i detalls que conviden a quedar-se. Tu ens contes com és el teu negoci i nosaltres ens ocupem de la resta.",
+          "We design yours from scratch, with movement and details that make people want to stay. You tell us about your business and we take care of the rest.",
+        )}
+      >
+        <div className="hero-in relative mt-9 flex flex-wrap justify-center gap-3 px-6" style={{ "--d": "600ms" } as React.CSSProperties}>
+          <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary">
+            {t("Cuéntanos tu idea", "Conta'ns la teua idea", "Tell us your idea")}
+          </a>
+          <a href="#trabajos" className="btn btn-ghost">
+            {t("Ver webs reales", "Veure webs reals", "See real websites")}
+          </a>
         </div>
-      </section>
+      </PageHero>
 
-      <section className="section-tint overflow-hidden py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading
-            eyebrow={t("Trabajos", "Treballs", "Our work")}
-            title={t("Webs que ya están funcionando", "Webs que ja estan funcionant", "Websites already up and running")}
-            align="left"
-          />
-          <div className="flex flex-col gap-24">
+      {/* El primer vídeo sube sobre la cabecera: una web real se ve nada más entrar. */}
+      <section id="trabajos" className="relative -mt-12 scroll-mt-28 sm:-mt-16 pb-20 sm:pb-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+          <h2 className="sr-only">{t("Webs que hemos hecho", "Webs que hem fet", "Websites we've made")}</h2>
+          <div className="flex flex-col gap-24 sm:gap-32">
             {webProjects.map((project) => (
-              <article key={project.name} className="grid grid-cols-1 items-center gap-x-14 gap-y-10 lg:grid-cols-[1.5fr_1fr]">
-                <Reveal>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener"
-                    className="group relative block pr-[13%] pb-10"
-                    aria-label={t(`Visitar la web de ${project.name}`, `Visitar la web de ${project.name}`, `Visit the ${project.name} website`)}
-                  >
-                    <Image
-                      src={project.desktop}
-                      alt={t(
-                        `Portada de la web de ${project.name} en un ordenador`,
-                        `Portada de la web de ${project.name} en un ordinador`,
-                        `${project.name} home page on a computer`,
-                      )}
-                      sizes="(min-width: 1024px) 640px, 92vw"
-                      className="w-full rounded-xl shadow-[0_30px_70px_-34px_rgba(11,18,32,.6)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1 motion-reduce:transform-none"
-                    />
+              <article key={project.name}>
+                <Reveal className="relative" direction={project.own ? "up" : "none"}>
+                  <LoopVideo
+                    sources={videoSources(project.video)}
+                    poster={project.poster}
+                    sizes="(min-width: 1152px) 1104px, 95vw"
+                    eager={!project.own}
+                    ratio="16 / 10"
+                    address={project.url.replace("https://", "")}
+                    label={t(
+                      `Recorrido en vídeo por la web de ${project.name}`,
+                      `Recorregut en vídeo per la web de ${project.name}`,
+                      `Video tour of the ${project.name} website`,
+                    )}
+                  />
+                  {project.mobile && (
                     <Image
                       src={project.mobile}
-                      alt={t(
-                        `La web de ${project.name} en un móvil`,
-                        `La web de ${project.name} en un mòbil`,
-                        `${project.name} website on a phone`,
-                      )}
-                      sizes="(min-width: 1024px) 150px, 24vw"
-                      className="absolute right-0 bottom-0 w-[23%] rounded-[14px] border-4 border-ink shadow-[0_24px_50px_-20px_rgba(11,18,32,.7)] transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-3 motion-reduce:transform-none"
+                      alt={t(`La web de ${project.name} en un móvil`, `La web de ${project.name} en un mòbil`, `${project.name} website on a phone`)}
+                      sizes="190px"
+                      className="absolute right-6 -bottom-14 hidden w-[17%] rounded-[20px] border-[5px] border-ink shadow-[0_30px_60px_-20px_rgba(11,18,32,.8)] md:block"
                     />
-                  </a>
+                  )}
                 </Reveal>
-                <div>
-                  <h3 className="text-[28px] leading-tight text-ink sm:text-[34px]">{project.name}</h3>
-                  <p className="mt-1 text-[15px] font-semibold text-primary">{t(project.sector)}</p>
-                  <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-ink-soft">{t(project.body)}</p>
-                  <ul className="mt-6 border-t border-line">
-                    {project.points.map((point) => (
-                      <li key={point.es} className="border-b border-line py-3 text-[15px] text-ink">
-                        {t(point)}
-                      </li>
-                    ))}
-                  </ul>
-                  <a href={project.url} target="_blank" rel="noopener" className="btn btn-dark mt-8">
-                    {t(`Visitar ${project.name}`, `Visitar ${project.name}`, `Visit ${project.name}`)}
-                    <span className="btn-arrow" aria-hidden>
-                      →
-                    </span>
-                  </a>
+                <div className={`mt-9 grid grid-cols-1 gap-x-14 gap-y-7 md:mt-10 md:grid-cols-[1.1fr_1fr] ${project.mobile ? "md:pr-[24%]" : ""}`}>
+                  <div>
+                    <h3 className="text-[28px] leading-tight text-ink sm:text-[34px]">{project.name}</h3>
+                    <p className="mt-1 text-[15px] font-semibold text-primary">{t(project.sector)}</p>
+                    <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-ink-soft">{t(project.body)}</p>
+                  </div>
+                  <div>
+                    <ul className="border-t border-line">
+                      {project.points.map((point) => (
+                        <li key={point.es} className="border-b border-line py-3 text-[15px] text-ink">
+                          {t(point)}
+                        </li>
+                      ))}
+                    </ul>
+                    {project.own ? (
+                      <Link href="/" className="btn btn-dark mt-7">
+                        {t("Probar la portada", "Provar la portada", "Try the home page")}
+                        <span className="btn-arrow" aria-hidden>→</span>
+                      </Link>
+                    ) : (
+                      <a href={project.url} target="_blank" rel="noopener" className="btn btn-dark mt-7">
+                        {t(`Visitar ${project.name}`, `Visitar ${project.name}`, `Visit ${project.name}`)}
+                        <span className="btn-arrow" aria-hidden>→</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
