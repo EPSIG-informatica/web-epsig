@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { bookSlot, getBookingSlots } from "@/lib/odoo-booking";
+import { enrichBookingLead, type LeadOrigin } from "@/lib/odoo";
 import { clientIp, hit } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { site } from "@/lib/site";
@@ -35,6 +36,26 @@ function allowedOrigin(request: Request) {
   } catch {
     return false;
   }
+}
+
+// Origen de la visita enviado por la página (mismas reglas que el formulario de contacto): solo
+// cadenas cortas de los campos conocidos; fuente, medio y campaña con caracteres de UTM, porque
+// crean registros en Odoo si no existen.
+const ORIGIN_FIELDS = ["source", "medium", "campaign", "term", "content", "gclid", "referrer", "landing", "firstVisit", "formPage"] as const;
+const UTM_RECORD_FIELDS = new Set<string>(["source", "medium", "campaign"]);
+const utmPattern = /^[\p{L}\p{N} ._+:/-]{1,80}$/u;
+
+function parseOrigin(value: unknown): LeadOrigin {
+  if (!value || typeof value !== "object") return {};
+  const data = value as Record<string, unknown>;
+  const origin: LeadOrigin = {};
+  for (const field of ORIGIN_FIELDS) {
+    const v = clean(data[field]).slice(0, 300);
+    if (!v) continue;
+    if (UTM_RECORD_FIELDS.has(field) && !utmPattern.test(v)) continue;
+    origin[field] = v;
+  }
+  return origin;
 }
 
 const clean = (value: unknown) => (typeof value === "string" ? value.replace(/[\u0000-\u001F\u007F\u2028\u2029]+/g, " ").trim() : "");
@@ -106,6 +127,9 @@ export async function POST(request: Request) {
   const email = clean(body.email).slice(0, 200);
   const phone = clean(body.phone).slice(0, 40);
   const datetime = clean(body.datetime);
+  const company = clean(body.company).slice(0, 160);
+  // El motivo admite saltos de línea.
+  const topic = typeof body.topic === "string" ? body.topic.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "").trim().slice(0, 2000) : "";
   if (!name || !email || !phone || !datetime) return fail(400, t("Faltan campos obligatorios.", "Falten camps obligatoris.", "Some required fields are missing."));
   if (body.privacy !== "on" && body.privacy !== true) {
     return fail(400, t("Debes aceptar la política de privacidad.", "Has d'acceptar la política de privacitat.", "You must accept the privacy policy."));
@@ -130,8 +154,21 @@ export async function POST(request: Request) {
     // Solo se reservan huecos que Odoo da ahora mismo como libres.
     const slot = datetimePattern.test(datetime) ? (await getBookingSlots({ fresh: true })).find((s) => s.datetime === datetime) : undefined;
     if (!slot) return taken();
-    const result = await bookSlot({ datetime, duration: slot.duration, name, email, phone });
-    if (result.ok) return NextResponse.json({ ok: true });
+    const result = await bookSlot({ datetime, duration: slot.duration, name, email, phone, company, topic });
+    if (result.ok) {
+      // Tras responder: la oportunidad que crea Odoo se completa con el origen de la visita.
+      const { eventToken } = result;
+      const origin = parseOrigin(body.origin);
+      const lang = isLocale(body.lang) ? body.lang : undefined;
+      if (eventToken) {
+        after(() =>
+          enrichBookingLead({ eventToken, origin, lang }).catch((err) =>
+            console.error("[reunion] No se pudo completar la oportunidad:", err instanceof Error ? err.message : err),
+          ),
+        );
+      }
+      return NextResponse.json({ ok: true });
+    }
     console.error("[reunion] Odoo no aceptó la reserva:", result.reason, result.detail);
     return result.reason === "taken" ? taken() : fail(502, unavailable(t));
   } catch (err) {
