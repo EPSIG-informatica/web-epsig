@@ -9,6 +9,9 @@
   user-select: none;
 }
 .fallback {
+  display: grid;
+  height: 100%;
+  align-content: center;
   padding: 24px 0;
 }
 

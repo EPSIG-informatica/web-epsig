@@ -1036,3 +1036,7 @@ footer {
     transform: scaleX(0);
   }
 }
+/* Sin aceleración por hardware el mapa 3D se cambia por un dibujo: sobra el aviso de que se puede tocar. */
+#odoo:has([data-sin-mapa]) .map-hint {
+  display: none;
+}

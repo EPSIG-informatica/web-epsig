@@ -260,7 +260,7 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
     return () => window.clearTimeout(id);
   }, [active, touched]);
 
-  if (failed) return <div className={s.fallback}>{fallback}</div>;
+  if (failed) return <div className={s.fallback} data-sin-mapa>{fallback}</div>;
 
   const current = places[active];
   return (
