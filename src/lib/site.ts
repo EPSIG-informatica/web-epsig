@@ -700,13 +700,22 @@ export function telHref(phone: string) {
 
 // Software propio
 export const software = {
+  gestionCampings: {
+    href: "/software/gestion-campings",
+    title: { es: "Software de gestión de campings", ca: "Programari de gestió de càmpings", en: "Campsite management software" },
+    summary: {
+      es: "Check-in, clientes, parcelas, electricidad y caja en un solo panel.",
+      ca: "Check-in, clients, parcel·les, electricitat i caixa en un sol panell.",
+      en: "Check-in, guests, pitches, electricity and till in a single dashboard.",
+    },
+  },
   camping: {
     href: "/software/control-electrico-camping",
     title: { es: "Control eléctrico para campings", ca: "Control elèctric per a càmpings", en: "Electrical control for campsites" },
     summary: {
-      es: "Check-in, clientes, electricidad por parcela, tickets y caja en un solo panel.",
-      ca: "Check-in, clients, electricitat per parcel·la, tiquets i caixa en un sol panell.",
-      en: "Check-in, guests, electricity per pitch, tickets and till in a single dashboard.",
+      es: "Consumo de cada parcela, tarifas por kWh o por amperios y ticket de luz.",
+      ca: "Consum de cada parcel·la, tarifes per kWh o per ampers i tiquet de llum.",
+      en: "Consumption per pitch, rates by kWh or by amp, and electricity tickets.",
     },
   },
   viviendas: {
@@ -859,9 +868,14 @@ export const primaryNav: NavLink[] = [
         description: { es: "Software propio y conectores", ca: "Programari propi i connectors", en: "Our own software and connectors" },
       },
       {
+        label: software.gestionCampings.title,
+        href: software.gestionCampings.href,
+        description: { es: "Recepción, parcelas, luz y caja", ca: "Recepció, parcel·les, llum i caixa", en: "Reception, pitches, electricity and till" },
+      },
+      {
         label: software.camping.title,
         href: software.camping.href,
-        description: { es: "CRM para campings: parcelas, luz y caja", ca: "CRM per a càmpings: parcel·les, llum i caixa", en: "CRM for campsites: pitches, electricity and till" },
+        description: { es: "Contador y tarifas de luz por parcela", ca: "Comptador i tarifes de llum per parcel·la", en: "Metering and electricity rates per pitch" },
       },
       {
         label: software.viviendas.title,
@@ -944,6 +958,7 @@ export const footerNav: Record<"servicios" | "software" | "asesoria" | "financia
     { label: { es: "Diseño web a medida", ca: "Disseny web a mida", en: "Custom web design" }, href: "/servicios/diseno-web" },
   ],
   software: [
+    { label: software.gestionCampings.title, href: software.gestionCampings.href },
     { label: software.camping.title, href: software.camping.href },
     { label: software.viviendas.title, href: software.viviendas.href },
     { label: software.eptime.title, href: software.eptime.href },

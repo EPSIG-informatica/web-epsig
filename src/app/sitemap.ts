@@ -16,6 +16,7 @@ const routes = [
   "/laboral",
   "/fiscal-contable",
   "/software",
+  "/software/gestion-campings",
   "/software/control-electrico-camping",
   "/software/viviendas-tuteladas",
   "/software/control-de-fichajes",

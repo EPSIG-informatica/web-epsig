@@ -9,7 +9,7 @@ import { getT } from "@/lib/i18n-server";
 export default async function SoftwareSpotlight() {
   const t = await getT();
   const cards = [
-    { item: software.camping, cta: t("Descubrir", "Descobrir", "Discover"), art: <CampingArt /> },
+    { item: software.gestionCampings, cta: t("Descubrir", "Descobrir", "Discover"), art: <CampingArt /> },
     { item: software.viviendas, cta: t("Ver el software", "Veure el software", "See the software"), art: <HousingArt /> },
     { item: software.eptime, cta: t("Ver EpTime", "Veure EpTime", "See EpTime"), art: <TimeArt /> },
     { item: software.conectores, cta: t("Ver conectores", "Veure connectors", "See connectors"), art: <ConnectorArt /> },

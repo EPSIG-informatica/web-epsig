@@ -12,9 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/software", {
     title: t("Software de gestión a medida para empresas", "Programari de gestió a mida per a empreses", "Custom Business Management Software"),
     description: t(
-      "Software propio: control eléctrico para campings, viviendas tuteladas, control de fichajes con EpTime y conectores para Fourvenues, Ágora, Sage y FACe.",
-      "Programari propi: control elèctric per a càmpings, habitatges tutelats, control de fitxatges amb EpTime i connectors per a Fourvenues, Ágora, Sage i FACe.",
-      "Our own software: electricity management for campsites, supported housing management, EpTime time tracking and connectors for Fourvenues, Ágora, Sage and FACe.",
+      "Software propio: gestión de campings, viviendas tuteladas, control de fichajes con EpTime y conectores para Fourvenues, Ágora, Sage y FACe.",
+      "Programari propi: gestió de càmpings, habitatges tutelats, control de fitxatges amb EpTime i connectors per a Fourvenues, Ágora, Sage i FACe.",
+      "Our own software: campsite management, supported housing management, EpTime time tracking and connectors for Fourvenues, Ágora, Sage and FACe.",
     ),
   });
 }
@@ -29,10 +29,10 @@ export default async function SoftwarePage() {
 
   const products = [
     {
-      href: software.camping.href,
+      href: software.gestionCampings.href,
       icon: "bolt",
       label: t("Campings", "Càmpings", "Campsites"),
-      title: t(software.camping.title),
+      title: t(software.gestionCampings.title),
       body: t(
         "Un CRM para la recepción de tu camping: check-in, clientes, electricidad por parcela, tickets de luz, horarios, gráficos e informes de caja en un solo panel.",
         "Un CRM per a la recepció del teu càmping: check-in, clients, electricitat per parcel·la, tiquets de llum, horaris, gràfics i informes de caixa en un sol panell.",

@@ -109,3 +109,54 @@ export async function ServiceSchema({ path, name, description }: { path: string;
     />
   );
 }
+
+/** Programa propio con su vídeo de demostración (JSON-LD `SoftwareApplication` + `VideoObject`). */
+export async function SoftwareSchema({
+  path,
+  name,
+  description,
+  features,
+  screenshots,
+  video,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  features: string[];
+  screenshots: string[];
+  video: { name: string; description: string; file: string; poster: string; uploadDate: string; duration: string };
+}) {
+  const lang = await getLang();
+  const url = absoluteUrl(path, lang);
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": `${url}#software`,
+            name,
+            description,
+            url,
+            applicationCategory: "BusinessApplication",
+            featureList: features,
+            screenshot: screenshots.map((src) => `${site.url}${src}`),
+            provider: { "@id": orgId },
+          },
+          {
+            "@type": "VideoObject",
+            "@id": `${url}#video`,
+            name: video.name,
+            description: video.description,
+            thumbnailUrl: `${site.url}${video.poster}`,
+            contentUrl: `${site.url}${video.file}`,
+            uploadDate: video.uploadDate,
+            duration: video.duration,
+            publisher: { "@id": orgId },
+          },
+        ],
+      }}
+    />
+  );
+}

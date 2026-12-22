@@ -27,7 +27,7 @@ Antes de subir cambios: `npm run lint` y `npm run build` sin errores.
   - `/servicios` y sus subpáginas: `odoo`, `consultoria-empresarial`, `transformacion-digital` y
     `proteccion-del-negocio` (ciberseguridad).
   - Asesoría: `/economico-financiero`, `/laboral`, `/fiscal-contable`.
-  - `/software` y sus subpáginas: `control-electrico-camping`, `viviendas-tuteladas`, `conectores`.
+  - `/software` y sus subpáginas: `gestion-campings`, `control-electrico-camping`, `viviendas-tuteladas`, `conectores`.
   - `/kit-digital` y `/kit-consulting`, con una página por categoría (`[slug]`).
   - Páginas legales (`/aviso-legal`, `/politica-de-privacidad`, `/politica-de-cookies`).
 - `src/app/` (raíz) — `sitemap.ts`, `robots.ts`, iconos y la API.
@@ -39,7 +39,7 @@ Antes de subir cambios: `npm run lint` y `npm run build` sin errores.
   `description` = subtítulo del desplegable) y `footerNav` (pie de página).
 - `src/components/` — componentes compartidos (menú, pie, secciones de la home, formulario,
   banner de cookies, Google Analytics...).
-- `public/software/` — vídeo y póster de la app de campings (grabados con datos de demostración).
+- `public/software/` — vídeo, póster y capturas de la app de campings (grabados con datos de demostración).
 - `next.config.ts` — cabeceras de seguridad (CSP, HSTS...) y redirecciones de las URLs de la
   antigua web WordPress.
 - `server.js` — fichero de arranque para Plesk (equivale a `next start`).
@@ -114,7 +114,7 @@ compilar.
 - [ ] *Ejecutar script* → `test-odoo`: crea una oportunidad de prueba en el CRM (bórrala después).
 - [ ] Enviar el formulario de `/contacto` y comprobar que llega el correo a `CONTACT_TO` y la
       confirmación al remitente.
-- [ ] Navegar por el menú, abrir el vídeo de `/software/control-electrico-camping` y aceptar /
+- [ ] Navegar por el menú, abrir el vídeo de `/software/gestion-campings` y aceptar /
       rechazar el banner de cookies.
 - [ ] Probar un par de URLs antiguas de WordPress (p. ej. `/acerca-de`) y ver que redirigen.
 - [ ] Google Search Console: verificar el dominio y enviar `https://epsigconsultores.com/sitemap.xml`.

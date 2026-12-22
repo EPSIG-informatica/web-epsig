@@ -39,6 +39,7 @@ const enSegments: Record<string, string> = {
   "economico-financiero": "financial-advisory",
   laboral: "employment-advisory",
   "fiscal-contable": "tax-accounting-advisory",
+  "gestion-campings": "campsite-management-software",
   "control-electrico-camping": "campsite-electricity-management",
   "viviendas-tuteladas": "supported-housing",
   "control-de-fichajes": "time-tracking",
