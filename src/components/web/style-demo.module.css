@@ -1,0 +1,214 @@
+/* Demostración de /servicios/diseno-web: una misma web con tres personalidades. */
+.site {
+  display: grid;
+  min-height: 460px;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 24px 32px;
+  animation: enter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.copy {
+  min-width: 0;
+}
+.art {
+  width: 100%;
+  max-width: 210px;
+  margin-inline: auto;
+}
+.title {
+  margin: 0;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: 14px;
+  max-width: 38ch;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.options button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.options button:active {
+  transform: scale(0.97);
+}
+.question {
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.answer {
+  margin-top: 16px;
+  min-height: 1.6em;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .site {
+    min-height: 480px;
+    grid-template-columns: 1.15fr 1fr;
+    padding: 48px 56px;
+  }
+  .art {
+    max-width: 320px;
+  }
+}
+
+/* Restaurante: oscuro, cálido y con serifa. */
+.restaurante {
+  background: #24130f;
+  color: #fbeedd;
+}
+.restaurante .title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 54px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.restaurante .lead {
+  color: #dfc4ab;
+}
+.restaurante .options button {
+  border: 1px solid #7a4d35;
+  border-radius: 999px;
+}
+.restaurante .options button[aria-pressed="true"] {
+  border-color: #eeb05a;
+  background: #eeb05a;
+  color: #24130f;
+}
+.restaurante .answer {
+  color: #eeb05a;
+}
+.steam {
+  stroke-dasharray: 22 40;
+  animation: steam 3.4s linear infinite;
+}
+
+/* Clínica: clara, redonda y en calma. */
+.clinica {
+  background: #e6f4ee;
+  color: #10372f;
+}
+.clinica .title {
+  font-family: var(--font-sans);
+  font-size: clamp(31px, 4.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.clinica .lead {
+  color: #3c6359;
+}
+.clinica .options button {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: #fff;
+}
+.clinica .options button[aria-pressed="true"] {
+  background: #14705c;
+  color: #fff;
+}
+.clinica .answer {
+  color: #14705c;
+}
+.breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: breath 5s ease-in-out infinite alternate;
+}
+
+/* Taller: contraste, mayúsculas y aristas. */
+.taller {
+  background: #f7c51e;
+  color: #161616;
+}
+.taller .title {
+  font-size: clamp(35px, 5.2vw, 58px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.taller .lead {
+  color: #3a3000;
+}
+.taller .options button {
+  border: 2px solid #161616;
+  font-weight: 600;
+}
+.taller .options button[aria-pressed="true"] {
+  background: #161616;
+  color: #f7c51e;
+}
+.gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: turn 16s linear infinite;
+}
+.gearBack {
+  animation-duration: 10.67s;
+  animation-direction: reverse;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .restaurante .options button:hover {
+    border-color: #eeb05a;
+  }
+  .clinica .options button:hover {
+    border-color: #14705c;
+  }
+  .taller .options button:not([aria-pressed="true"]):hover {
+    background: #e5b10a;
+  }
+}
+
+@keyframes enter {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes steam {
+  to {
+    stroke-dashoffset: -62;
+  }
+}
+@keyframes breath {
+  from {
+    transform: scale(0.9);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site,
+  .steam,
+  .breath,
+  .gear {
+    animation: none;
+  }
+}

@@ -11,6 +11,7 @@ const routes = [
   "/servicios/consultoria-empresarial",
   "/servicios/transformacion-digital",
   "/servicios/proteccion-del-negocio",
+  "/servicios/diseno-web",
   "/economico-financiero",
   "/laboral",
   "/fiscal-contable",

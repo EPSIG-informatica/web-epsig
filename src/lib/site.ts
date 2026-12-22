@@ -824,6 +824,11 @@ export const primaryNav: NavLink[] = [
         description: { es: "Implantación completa", ca: "Implantació completa", en: "Full implementation" },
       },
       {
+        label: { es: "Diseño web", ca: "Disseny web", en: "Web design" },
+        href: "/servicios/diseno-web",
+        description: { es: "A medida, interactivo y animado", ca: "A mida, interactiu i animat", en: "Custom, interactive and animated" },
+      },
+      {
         label: pillars[0].title,
         href: "/servicios/consultoria-empresarial",
         description: {
@@ -936,6 +941,7 @@ export const footerNav: Record<"servicios" | "software" | "asesoria" | "financia
       label: { es: "Ciberseguridad y Protección del Negocio", ca: "Ciberseguretat i Protecció del Negoci", en: "Cybersecurity and Business Protection" },
       href: "/servicios/proteccion-del-negocio",
     },
+    { label: { es: "Diseño web a medida", ca: "Disseny web a mida", en: "Custom web design" }, href: "/servicios/diseno-web" },
   ],
   software: [
     { label: software.camping.title, href: software.camping.href },

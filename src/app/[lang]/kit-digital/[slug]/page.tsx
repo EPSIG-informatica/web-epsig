@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CatalogDetail from "@/components/catalog-detail";
+import Link from "@/components/link";
 import ProgramStatus from "@/components/program-status";
 import { kitDigitalCategories, programStatus, site } from "@/lib/site";
 import { getT, pageMetadata } from "@/lib/i18n-server";
@@ -45,7 +46,19 @@ export default async function KitDigitalCategoryPage({
       price={t(category.priceFrom)}
       backHref="/kit-digital"
       backLabel={t("Ver todas las categorías de Kit Digital", "Veure totes les categories de Kit Digital", "See all Kit Digital categories")}
-      notice={<ProgramStatus program="Kit Digital" open={programStatus.kitDigital} compact />}
+      notice={
+        <>
+          <ProgramStatus program="Kit Digital" open={programStatus.kitDigital} compact />
+          {(slug === "sitioweb" || slug === "tienda-online") && (
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
+              {t("También la hacemos sin ayudas:", "També la fem sense ajudes:", "We also build it without funding:")}{" "}
+              <Link href="/servicios/diseno-web" className="font-semibold text-primary underline underline-offset-4">
+                {t("ver diseño web a medida", "veure disseny web a mida", "see custom web design")}
+              </Link>
+            </p>
+          )}
+        </>
+      }
       ctaTitle={t("¿Te interesa esta solución?", "T'interessa esta solució?", "Interested in this solution?")}
       ctaBody={t(
         "Te asesoramos sin compromiso y te avisamos en cuanto haya una nueva convocatoria de ayudas.",

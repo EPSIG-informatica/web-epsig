@@ -19,6 +19,7 @@ const pages: Record<string, { label: Localized; parent?: string }> = {
   "/servicios": { label: { es: "Servicios", ca: "Serveis", en: "Services" } },
   "/servicios/odoo": { label: { es: "Odoo ERP", ca: "Odoo ERP", en: "Odoo ERP" } },
   ...Object.fromEntries(odooZones.map((zone) => [`/servicios/odoo/${zone.slug}`, { label: zone.name }])),
+  "/servicios/diseno-web": { label: { es: "Diseño web", ca: "Disseny web", en: "Web design" } },
   ...Object.fromEntries(pillars.map((pillar) => [`/servicios/${pillar.slug}`, { label: pillar.title }])),
   ...Object.fromEntries(
     asesoriaAreas

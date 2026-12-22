@@ -35,6 +35,7 @@ const enSegments: Record<string, string> = {
   "consultoria-empresarial": "business-consulting",
   "transformacion-digital": "digital-transformation",
   "proteccion-del-negocio": "business-protection",
+  "diseno-web": "web-design",
   "economico-financiero": "financial-advisory",
   laboral: "employment-advisory",
   "fiscal-contable": "tax-accounting-advisory",
