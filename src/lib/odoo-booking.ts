@@ -15,8 +15,10 @@ const BASE = (process.env.ODOO_URL || "https://epsig-consultores.odoo.com").repl
 const TYPE_ID = Number(process.env.ODOO_BOOKING_TYPE_ID || 4);
 const STAFF_USER_ID = Number(process.env.ODOO_BOOKING_STAFF_ID || 2);
 const INVITE_TOKEN = process.env.ODOO_BOOKING_INVITE_TOKEN || "51dfa418466d419f84046fcb34dc1da7";
-/** Pregunta "Teléfono" de la cita en Odoo (campo question_<id> del formulario). */
+/** Preguntas de la cita en Odoo (campos question_<id> del formulario): teléfono, empresa y motivo. */
 const PHONE_QUESTION_ID = Number(process.env.ODOO_BOOKING_PHONE_QUESTION_ID || 1);
+const COMPANY_QUESTION_ID = Number(process.env.ODOO_BOOKING_COMPANY_QUESTION_ID || 2);
+const TOPIC_QUESTION_ID = Number(process.env.ODOO_BOOKING_TOPIC_QUESTION_ID || 3);
 export const BOOKING_TZ = "Europe/Madrid";
 const TIMEOUT_MS = 15_000;
 
@@ -109,8 +111,17 @@ export async function getBookingSlots({ fresh = false } = {}): Promise<BookingSl
   return slots.filter((s) => !taken.has(s.datetime));
 }
 
-export type BookingInput = { datetime: string; duration: number; name: string; email: string; phone: string };
-export type BookingResult = { ok: true } | { ok: false; reason: "taken" | "error"; detail?: string };
+export type BookingInput = {
+  datetime: string;
+  duration: number;
+  name: string;
+  email: string;
+  phone: string;
+  company?: string;
+  topic?: string;
+};
+/** `eventToken`: token de la cita creada en Odoo (el de /calendar/view/<token>). */
+export type BookingResult = { ok: true; eventToken?: string } | { ok: false; reason: "taken" | "error"; detail?: string };
 
 // Cookies de la respuesta ("session_id=...; Path=/; ..." → "session_id=...").
 function cookiesFrom(res: Response) {
@@ -153,6 +164,8 @@ export async function bookSlot(input: BookingInput): Promise<BookingResult> {
     name: input.name,
     email: input.email,
     [`question_${PHONE_QUESTION_ID}`]: input.phone,
+    [`question_${COMPANY_QUESTION_ID}`]: input.company ?? "",
+    [`question_${TOPIC_QUESTION_ID}`]: input.topic ?? "",
   });
   const submit = await fetch(new URL(action, BASE), {
     method: "POST",
@@ -171,7 +184,7 @@ export async function bookSlot(input: BookingInput): Promise<BookingResult> {
   // Reserva hecha: Odoo redirige a la ficha de la cita (/calendar/view/<token>).
   if (submit.status >= 300 && submit.status < 400 && location.includes("/calendar/view/")) {
     await rememberBooked(input.datetime);
-    return { ok: true };
+    return { ok: true, eventToken: location.match(/\/calendar\/view\/([\w-]+)/)?.[1] };
   }
   // Hueco ocupado entre medias: Odoo vuelve a la página de la cita con un estado de error.
   if (location.includes("state=failed")) return { ok: false, reason: "taken", detail: location };

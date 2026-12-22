@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import TurnstileWidget, { turnstileEnabled, type TurnstileStatus } from "@/components/turnstile-widget";
 import { useLang, useT } from "@/components/lang-provider";
 import { trackEvent } from "@/lib/analytics";
+import { originForSubmit } from "@/lib/attribution";
 import { holidays } from "@/lib/holidays";
 
 // Reserva de la reunión de diagnóstico: día → hora → datos → confirmación.
@@ -177,6 +178,7 @@ export default function BookingWidget() {
           ...fields,
           datetime: slot.datetime,
           lang,
+          origin: originForSubmit(),
           elapsed: startedAt.current ? Date.now() - startedAt.current : 0,
         }),
       });
@@ -261,6 +263,24 @@ export default function BookingWidget() {
           <Field label={t("Correo electrónico", "Correu electrònic", "Email")} name="email" type="email" autoComplete="email" />
           <Field label={t("Teléfono", "Telèfon", "Phone")} name="phone" type="tel" autoComplete="tel" />
         </div>
+        <Field label={t("Empresa", "Empresa", "Company")} name="company" autoComplete="organization" optional />
+        <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <span>
+            {t("¿De qué te gustaría hablar?", "De què t'agradaria parlar?", "What would you like to talk about?")}
+            <span className="font-normal text-ink-faint"> · {t("opcional", "opcional", "optional")}</span>
+          </span>
+          <textarea
+            name="topic"
+            rows={3}
+            maxLength={2000}
+            placeholder={t(
+              "Por ejemplo: queremos dejar las hojas de cálculo y llevar ventas y facturas en un solo sitio.",
+              "Per exemple: volem deixar els fulls de càlcul i portar vendes i factures en un sol lloc.",
+              "For example: we want to move off spreadsheets and run sales and invoices in one place.",
+            )}
+            className={`${inputClass} resize-y`}
+          />
+        </label>
 
         <label className="flex items-start gap-3 text-[13.5px] leading-snug text-ink-soft">
           <input type="checkbox" name="privacy" required className="mt-0.5 h-4 w-4 shrink-0 accent-primary" />
@@ -422,17 +442,34 @@ export default function BookingWidget() {
   );
 }
 
-function Field({ label, name, type = "text", autoComplete }: { label: string; name: string; type?: string; autoComplete?: string }) {
+function Field({
+  label,
+  name,
+  type = "text",
+  autoComplete,
+  optional = false,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  autoComplete?: string;
+  optional?: boolean;
+}) {
+  const t = useT();
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
       <span>
         {label}
-        <span className="text-accent-strong" aria-hidden>
-          {" "}
-          *
-        </span>
+        {optional ? (
+          <span className="font-normal text-ink-faint"> · {t("opcional", "opcional", "optional")}</span>
+        ) : (
+          <span className="text-accent-strong" aria-hidden>
+            {" "}
+            *
+          </span>
+        )}
       </span>
-      <input type={type} name={name} required autoComplete={autoComplete} className={inputClass} />
+      <input type={type} name={name} required={!optional} autoComplete={autoComplete} className={inputClass} />
     </label>
   );
 }

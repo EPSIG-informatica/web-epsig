@@ -202,3 +202,66 @@ export async function createLead(lead: LeadInput) {
   const created = (await call("crm.lead", "create", { vals_list: [vals] })) as number[];
   return created[0];
 }
+
+// ── Reservas de reunión (/reunion) ──
+
+/**
+ * Completa la oportunidad que Odoo crea al reservar la reunión (cita con «Crear oportunidades»):
+ * le añade las etiquetas, la fuente, el medio, la campaña y el origen de la visita, igual que a
+ * las del formulario de contacto. Sin clave de API no hace nada (la oportunidad queda como la crea Odoo).
+ */
+export async function enrichBookingLead({ eventToken, origin, lang }: { eventToken: string; origin: LeadOrigin; lang?: Locale }) {
+  if (!odooConfigured()) return;
+  const events = (await call("calendar.event", "search_read", {
+    domain: [["access_token", "=", eventToken]],
+    fields: ["opportunity_id"],
+    limit: 1,
+  })) as { opportunity_id: [number, string] | false }[];
+  const leadId = events[0]?.opportunity_id ? events[0].opportunity_id[0] : undefined;
+  if (!leadId) {
+    console.error("[odoo] La reserva no tiene oportunidad asociada (¿cita sin «Crear oportunidades»?)");
+    return;
+  }
+
+  const channel = inferChannel(origin);
+  const [tagId, meetingTagId, sourceId, mediumId, campaignId] = await Promise.all([
+    findOrCreate("crm.tag", process.env.ODOO_LEAD_TAG || "Web"),
+    findOrCreate("crm.tag", "Reunión web"),
+    channel.source ? findOrCreate("utm.source", channel.source) : undefined,
+    channel.medium ? findOrCreate("utm.medium", channel.medium) : undefined,
+    origin.campaign ? findOrCreate("utm.campaign", origin.campaign) : undefined,
+  ]);
+
+  const rows: [string, string | undefined][] = [
+    ["Idioma de la web", lang ? { es: "castellano", ca: "valenciano", en: "inglés" }[lang] : undefined],
+    ["Página de la reserva", origin.formPage],
+    ["Primera página visitada", origin.landing],
+    ["Primera visita", origin.firstVisit],
+    ["Procedencia", origin.referrer],
+    ["Fuente / medio", channel.source || channel.medium ? `${channel.source ?? "-"} / ${channel.medium ?? "-"}` : undefined],
+    ["Campaña", origin.campaign],
+    ["Término", origin.term],
+    ["Contenido", origin.content],
+    ["Google Ads (gclid)", origin.gclid],
+  ];
+  const [lead] = (await call("crm.lead", "read", { ids: [leadId], fields: ["description"] })) as { description: string | false }[];
+  const description = [
+    lead?.description || "",
+    "<p><strong>Reserva desde la web · Origen de la visita</strong></p>",
+    "<ul>",
+    ...rows.filter(([, v]) => v).map(([k, v]) => `<li>${k}: ${escapeHtml(v!)}</li>`),
+    "</ul>",
+    origin.landing || origin.referrer ? "" : "<p><em>Sin datos de origen (el visitante no aceptó las cookies de marketing).</em></p>",
+  ].join("");
+
+  await call("crm.lead", "write", {
+    ids: [leadId],
+    vals: {
+      description,
+      tag_ids: [tagId, meetingTagId].filter(Boolean).map((id) => [4, id]),
+      ...(sourceId ? { source_id: sourceId } : {}),
+      ...(mediumId ? { medium_id: mediumId } : {}),
+      ...(campaignId ? { campaign_id: campaignId } : {}),
+    },
+  });
+}
