@@ -162,7 +162,7 @@ export async function POST(request: Request) {
       const lang = isLocale(body.lang) ? body.lang : undefined;
       if (eventToken) {
         after(() =>
-          enrichBookingLead({ eventToken, origin, lang }).catch((err) =>
+          enrichBookingLead({ eventToken, origin, lang, company }).catch((err) =>
             console.error("[reunion] No se pudo completar la oportunidad:", err instanceof Error ? err.message : err),
           ),
         );

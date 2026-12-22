@@ -210,7 +210,17 @@ export async function createLead(lead: LeadInput) {
  * le añade las etiquetas, la fuente, el medio, la campaña y el origen de la visita, igual que a
  * las del formulario de contacto. Sin clave de API no hace nada (la oportunidad queda como la crea Odoo).
  */
-export async function enrichBookingLead({ eventToken, origin, lang }: { eventToken: string; origin: LeadOrigin; lang?: Locale }) {
+export async function enrichBookingLead({
+  eventToken,
+  origin,
+  lang,
+  company,
+}: {
+  eventToken: string;
+  origin: LeadOrigin;
+  lang?: Locale;
+  company?: string;
+}) {
   if (!odooConfigured()) return;
   const events = (await call("calendar.event", "search_read", {
     domain: [["access_token", "=", eventToken]],
@@ -258,6 +268,7 @@ export async function enrichBookingLead({ eventToken, origin, lang }: { eventTok
     ids: [leadId],
     vals: {
       description,
+      ...(company ? { partner_name: company } : {}),
       tag_ids: [tagId, meetingTagId].filter(Boolean).map((id) => [4, id]),
       ...(sourceId ? { source_id: sourceId } : {}),
       ...(mediumId ? { medium_id: mediumId } : {}),
