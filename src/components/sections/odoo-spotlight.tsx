@@ -1,4 +1,5 @@
 import Link from "@/components/link";
+import { BOOKING_URL } from "@/lib/booking";
 import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/section-heading";
 import OdooExplorer from "@/components/odoo-explorer";
@@ -44,12 +45,12 @@ export default async function OdooSpotlight() {
         </Reveal>
 
         <Reveal className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row" delay={0.1}>
-          <Link href="/contacto#diagnostico" data-magnetic className="btn btn-dark">
+          <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-dark">
             {t("Habla con un consultor Odoo", "Parla amb un consultor d'Odoo", "Talk to an Odoo consultant")}
             <span className="btn-arrow" aria-hidden>
               →
             </span>
-          </Link>
+          </a>
           <Link href="/servicios/odoo" data-magnetic className="btn btn-outline">
             {t("Cómo implantamos Odoo", "Com implantem Odoo", "How we implement Odoo")}
           </Link>

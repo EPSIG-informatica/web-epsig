@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "@/components/link";
+import { BOOKING_URL } from "@/lib/booking";
 import Breadcrumbs from "@/components/breadcrumbs";
 import Reveal from "@/components/reveal";
 import Faq from "@/components/faq";
@@ -283,12 +283,12 @@ export default async function ConectoresPage() {
               </p>
             </Reveal>
             <Reveal delay={0.35}>
-              <Link href="/contacto#diagnostico" data-magnetic className="btn btn-primary mt-8">
+              <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary mt-8">
                 {t("Quiero automatizarlo", "Vull automatitzar-ho", "I want to automate it")}
                 <span className="btn-arrow" aria-hidden>
                   →
                 </span>
-              </Link>
+              </a>
             </Reveal>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

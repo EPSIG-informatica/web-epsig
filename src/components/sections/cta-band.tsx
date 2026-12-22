@@ -1,4 +1,5 @@
 import Link from "@/components/link";
+import { BOOKING_URL } from "@/lib/booking";
 import Reveal from "@/components/reveal";
 import SplitText from "@/components/split-text";
 import { getT } from "@/lib/i18n-server";
@@ -8,7 +9,7 @@ export default async function CtaBand({
   title,
   body,
   ctaLabel,
-  ctaHref = "/contacto#diagnostico",
+  ctaHref = BOOKING_URL,
 }: {
   title?: string;
   body?: string;
@@ -54,12 +55,21 @@ export default async function CtaBand({
             <p className="mx-auto mt-5 max-w-[52ch] text-[16.5px] leading-relaxed text-mist-soft">{body}</p>
           </Reveal>
           <Reveal delay={0.4} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href={ctaHref} data-magnetic className="btn btn-light">
-              {ctaLabel}
-              <span className="btn-arrow" aria-hidden>
-                →
-              </span>
-            </Link>
+            {/^https?:\/\//.test(ctaHref) ? (
+              <a href={ctaHref} target="_blank" rel="noopener" data-magnetic className="btn btn-light">
+                {ctaLabel}
+                <span className="btn-arrow" aria-hidden>
+                  →
+                </span>
+              </a>
+            ) : (
+              <Link href={ctaHref} data-magnetic className="btn btn-light">
+                {ctaLabel}
+                <span className="btn-arrow" aria-hidden>
+                  →
+                </span>
+              </Link>
+            )}
             <a href={telHref(site.phones[0])} className="btn btn-ghost">
               {t("Llámanos:", "Telefona'ns:", "Call us:")} <span className="whitespace-nowrap">{site.phones[0]}</span>
             </a>

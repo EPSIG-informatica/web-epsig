@@ -1,4 +1,5 @@
 import Link from "@/components/link";
+import { BOOKING_URL } from "@/lib/booking";
 import PageHero from "@/components/page-hero";
 import { ServiceSchema } from "@/components/structured-data";
 import Reveal from "@/components/reveal";
@@ -110,12 +111,12 @@ export default async function CatalogDetail({
                         "Guide price, excluding VAT. Ask us about your specific case.",
                       )}
                     </p>
-                    <Link href="/contacto#diagnostico" data-magnetic className="btn btn-light mt-7 w-full">
+                    <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-light mt-7 w-full">
                       {ctaLabel ?? t("Solicitar diagnóstico", "Sol·licitar diagnòstic", "Request an assessment")}
                       <span className="btn-arrow" aria-hidden>
                         →
                       </span>
-                    </Link>
+                    </a>
                   </div>
                 </aside>
               </Reveal>
