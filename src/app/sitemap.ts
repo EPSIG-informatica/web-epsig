@@ -23,6 +23,7 @@ const routes = [
   ...kitConsultingServices.map((service) => `/kit-consulting/${service.slug}`),
   "/nosotros",
   "/contacto",
+  "/reunion",
   "/aviso-legal",
   "/politica-de-privacidad",
   "/politica-de-cookies",

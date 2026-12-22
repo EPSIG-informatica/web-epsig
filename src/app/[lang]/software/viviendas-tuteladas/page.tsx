@@ -1,5 +1,6 @@
+import Link from "@/components/link";
 import type { Metadata } from "next";
-import { BOOKING_URL } from "@/lib/booking";
+import { BOOKING_PATH } from "@/lib/booking";
 import Breadcrumbs from "@/components/breadcrumbs";
 import Reveal from "@/components/reveal";
 import SectionHeading from "@/components/section-heading";
@@ -193,9 +194,9 @@ export default async function ViviendasTuteladasPage() {
               )}
             </p>
             <div className="hero-in flex flex-wrap gap-3" style={{ "--d": "600ms" } as React.CSSProperties}>
-              <a href={BOOKING_URL} target="_blank" rel="noopener" data-magnetic className="btn btn-primary">
+              <Link href={BOOKING_PATH} data-magnetic className="btn btn-primary">
                 {t("Solicita una demo", "Sol·licita una demo", "Request a demo")}
-              </a>
+              </Link>
               <a href="#funciones" data-magnetic className="btn btn-ghost">
                 {t("Ver funciones ↓", "Veure funcions ↓", "See features ↓")}
               </a>

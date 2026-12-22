@@ -46,3 +46,6 @@ next-env.d.ts
 # Certificado de Microsoft Graph (clave privada): nunca a git
 *.pem
 /certificado-graph/
+
+# Horas reservadas desde la web (src/lib/odoo-booking.ts)
+/.data/

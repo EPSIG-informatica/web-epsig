@@ -8,7 +8,7 @@ import { logicalPath } from "@/lib/i18n";
 import { useT } from "@/components/lang-provider";
 import LanguageSwitcher from "@/components/language-switcher";
 import logoWhite from "@/assets/logo-epsig-white.png";
-import { BOOKING_URL } from "@/lib/booking";
+import { BOOKING_PATH } from "@/lib/booking";
 
 /** Enlace del menú ya traducido (lo prepara el layout en el servidor). */
 export type NavItem = {
@@ -165,15 +165,13 @@ export default function Nav({ items, siteName }: { items: NavItem[]; siteName: s
           >
             {t("Contacto", "Contacte", "Contact")}
           </Link>
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener"
+          <Link
+            href={BOOKING_PATH}
             data-magnetic
             className="btn btn-primary !px-5 !py-2.5 !text-[13.5px]"
           >
             {t("Diagnóstico gratuito", "Diagnòstic gratuït", "Free assessment")}
-          </a>
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
@@ -256,15 +254,13 @@ export default function Nav({ items, siteName }: { items: NavItem[]; siteName: s
               <Link href="/contacto" onClick={() => setOpen(false)} className="btn btn-ghost !py-3 !text-[13.5px]">
                 {t("Contacto", "Contacte", "Contact")}
               </Link>
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener"
+              <Link
+                href={BOOKING_PATH}
                 onClick={() => setOpen(false)}
                 className="btn btn-primary !py-3 !text-[13.5px]"
               >
                 {t("Diagnóstico gratuito", "Diagnòstic gratuït", "Free assessment")}
-              </a>
+              </Link>
             </div>
           </div>
         </div>
