@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import PageHero from "@/components/page-hero";
-import Reveal from "@/components/reveal";
 import { DetailRows, RelatedSection, type DetailItem, type DetailLink } from "@/components/detail-sections";
 import Link from "@/components/link";
 import Faq from "@/components/faq";
@@ -162,62 +160,51 @@ export default async function WebDesignPage() {
         </div>
       </PageHero>
 
-      {/* El primer vídeo sube sobre la cabecera: una web real se ve nada más entrar. */}
-      <section id="trabajos" className="relative -mt-12 scroll-mt-28 sm:-mt-16 pb-20 sm:pb-28">
+      {/* Las dos webs, una al lado de la otra, enteras sobre el fondo blanco. */}
+      <section id="trabajos" className="scroll-mt-16 pt-14 pb-20 sm:pt-20 sm:pb-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <h2 className="sr-only">{t("Webs que hemos hecho", "Webs que hem fet", "Websites we've made")}</h2>
-          <div className="flex flex-col gap-24 sm:gap-32">
+          <div className="grid gap-x-10 gap-y-16 md:grid-cols-2">
             {webProjects.map((project) => (
-              <article key={project.name}>
-                <Reveal className="relative" direction={project.own ? "up" : "none"}>
-                  <LoopVideo
-                    sources={videoSources(project.video)}
-                    poster={project.poster}
-                    sizes="(min-width: 1152px) 1104px, 95vw"
-                    eager={!project.own}
-                    ratio="16 / 10"
-                    address={project.url.replace("https://", "")}
-                    label={t(
-                      `Recorrido en vídeo por la web de ${project.name}`,
-                      `Recorregut en vídeo per la web de ${project.name}`,
-                      `Video tour of the ${project.name} website`,
-                    )}
-                  />
-                  {project.mobile && (
-                    <Image
-                      src={project.mobile}
-                      alt={t(`La web de ${project.name} en un móvil`, `La web de ${project.name} en un mòbil`, `${project.name} website on a phone`)}
-                      sizes="190px"
-                      className="absolute right-6 -bottom-14 hidden w-[17%] rounded-[20px] border-[5px] border-ink shadow-[0_30px_60px_-20px_rgba(11,18,32,.8)] md:block"
-                    />
+              // Las filas se comparten: textos, listas y botones quedan a la misma altura.
+              <article key={project.name} className="flex flex-col md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-0">
+                <LoopVideo
+                  sources={videoSources(project.video)}
+                  poster={project.poster}
+                  sizes="(min-width: 1152px) 532px, (min-width: 768px) 46vw, 95vw"
+                  eager
+                  ratio="16 / 10"
+                  address={project.url.replace("https://", "")}
+                  label={t(
+                    `Recorrido en vídeo por la web de ${project.name}`,
+                    `Recorregut en vídeo per la web de ${project.name}`,
+                    `Video tour of the ${project.name} website`,
                   )}
-                </Reveal>
-                <div className={`mt-9 grid grid-cols-1 gap-x-14 gap-y-7 md:mt-10 md:grid-cols-[1.1fr_1fr] ${project.mobile ? "md:pr-[24%]" : ""}`}>
-                  <div>
-                    <h3 className="text-[28px] leading-tight text-ink sm:text-[34px]">{project.name}</h3>
-                    <p className="mt-1 text-[15px] font-semibold text-primary">{t(project.sector)}</p>
-                    <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-ink-soft">{t(project.body)}</p>
-                  </div>
-                  <div>
-                    <ul className="border-t border-line">
-                      {project.points.map((point) => (
-                        <li key={point.es} className="border-b border-line py-3 text-[15px] text-ink">
-                          {t(point)}
-                        </li>
-                      ))}
-                    </ul>
-                    {project.own ? (
-                      <Link href="/" className="btn btn-dark mt-7">
-                        {t("Probar la portada", "Provar la portada", "Try the home page")}
-                        <span className="btn-arrow" aria-hidden>→</span>
-                      </Link>
-                    ) : (
-                      <a href={project.url} target="_blank" rel="noopener" className="btn btn-dark mt-7">
-                        {t(`Visitar ${project.name}`, `Visitar ${project.name}`, `Visit ${project.name}`)}
-                        <span className="btn-arrow" aria-hidden>→</span>
-                      </a>
-                    )}
-                  </div>
+                />
+                <div className="mt-7">
+                  <h3 className="text-[26px] leading-tight text-ink">{project.name}</h3>
+                  <p className="mt-1 text-[15px] font-semibold text-primary">{t(project.sector)}</p>
+                  <p className="mt-3 text-[16px] leading-relaxed text-ink-soft">{t(project.body)}</p>
+                </div>
+                <ul className="mt-5 border-t border-line">
+                  {project.points.map((point) => (
+                    <li key={point.es} className="border-b border-line py-3 text-[15px] text-ink">
+                      {t(point)}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  {project.own ? (
+                    <Link href="/" className="btn btn-dark">
+                      {t("Probar la portada", "Provar la portada", "Try the home page")}
+                      <span className="btn-arrow" aria-hidden>→</span>
+                    </Link>
+                  ) : (
+                    <a href={project.url} target="_blank" rel="noopener" className="btn btn-dark">
+                      {t(`Visitar ${project.name}`, `Visitar ${project.name}`, `Visit ${project.name}`)}
+                      <span className="btn-arrow" aria-hidden>→</span>
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
