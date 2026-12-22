@@ -217,7 +217,7 @@ export default async function EsetPlans() {
           {plans.map((plan, index) => (
             <Reveal key={plan.id} delay={(index % 2) * 0.08} className="h-full">
               <div
-                className={`card-light flex h-full flex-col p-6 ${plan.featured ? "!border-primary/40 shadow-[0_24px_50px_-34px_rgba(42,107,165,.6)]" : ""}`}
+                className={`card-light flex h-full flex-col p-6 ${plan.featured ? "!border-primary/40 shadow-[0_12px_25px_-17px_rgba(42,107,165,.6)]" : ""}`}
               >
                 {plan.featured && (
                   <span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary-pale px-2.5 py-1 text-[11px] font-bold tracking-[0.1em] text-primary uppercase">

@@ -61,7 +61,7 @@ export default async function CircuitBoard() {
         </g>
 
         {/* Pulsos de luz */}
-        <g strokeWidth="2.6" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 6px #5aa9e6) drop-shadow(0 0 2px #b5dcfb)" }}>
+        <g strokeWidth="2.6" strokeLinecap="round">
           {traces.map((tr, i) => (
             <path
               key={tr.d}
@@ -127,7 +127,7 @@ export default async function CircuitBoard() {
           style={{ left: `${(tr.x / W) * 100}%`, top: `${(tr.y / H) * 100}%`, "--d": `${700 + i * 90}ms` } as React.CSSProperties}
         >
           <div className="float flex flex-col items-center gap-1.5" style={{ "--fd": `${i * 0.7}s` } as React.CSSProperties}>
-            <span className="glass grid h-9 w-9 place-items-center rounded-xl text-mist-accent backdrop-blur-md sm:h-14 sm:w-14 sm:rounded-2xl">
+            <span className="glass grid h-9 w-9 place-items-center rounded-xl text-mist-accent sm:h-14 sm:w-14 sm:rounded-2xl">
               <Icon name={moduleIcons[tr.node]} className="h-4 w-4 sm:h-6 sm:w-6" />
             </span>
             <span className="hidden whitespace-nowrap font-mono text-[10.5px] tracking-wider text-mist-faint uppercase sm:block">

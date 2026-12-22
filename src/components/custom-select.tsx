@@ -151,7 +151,7 @@ export default function CustomSelect({
           role="listbox"
           aria-labelledby={labelledBy}
           tabIndex={-1}
-          className="absolute inset-x-0 top-full z-30 mt-2 max-h-72 origin-top motion-reduce:animate-none animate-[select-pop_160ms_cubic-bezier(.23,1,.32,1)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-1.5 shadow-[0_24px_50px_-24px_rgba(11,18,32,.35)]"
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-72 origin-top motion-reduce:animate-none animate-[select-pop_160ms_cubic-bezier(.23,1,.32,1)] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-1.5 shadow-[0_12px_25px_-12px_rgba(11,18,32,.35)]"
         >
           {groups.map((group) => (
             <li key={group.id} role="presentation">

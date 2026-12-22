@@ -300,7 +300,7 @@ export default async function CampingSoftwarePage() {
               <CampingAppVideo />
             </div>
             <span
-              className="glass float pointer-events-none absolute -top-4 right-4 hidden items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-white backdrop-blur-md sm:flex"
+              className="glass float pointer-events-none absolute -top-4 right-4 hidden items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-white sm:flex"
               style={{ "--fd": "0.4s" } as React.CSSProperties}
               aria-hidden
             >
@@ -351,7 +351,7 @@ export default async function CampingSoftwarePage() {
             {/* Octava casilla: mapa de parcelas que se encienden (decorativo) */}
             <Reveal className="h-full" delay={0.24} direction="scale">
               <div
-                className="relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-brand bg-surface-dark p-6 shadow-[0_30px_60px_-34px_rgba(11,18,32,.6)]"
+                className="relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-brand bg-surface-dark p-6 shadow-[0_15px_30px_-17px_rgba(11,18,32,.6)]"
                 aria-hidden
               >
                 <div className="stars pointer-events-none absolute inset-0" />

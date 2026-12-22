@@ -4,15 +4,9 @@ import { useEffect } from "react";
 
 const SELECTOR = "[data-reveal], [data-split], [data-observe]";
 
-// Contenido que se anima solo al entrar en pantalla (dentro de las secciones de cada página).
-const AUTO_SELECTOR = [
-  "h2", "h3", "h4", "p", "li", "dt", "dd", "blockquote", "table", "details", "form", "aside",
-  "img", "video", "figure", "picture", "iframe",
-  ".card-light", ".glass", ".card-spotlight", ".btn", ".eyebrow", ".icon-tile", ".icon-tile-dark",
-].map((s) => `#contenido section ${s}, #contenido article ${s}`).join(", ");
-
-// En pantallas táctiles, solo lo que da ritmo a la página: animar cada párrafo frena el desplazamiento.
-const AUTO_SELECTOR_TOUCH = ["h2", "h3", "img", "video", "figure", "iframe", ".card-light", ".glass", ".card-spotlight"]
+// Contenido que se anima solo al entrar en pantalla: titulares, imágenes y tarjetas, que son los que
+// dan ritmo a la página. Animar además cada párrafo e icono frenaba el desplazamiento (sobre todo en Firefox).
+const AUTO_SELECTOR = ["h2", "h3", "img", "video", "figure", "iframe", ".card-light", ".glass", ".card-spotlight"]
   .map((s) => `#contenido section ${s}, #contenido article ${s}`)
   .join(", ");
 
@@ -49,7 +43,7 @@ export default function Motion() {
             window.setTimeout(() => {
               el.classList.remove("auto-reveal", "is-in");
               el.style.removeProperty("--d");
-            }, 1300 + delay);
+            }, 900 + delay);
           }
         }
       },
@@ -59,12 +53,12 @@ export default function Motion() {
     // ---- Entradas automáticas: todo el contenido de las páginas que no tiene ya su propia
     // animación aparece al hacer scroll, escalonado entre hermanos. Solo lo que aún está por
     // debajo de la pantalla (lo visible al cargar no parpadea).
-    const autoSelector = window.matchMedia("(max-width: 1023px), (hover: none)").matches ? AUTO_SELECTOR_TOUCH : AUTO_SELECTOR;
     const autoSeen = new WeakSet<Element>();
     function autoTag() {
       if (reduced) return;
       const limit = window.innerHeight;
       const perParent = new Map<Element, number>();
+      const picked: HTMLElement[] = [];
       // Se mide la sección (no cada elemento): las secciones lejanas no se procesan hasta que
       // se acercan (`content-visibility`) y medir su contenido obligaría a hacerlo de golpe.
       const blockTop = new Map<Element, number>();
@@ -81,18 +75,19 @@ export default function Motion() {
         const rect = el.getBoundingClientRect();
         return rect.top >= limit && rect.height > 0;
       };
-      document.querySelectorAll<HTMLElement>(autoSelector).forEach((el) => {
+      document.querySelectorAll<HTMLElement>(AUTO_SELECTOR).forEach((el) => {
         if (autoSeen.has(el)) return;
         autoSeen.add(el);
         if (el.closest(AUTO_SKIP)) return;
-        // Dentro de otra entrada automática o de un titular por palabras: ya se anima con él.
-        if (el.parentElement?.closest("[data-split], .auto-reveal, .split, .hero-split")) return;
+        // Dentro de otra entrada (un bloque `Reveal`, una automática o un titular por palabras): ya se
+        // anima con ella. Una entrada dentro de otra obliga a componer dos veces cada fotograma.
+        if (el.parentElement?.closest("[data-reveal], [data-split], .auto-reveal, .split, .hero-split")) return;
         if (el.matches("[data-reveal], [data-split], .split, .hero-split")) return;
-        // Único hijo de un bloque `Reveal`: el bloque ya lo anima. Si el bloque tiene varios
-        // elementos (rejillas, listas, textos), estos entran en cascada uno tras otro.
-        const parent0 = el.parentElement;
-        if (parent0?.matches("[data-reveal]") && parent0.children.length === 1) return;
-        if (!isBelow(el)) return;
+        if (isBelow(el)) picked.push(el);
+      });
+      // Primero se mide todo y después se cambia: alternarlo recalculaba la página por cada elemento.
+      for (const el of picked) {
+        if (el.parentElement?.closest(".auto-reveal")) continue;
         const parent = el.parentElement ?? document.body;
         const i = perParent.get(parent) ?? 0;
         perParent.set(parent, i + 1);
@@ -100,7 +95,7 @@ export default function Motion() {
         el.classList.add("auto-reveal");
         if (el.matches("img, video, figure, picture, canvas, iframe")) el.classList.add("auto-media");
         io.observe(el);
-      });
+      }
     }
 
     // ---- Animaciones continuas (pulsos, brillos, flotación...) pausadas fuera de pantalla.
@@ -114,7 +109,21 @@ export default function Motion() {
       { rootMargin: "40px 0px" },
     );
 
+    // Solo se sigue el avance de los elementos que están en pantalla.
+    const progressSeen = new WeakSet<Element>();
     const progressEls = new Set<HTMLElement>();
+    const progressIo = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) progressEls.add(el);
+        else {
+          // Al salir se deja en su valor final, también si se ha pasado de golpe.
+          progressEls.delete(el);
+          el.style.setProperty("--scroll-p", entry.boundingClientRect.top < 0 ? "1" : "0");
+        }
+      }
+      onScroll();
+    }, { rootMargin: "20% 0px" });
     function scan() {
       document.querySelectorAll(SELECTOR).forEach((el) => {
         if (seen.has(el)) return;
@@ -128,8 +137,14 @@ export default function Motion() {
         pauseSeen.add(el);
         pauseIo.observe(el);
       });
-      document.querySelectorAll<HTMLElement>("[data-scroll-progress]").forEach((el) => progressEls.add(el));
+      document.querySelectorAll<HTMLElement>("[data-scroll-progress]").forEach((el) => {
+        if (reduced || progressSeen.has(el)) return;
+        progressSeen.add(el);
+        el.style.setProperty("--scroll-p", "0");
+        progressIo.observe(el);
+      });
     }
+    let ticking = false;
     scan();
 
     let scanQueued = false;
@@ -146,26 +161,23 @@ export default function Motion() {
     mo.observe(document.body, { childList: true, subtree: true });
 
     // ---- Progreso de scroll por elemento
-    let ticking = false;
     function updateProgress() {
       ticking = false;
       const vh = window.innerHeight;
       for (const el of progressEls) {
         const rect = el.getBoundingClientRect();
-        if (rect.bottom < -vh || rect.top > vh * 2) continue;
         const p = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
         el.style.setProperty("--scroll-p", p.toFixed(4));
       }
     }
     function onScroll() {
-      if (ticking) return;
+      if (ticking || progressEls.size === 0) return;
       ticking = true;
       requestAnimationFrame(updateProgress);
     }
     if (!reduced) {
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
-      updateProgress();
     }
 
     // ---- Botones magnéticos (solo ratón)
@@ -192,6 +204,7 @@ export default function Motion() {
     return () => {
       io.disconnect();
       pauseIo.disconnect();
+      progressIo.disconnect();
       mo.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

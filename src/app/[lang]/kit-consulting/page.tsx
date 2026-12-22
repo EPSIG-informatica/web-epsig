@@ -109,7 +109,7 @@ export default async function KitConsultingPage() {
               const featured = index === kitConsultingTiers.length - 1;
               return (
                 <Reveal key={tier.range.es} direction="scale" delay={index * 0.1} className="h-full">
-                  <TiltCard className="glass group h-full rounded-panel p-7 backdrop-blur-md sm:p-8">
+                  <TiltCard className="glass group h-full rounded-panel p-7 sm:p-8">
                     <span
                       className={`pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent ${featured ? "via-ice" : "via-accent/60"} to-transparent`}
                       aria-hidden

@@ -248,7 +248,7 @@ function IframeDemo({
     <figure className="m-0">
       <div
         ref={marcoRef}
-        className="rounded-panel border border-white/10 bg-white/[0.04] p-2 shadow-[0_40px_80px_-40px_rgba(0,0,0,.8)] backdrop-blur-md sm:p-2.5 [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:bg-surface-dark [&:fullscreen]:p-6"
+        className="rounded-panel border border-white/10 bg-white/[0.04] p-2 shadow-[0_20px_40px_-20px_rgba(0,0,0,.8)] sm:p-2.5 [&:fullscreen]:flex [&:fullscreen]:flex-col [&:fullscreen]:justify-center [&:fullscreen]:rounded-none [&:fullscreen]:border-0 [&:fullscreen]:bg-surface-dark [&:fullscreen]:p-6"
       >
         {/* Barra de ventana */}
         <div className="flex items-center gap-3 px-2 pt-1 pb-2.5">

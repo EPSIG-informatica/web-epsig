@@ -92,7 +92,7 @@ export default function OdooExplorer({ modules, hint }: { modules: Module[]; hin
         id="odoo-panel"
         role="tabpanel"
         aria-labelledby={`odoo-tab-${active}`}
-        className="relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-[32px] border border-line bg-white shadow-[0_40px_90px_-50px_rgba(11,18,32,.45)]"
+        className="relative mx-auto mt-10 max-w-5xl overflow-hidden rounded-[32px] border border-line bg-white shadow-[0_20px_45px_-25px_rgba(11,18,32,.45)]"
       >
         {/* Cúpula de luz */}
         <div
@@ -124,7 +124,7 @@ export default function OdooExplorer({ modules, hint }: { modules: Module[]; hin
 function Screen({ index, label }: { index: number; label: string }) {
   const lang = useLang();
   return (
-    <div className="pop-in rounded-[22px] border border-line bg-surface-alt p-3 shadow-[0_20px_50px_-36px_rgba(11,18,32,.5)] sm:p-4" aria-hidden>
+    <div className="pop-in rounded-[22px] border border-line bg-surface-alt p-3 shadow-[0_10px_25px_-18px_rgba(11,18,32,.5)] sm:p-4" aria-hidden>
       <div className="mb-3 flex items-center justify-between">
         <div className="flex gap-1.5">
           <i className="h-2.5 w-2.5 rounded-full bg-[#ff8a80]/70" />

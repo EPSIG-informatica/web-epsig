@@ -123,7 +123,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <Script
             defer
             data-domain="epsigconsultores.com"
-            src="https://analitica.epsigconsultores.com/js/script.js"
+            data-api="https://analitica.epsigconsultores.com/api/event"
+            // Copia propia con una mejora de fluidez (explicada en el archivo).
+            src="/visitas.js"
           />
           <AttributionTracker />
           <StructuredData />

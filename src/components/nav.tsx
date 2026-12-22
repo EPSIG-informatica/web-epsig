@@ -39,10 +39,18 @@ export default function Nav({ items, siteName }: { items: NavItem[]; siteName: s
 
   // Barra completa arriba del todo; píldora flotante en cuanto se baja un poco.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // Una marca invisible a 24 px del principio: el navegador avisa cuando sale de la pantalla.
+    // Leer `scrollY` en cada paso del scroll obligaba a recalcular la página y daba tirones.
+    const mark = document.createElement("div");
+    mark.setAttribute("aria-hidden", "true");
+    mark.style.cssText = "position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none";
+    document.body.append(mark);
+    const io = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting));
+    io.observe(mark);
+    return () => {
+      io.disconnect();
+      mark.remove();
+    };
   }, []);
 
   // Con el menú móvil abierto: Escape lo cierra y la página de fondo no se desplaza.
@@ -126,7 +134,7 @@ export default function Nav({ items, siteName }: { items: NavItem[]; siteName: s
                   } translate-y-2`}
                 >
                   <div
-                    className={`max-h-[70vh] overflow-y-auto rounded-[22px] border border-white/10 bg-surface-dark p-2 shadow-[0_30px_60px_-24px_rgba(0,0,0,.8)] ${
+                    className={`max-h-[70vh] overflow-y-auto rounded-[22px] border border-white/10 bg-surface-dark p-2 shadow-[0_15px_30px_-12px_rgba(0,0,0,.8)] ${
                       item.children.length > 5 ? "grid w-[580px] grid-cols-2 gap-1" : "w-80"
                     }`}
                   >
@@ -203,7 +211,7 @@ export default function Nav({ items, siteName }: { items: NavItem[]; siteName: s
       {open && (
         <div
           id="menu-movil"
-          className="pop-in mx-auto mt-2 max-w-[90rem] overflow-hidden rounded-[22px] border border-white/10 bg-surface-dark/95 shadow-[0_30px_60px_-24px_rgba(0,0,0,.8)] backdrop-blur-xl xl:hidden"
+          className="pop-in mx-auto mt-2 max-w-[90rem] overflow-hidden rounded-[22px] border border-white/10 bg-surface-dark/95 shadow-[0_15px_30px_-12px_rgba(0,0,0,.8)] xl:hidden"
         >
           <div className="max-h-[calc(100dvh-96px)] overflow-y-auto px-4 py-4">
             <ul className="flex flex-col gap-0.5 text-[16px]">

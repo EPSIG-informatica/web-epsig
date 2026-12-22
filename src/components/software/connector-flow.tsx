@@ -42,7 +42,7 @@ export default async function ConnectorFlow() {
             style={{ "--d": `${560 + index * 140}ms` } as React.CSSProperties}
           >
             <div
-              className="glass card-spotlight flex w-full items-center gap-4 rounded-brand p-4 backdrop-blur-sm sm:p-5 lg:flex-col lg:gap-3 lg:text-center"
+              className="glass card-spotlight flex w-full items-center gap-4 rounded-brand p-4 sm:p-5 lg:flex-col lg:gap-3 lg:text-center"
             >
               <span className="relative shrink-0" aria-hidden>
                 <span className="icon-tile-dark h-11 w-11 shadow-[0_0_30px_-6px_rgba(61,143,224,.7)]">
@@ -98,7 +98,7 @@ export default async function ConnectorFlow() {
                     style={{ "--td": `${index * 0.9}s`, strokeDasharray: "28 72", filter: "drop-shadow(0 0 4px #5aa9e6)" } as React.CSSProperties}
                   />
                 </svg>
-                <span className="relative rounded-full border border-accent/40 bg-surface-dark/90 px-2.5 py-1 font-mono text-[10.5px] whitespace-nowrap text-ice shadow-[0_0_20px_-6px_rgba(90,169,230,.8)] backdrop-blur">
+                <span className="relative rounded-full border border-accent/40 bg-surface-dark/90 px-2.5 py-1 font-mono text-[10.5px] whitespace-nowrap text-ice shadow-[0_0_20px_-6px_rgba(90,169,230,.8)]">
                   {t(links[index])}
                 </span>
               </div>

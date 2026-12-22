@@ -115,7 +115,7 @@ export default function LoopVideo({
   }
 
   return (
-    <div className={`overflow-hidden rounded-2xl border border-white/10 bg-surface-dark shadow-[0_40px_80px_-40px_rgba(7,16,31,.75)] ${className}`}>
+    <div className={`overflow-hidden rounded-2xl border border-white/10 bg-surface-dark shadow-[0_20px_40px_-20px_rgba(7,16,31,.75)] ${className}`}>
       <div className="flex h-11 items-center gap-3 bg-[#1b3557] pr-1.5 pl-4">
         <span className="flex gap-1.5" aria-hidden>
           {[0, 1, 2].map((dot) => (

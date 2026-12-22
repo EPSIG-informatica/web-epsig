@@ -108,7 +108,7 @@ export default async function ReunionPage() {
               style={{ background: "linear-gradient(140deg, rgba(90,169,230,.35), rgba(42,107,165,.08) 50%, rgba(181,220,251,.3))" }}
               aria-hidden
             />
-            <div className="card-light relative overflow-hidden p-5 shadow-[0_40px_80px_-40px_rgba(11,18,32,.45)] sm:p-9">
+            <div className="card-light relative overflow-hidden p-5 shadow-[0_20px_40px_-20px_rgba(11,18,32,.45)] sm:p-9">
               <span className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-accent to-ice" aria-hidden />
               <BookingWidget />
             </div>

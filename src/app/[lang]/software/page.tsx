@@ -203,7 +203,7 @@ function CampingArt({ caption }: { caption: string }) {
           />
         ))}
       </div>
-      <span className="glass flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-mist-soft backdrop-blur">
+      <span className="glass flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] text-mist-soft">
         <Icon name="bolt" className="h-3.5 w-3.5 text-[#f5c542]" />
         {caption}
       </span>
@@ -223,7 +223,7 @@ function HousingArt({ folders, caption }: { folders: string[]; caption: string }
           key={folder}
           data-reveal="left"
           style={{ "--d": `${200 + i * 160}ms` } as React.CSSProperties}
-          className="glass flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-mono text-[11.5px] text-mist backdrop-blur"
+          className="glass flex items-center gap-3 rounded-xl px-3.5 py-2.5 font-mono text-[11.5px] text-mist"
         >
           <span className={`h-3 w-3 shrink-0 rounded-[4px] ${i === 2 ? "bg-accent shadow-[0_0_10px_#5aa9e6]" : "bg-[#d6a514]"}`} />
           <span className="min-w-0 flex-1 truncate">{folder}</span>
@@ -251,7 +251,7 @@ function TimeArt({ working, paused, caption }: { working: string; paused: string
   ];
   return (
     <div className="absolute inset-0 flex items-center justify-center gap-4 px-6 sm:gap-6">
-      <div className="glass flex w-[46%] max-w-[210px] flex-col items-center rounded-[26px] px-4 py-6 backdrop-blur">
+      <div className="glass flex w-[46%] max-w-[210px] flex-col items-center rounded-[26px] px-4 py-6">
         <span className="flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 font-mono text-[10.5px] text-ice">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-[0_0_8px_#5aa9e6]" />
           {working}
@@ -270,7 +270,7 @@ function TimeArt({ working, paused, caption }: { working: string; paused: string
             key={person.initials}
             data-reveal="left"
             style={{ "--d": `${200 + i * 160}ms` } as React.CSSProperties}
-            className="glass flex items-center gap-2.5 rounded-xl py-2 pr-3.5 pl-2 font-mono text-[11px] text-mist backdrop-blur"
+            className="glass flex items-center gap-2.5 rounded-xl py-2 pr-3.5 pl-2 font-mono text-[11px] text-mist"
           >
             <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10 text-[10.5px] font-semibold text-white">{person.initials}</span>
             <span className={`h-2 w-2 rounded-full ${person.state === "on" ? "bg-accent shadow-[0_0_8px_#5aa9e6]" : "bg-[#f5b14c]"}`} />
@@ -320,7 +320,7 @@ function ConnectorArt() {
           style={{ left: app.x, top: app.y }}
         >
           <span
-            className="glass float block rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap text-white backdrop-blur sm:px-3.5 sm:text-[12px]"
+            className="glass float block rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap text-white sm:px-3.5 sm:text-[12px]"
             style={{ "--fd": `${i * 0.6}s` } as React.CSSProperties}
           >
             {app.name}

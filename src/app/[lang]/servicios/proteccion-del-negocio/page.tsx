@@ -515,7 +515,7 @@ export default async function ProteccionDelNegocioPage() {
 
           {/* Diagrama: escudo central con pulsos hacia cada entorno protegido */}
           <Reveal direction="scale" delay={0.1}>
-            <div className="relative overflow-hidden rounded-panel border border-white/10 bg-surface-dark p-3 shadow-[0_40px_80px_-40px_rgba(7,16,31,.7)] sm:p-5">
+            <div className="relative overflow-hidden rounded-panel border border-white/10 bg-surface-dark p-3 shadow-[0_20px_40px_-20px_rgba(7,16,31,.7)] sm:p-5">
               <div className="stars pointer-events-none absolute inset-0" aria-hidden />
               <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
               <div

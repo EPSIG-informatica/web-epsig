@@ -312,7 +312,7 @@ export default async function ViviendasTuteladasPage() {
               <ViviendasAppDemo />
             </div>
             <span
-              className="glass float pointer-events-none absolute -top-4 right-4 hidden items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-white backdrop-blur-md sm:flex"
+              className="glass float pointer-events-none absolute -top-4 right-4 hidden items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] text-white sm:flex"
               style={{ "--fd": "0.4s" } as React.CSSProperties}
               aria-hidden
             >

@@ -76,7 +76,7 @@ export default async function ContactoErrorPage() {
           )}
         </p>
 
-        <div className="hero-in glass mt-10 w-full rounded-panel p-5 text-[15px] leading-relaxed text-mist-soft backdrop-blur-md sm:p-7" style={delay(620)}>
+        <div className="hero-in glass mt-10 w-full rounded-panel p-5 text-[15px] leading-relaxed text-mist-soft sm:p-7" style={delay(620)}>
           <p>
             {t(
               "Vuelve a intentarlo en unos minutos o, si lo prefieres, escríbenos directamente a",

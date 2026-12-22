@@ -76,7 +76,7 @@ export default async function ContactoEnviadoPage() {
           )}
         </p>
 
-        <div className="hero-in glass mt-10 w-full rounded-panel p-5 text-[15px] leading-relaxed text-mist-soft backdrop-blur-md sm:p-7" style={delay(620)}>
+        <div className="hero-in glass mt-10 w-full rounded-panel p-5 text-[15px] leading-relaxed text-mist-soft sm:p-7" style={delay(620)}>
           <p>
             {t("Si tu consulta es urgente, escríbenos a", "Si la teua consulta és urgent, escriu-nos a", "If your enquiry is urgent, email us at")}{" "}
             <EmailLink className="font-semibold break-all text-ice underline decoration-accent/50 underline-offset-4 hover:decoration-ice" />{" "}

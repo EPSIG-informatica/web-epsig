@@ -90,7 +90,7 @@ export default async function CatalogDetail({
 
             {price && (
               <Reveal direction="scale" delay={0.15} className="lg:sticky lg:top-28">
-                <aside className="relative overflow-hidden rounded-panel border border-white/10 bg-surface-dark p-7 text-white shadow-[0_40px_80px_-40px_rgba(7,16,31,.8)] sm:p-8">
+                <aside className="relative overflow-hidden rounded-panel border border-white/10 bg-surface-dark p-7 text-white shadow-[0_20px_40px_-20px_rgba(7,16,31,.8)] sm:p-8">
                   <div
                     className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[140%] -translate-x-1/2 rounded-[50%]"
                     style={{ background: "radial-gradient(ellipse, rgba(90,169,230,.45), transparent 65%)" }}

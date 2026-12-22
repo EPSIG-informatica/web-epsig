@@ -16,7 +16,7 @@ export default async function Faq({ title, items }: { title: string; items: { q:
         <div className="flex flex-col gap-3">
           {items.map((faq, index) => (
             <Reveal key={faq.q.es} delay={index * 0.08}>
-              <details className="group rounded-brand border border-line bg-white shadow-[0_18px_40px_-34px_rgba(11,18,32,.35)] transition-[border-color,box-shadow] duration-300 open:border-accent/40 open:shadow-[0_24px_50px_-30px_rgba(42,107,165,.45)] hover:border-primary-light/60">
+              <details className="group rounded-brand border border-line bg-white shadow-[0_18px_40px_-34px_rgba(11,18,32,.35)] transition-[border-color,box-shadow] duration-300 open:border-accent/40 open:shadow-[0_12px_25px_-15px_rgba(42,107,165,.45)] hover:border-primary-light/60">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-[15.5px] font-semibold text-ink sm:p-6 sm:text-[16.5px] [&::-webkit-details-marker]:hidden">
                   {t(faq.q)}
                   <span

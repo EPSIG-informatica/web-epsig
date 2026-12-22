@@ -135,7 +135,7 @@ export default async function ServiciosPage() {
                     {moduleIcons.map((icon, i) => (
                       <span
                         key={icon}
-                        className="glass float grid aspect-square place-items-center rounded-2xl text-mist-accent backdrop-blur-sm"
+                        className="glass float grid aspect-square place-items-center rounded-2xl text-mist-accent"
                         style={{ "--fd": `${(i % 4) * 0.5 + Math.floor(i / 4) * 0.3}s` } as React.CSSProperties}
                       >
                         <Icon name={icon} className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -176,7 +176,7 @@ export default async function ServiciosPage() {
                   `${webProjects[0].name} website, made by EPSIG`,
                 )}
                 sizes="(min-width: 1024px) 540px, 90vw"
-                className="w-full rounded-xl shadow-[0_30px_70px_-34px_rgba(11,18,32,.55)]"
+                className="w-full rounded-xl shadow-[0_15px_35px_-17px_rgba(11,18,32,.55)]"
               />
             </div>
           </Reveal>

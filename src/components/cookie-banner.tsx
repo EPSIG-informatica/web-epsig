@@ -59,7 +59,7 @@ export default function CookieBanner() {
             // Escape cierra la configuración si ya había una elección guardada.
             if (event.key === "Escape" && settingsOpen && consent) closeSettings();
           }}
-          className="pop-in fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-2xl rounded-panel border border-white/10 bg-surface-dark/95 p-5 text-white shadow-[0_30px_70px_-20px_rgba(0,0,0,.7)] backdrop-blur-xl sm:p-6"
+          className="pop-in fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-2xl rounded-panel border border-white/10 bg-surface-dark/95 p-5 text-white shadow-[0_15px_35px_-10px_rgba(0,0,0,.7)] sm:p-6"
         >
           <h2
             id="cookie-banner-title"

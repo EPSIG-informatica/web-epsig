@@ -120,7 +120,7 @@ export default function ContactForm() {
     return (
       <div
         role="status"
-        className="pop-in rounded-brand border border-accent/30 bg-gradient-to-b from-accent-pale to-white p-8 text-center shadow-[0_24px_50px_-34px_rgba(42,107,165,.6)]"
+        className="pop-in rounded-brand border border-accent/30 bg-gradient-to-b from-accent-pale to-white p-8 text-center shadow-[0_12px_25px_-17px_rgba(42,107,165,.6)]"
       >
         <h3 ref={successRef} tabIndex={-1} className="mb-2 text-lg font-semibold text-ink outline-none">
           {t("¡Gracias! Hemos recibido tu mensaje.", "Gràcies! Hem rebut el teu missatge.", "Thank you! We have received your message.")}

@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Icon from "@/components/icons";
 import { useT } from "@/components/lang-provider";
 import type { Localized } from "@/lib/i18n";
+import { whenLoaded } from "@/lib/when-loaded";
 import type { Mando } from "./empresa-lienzo";
 import BotonDemo from "./boton-demo";
 import s from "./empresa-3d.module.css";
@@ -210,12 +211,13 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
     const container = canvasRef.current;
     if (!container) return;
     let cancelled = false;
-    // La escena se descarga al acercarse a ella, no al abrir la página.
+    // La escena se descarga al acercarse a ella y con la página ya cargada, para no competir con ella.
+    let cancelWait = () => {};
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        load();
+        cancelWait = whenLoaded(load);
       },
       { rootMargin: "700px" },
     );
@@ -239,6 +241,7 @@ export default function Empresa3D({ fallback }: { fallback: React.ReactNode }) {
     return () => {
       cancelled = true;
       io.disconnect();
+      cancelWait();
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
